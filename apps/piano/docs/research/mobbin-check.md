@@ -14,6 +14,7 @@ Checked 2026-11-28 with the Mobbin MCP tools. **No.** Neither mymusic5, its webs
 | 6 | search_screens, ios, standard | "MuseScore sheet music score viewer" | Muse, Messenger, YouTube Music, Lightyear, Cursor, Brainly. MuseScore is not indexed |
 | 7 | search_screens, ios, standard | "Moises upload a song to separate tracks" | [untitled], Spotify for Creators, ElevenLabs, Deezer, GoPro Quik, Binance. Moises is not indexed |
 | 8 | search_flows, ios | "Duolingo music piano lesson on a real piano" | 4 Duolingo Music flows (live piano mode, lesson, completing a lesson). Used throughout the spec |
+| 9 | search_screens, web, standard | "mymusic5 sheet music piano website" | No results at all |
 
 MPAG has no sibling consumer app on the App Store besides mymusic5 (iTunes Lookup for artist id 1265489021 returns only mymusic5), so there was no sibling to check.
 

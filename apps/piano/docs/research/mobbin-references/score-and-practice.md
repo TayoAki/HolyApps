@@ -5,9 +5,9 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 1. Song page and practice modes (SONG-01, PRAC-01)
 
 **References**
-- [Duolingo: Perform Hot Cross Buns](S:fd1798ab-8a92-4752-b815-7cfa89489814) `fd1798ab-8a92-4752-b815-7cfa89489814`. Landscape card on pink: "Perform Hot Cross Buns, Zari's version", an illustration of a character with a keytar, a HIGH SCORE tile (0), a STARS tile (three empty stars) and one "PLAY +20 XP" button.
-- [Speak: roleplay with two modes](S:8e6149f0-02f6-4b24-b8fa-029f51b26f3d) `8e6149f0-02f6-4b24-b8fa-029f51b26f3d`. A segmented control at the top (Chat mode / Immersive mode), a scene description, a "Tasks" card with three unchecked goals, "View phrasebook" and a blue "Start lesson".
-- [Brilliant: Level 1 lesson card](S:8ad69ea6-81ed-4197-863d-ccba9f524a8f) `8ad69ea6-81ed-4197-863d-ccba9f524a8f`. "Thinking in Code", a purple "LEVEL 1" label, an illustration, then a card with two steps (Warm up, checked; Repeating Patterns) and one "Start".
+- [Duolingo: Perform Hot Cross Buns](https://mobbin.com/screens/fd1798ab-8a92-4752-b815-7cfa89489814?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `fd1798ab-8a92-4752-b815-7cfa89489814`. Landscape card on pink: "Perform Hot Cross Buns, Zari's version", an illustration of a character with a keytar, a HIGH SCORE tile (0), a STARS tile (three empty stars) and one "PLAY +20 XP" button.
+- [Speak: roleplay with two modes](https://mobbin.com/screens/8e6149f0-02f6-4b24-b8fa-029f51b26f3d?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8e6149f0-02f6-4b24-b8fa-029f51b26f3d`. A segmented control at the top (Chat mode / Immersive mode), a scene description, a "Tasks" card with three unchecked goals, "View phrasebook" and a blue "Start lesson".
+- [Brilliant: Level 1 lesson card](https://mobbin.com/screens/8ad69ea6-81ed-4197-863d-ccba9f524a8f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8ad69ea6-81ed-4197-863d-ccba9f524a8f`. "Thinking in Code", a purple "LEVEL 1" label, an illustration, then a card with two steps (Warm up, checked; Repeating Patterns) and one "Start".
 
 **Pattern.** One start button. The mode is a segmented control above it. The song card shows the best result so far (score, stars) so a replay has a target.
 
@@ -17,12 +17,12 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 2. Notation with live feedback (SONG-02, PRAC-02, SONG-08)
 
 **References**
-- [Duolingo Music: lesson (flow)](F:3220cb10-b230-442a-8e23-6faa0a191e6b) `3220cb10-b230-442a-8e23-6faa0a191e6b`. Nineteen landscape screens: rhythm reading, "Drag the notes to the keys", "Fill in the time signature", "Match the pairs", and the unit path.
-- [Duolingo: "Oops"](S:1ccd10c2-415c-4a2d-8c09-2238a643511d) `1ccd10c2-415c-4a2d-8c09-2238a643511d`. A treble staff turned into a lane: colour-coded notes (C purple, D orange, E green) with their letter on the note head travel to a playhead line; a three-key keyboard on the left has the same colours; an avatar says "Oops" on a miss.
-- [Duolingo: "Great! x12"](S:907ba910-67eb-45f1-bf53-7195f3c84c6c) `907ba910-67eb-45f1-bf53-7195f3c84c6c`. The hit note glows green on the playhead and on the key, and a streak counter reads "Great! x12".
-- [Duolingo: "Perfect!"](S:32ee1c70-7f9d-494b-bd0d-7871cb911650) `32ee1c70-7f9d-494b-bd0d-7871cb911650`. The final note lands with a burst and "Perfect!".
-- [Duolingo: Play the following notes](S:8505e175-db90-4203-adbe-c995b0532e3a) `8505e175-db90-4203-adbe-c995b0532e3a`. "Play the following notes" with a queue of four round note tokens (C C E E) beside the keys, a listening icon above them, and the first key highlighted.
-- [Apple Music: Sing (structure only)](S:d4a6d414-51a2-4b37-8a3a-aa279a037e0f) `d4a6d414-51a2-4b37-8a3a-aa279a037e0f`. The current lyric line is large and bright, the next lines dimmed, the view scrolls with playback; a vocal slider sits on the right.
+- [Duolingo Music: lesson (flow)](https://mobbin.com/flows/3220cb10-b230-442a-8e23-6faa0a191e6b?tab=screens&utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `3220cb10-b230-442a-8e23-6faa0a191e6b`. Nineteen landscape screens: rhythm reading, "Drag the notes to the keys", "Fill in the time signature", "Match the pairs", and the unit path.
+- [Duolingo: "Oops"](https://mobbin.com/screens/1ccd10c2-415c-4a2d-8c09-2238a643511d?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `1ccd10c2-415c-4a2d-8c09-2238a643511d`. A treble staff turned into a lane: colour-coded notes (C purple, D orange, E green) with their letter on the note head travel to a playhead line; a three-key keyboard on the left has the same colours; an avatar says "Oops" on a miss.
+- [Duolingo: "Great! x12"](https://mobbin.com/screens/907ba910-67eb-45f1-bf53-7195f3c84c6c?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `907ba910-67eb-45f1-bf53-7195f3c84c6c`. The hit note glows green on the playhead and on the key, and a streak counter reads "Great! x12".
+- [Duolingo: "Perfect!"](https://mobbin.com/screens/32ee1c70-7f9d-494b-bd0d-7871cb911650?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `32ee1c70-7f9d-494b-bd0d-7871cb911650`. The final note lands with a burst and "Perfect!".
+- [Duolingo: Play the following notes](https://mobbin.com/screens/8505e175-db90-4203-adbe-c995b0532e3a?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8505e175-db90-4203-adbe-c995b0532e3a`. "Play the following notes" with a queue of four round note tokens (C C E E) beside the keys, a listening icon above them, and the first key highlighted.
+- [Apple Music: Sing (structure only)](https://mobbin.com/screens/d4a6d414-51a2-4b37-8a3a-aa279a037e0f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `d4a6d414-51a2-4b37-8a3a-aa279a037e0f`. The current lyric line is large and bright, the next lines dimmed, the view scrolls with playback; a vocal slider sits on the right.
 
 **Pattern.** Feedback is shown on the note itself (glow, colour) and in one short word ("Great!", "Oops", "Perfect!"), with a streak counter for consecutive hits. Letter names on note heads and matching key colours help beginners. Karaoke-style views keep the current line bright and the next ones visible.
 
@@ -37,9 +37,9 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 3. Levels (SONG-03, PROG-04)
 
 **References**
-- [Brilliant: level cards (flow)](F:20ad012b-2683-4c0c-beb8-8ff62c6f509e) `20ad012b-2683-4c0c-beb8-8ff62c6f509e`. Four level cards, each with a sample and a one-line description.
-- [Tolan: "Level 2!"](S:434afe5a-4578-4531-a329-54663d478fcc) `434afe5a-4578-4531-a329-54663d478fcc`. "Level 2!" with a green "READING UNLOCKED!" badge on a card, "Read now" and "Continue".
-- [Edits: Beats with Off / Less / More](S:aaf68682-a415-4c66-a1d5-7695dac7c04b) `aaf68682-a415-4c66-a1d5-7695dac7c04b`. Beat markers as dots under a waveform, the selected one in yellow, a "Delete" button, and "Generate beats: Off / Less / More" as a three-part segmented control with a reset icon.
+- [Brilliant: level cards (flow)](https://mobbin.com/flows/20ad012b-2683-4c0c-beb8-8ff62c6f509e?tab=screens&utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `20ad012b-2683-4c0c-beb8-8ff62c6f509e`. Four level cards, each with a sample and a one-line description.
+- [Tolan: "Level 2!"](https://mobbin.com/screens/434afe5a-4578-4531-a329-54663d478fcc?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `434afe5a-4578-4531-a329-54663d478fcc`. "Level 2!" with a green "READING UNLOCKED!" badge on a card, "Read now" and "Continue".
+- [Edits: Beats with Off / Less / More](https://mobbin.com/screens/aaf68682-a415-4c66-a1d5-7695dac7c04b?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `aaf68682-a415-4c66-a1d5-7695dac7c04b`. Beat markers as dots under a waveform, the selected one in yellow, a "Delete" button, and "Generate beats: Off / Less / More" as a three-part segmented control with a reset icon.
 
 **Pattern.** A level is a visible, named step with a sample of what changes. Moving up is celebrated with a badge and an immediate "use it now" action. Edits shows how a few-step density control looks.
 
@@ -50,10 +50,10 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 4. Tempo, loop, key and BPM (SONG-04, SONG-06, PRAC-04)
 
 **References**
-- [[untitled]: loop region with speed and pitch](S:88c9ca8d-9522-4a82-9749-e47b1523d8b4) `88c9ca8d-9522-4a82-9749-e47b1523d8b4`. A selected region, "Hold to loop", Speed 80%, Pitch 0 st, region times, and "adjust" / "stems" tabs.
-- [[untitled]: varispeed at 100%](S:21f7cf8d-9db4-4513-a2ef-819baf617e8b) `21f7cf8d-9db4-4513-a2ef-819baf617e8b`. The same panel before a region is set: VARISPEED and GAIN pills, Speed and Pitch rulers with a centre marker.
-- [[untitled]: key picker](S:8c18917c-95a5-4c93-bea3-993fe16aa182) `8c18917c-95a5-4c93-bea3-993fe16aa182`. A popover from the "Set Key" tag: a row of sharps/flats (C#/Db, D#/Eb, F#/Gb, G#/Ab, A#/Bb), a row of naturals (C to B) and Minor / Major buttons.
-- [[untitled]: BPM popover](S:ca5f91e5-900c-441a-9d46-f800b5e4f4f9) `ca5f91e5-900c-441a-9d46-f800b5e4f4f9`. "Key: A Maj · BPM: Set BPM" tags under the title; the BPM popover has minus, a BPM field, plus and a fine ruler.
+- [[untitled]: loop region with speed and pitch](https://mobbin.com/screens/88c9ca8d-9522-4a82-9749-e47b1523d8b4?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `88c9ca8d-9522-4a82-9749-e47b1523d8b4`. A selected region, "Hold to loop", Speed 80%, Pitch 0 st, region times, and "adjust" / "stems" tabs.
+- [[untitled]: varispeed at 100%](https://mobbin.com/screens/21f7cf8d-9db4-4513-a2ef-819baf617e8b?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `21f7cf8d-9db4-4513-a2ef-819baf617e8b`. The same panel before a region is set: VARISPEED and GAIN pills, Speed and Pitch rulers with a centre marker.
+- [[untitled]: key picker](https://mobbin.com/screens/8c18917c-95a5-4c93-bea3-993fe16aa182?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8c18917c-95a5-4c93-bea3-993fe16aa182`. A popover from the "Set Key" tag: a row of sharps/flats (C#/Db, D#/Eb, F#/Gb, G#/Ab, A#/Bb), a row of naturals (C to B) and Minor / Major buttons.
+- [[untitled]: BPM popover](https://mobbin.com/screens/ca5f91e5-900c-441a-9d46-f800b5e4f4f9?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `ca5f91e5-900c-441a-9d46-f800b5e4f4f9`. "Key: A Maj · BPM: Set BPM" tags under the title; the BPM popover has minus, a BPM field, plus and a fine ruler.
 
 **Pattern.** Musician tools keep speed as a percentage on a ruler, a loop as a region with handles, and key and tempo as small tags that open compact pickers.
 
@@ -64,7 +64,7 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 5. Count-in (PRAC-01)
 
 **References**
-- [Alan: "Starting in 5"](S:75be4461-ac40-494f-8fe6-69289a2e2058) `75be4461-ac40-494f-8fe6-69289a2e2058`. "Starting in" above a large purple 5, the goal below ("Walk 300 steps in the next 5 min to complete the challenge") and a red "Cancel challenge".
+- [Alan: "Starting in 5"](https://mobbin.com/screens/75be4461-ac40-494f-8fe6-69289a2e2058?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `75be4461-ac40-494f-8fe6-69289a2e2058`. "Starting in" above a large purple 5, the goal below ("Walk 300 steps in the next 5 min to complete the challenge") and a red "Cancel challenge".
 
 **Recommendation for Keyleaf**
 - One bar of metronome clicks with a big beat number over the sheet ("1 2 3 4"), the goal underneath ("Bars 1 to 4, right hand, 70%"). In wait mode there is no count-in; the app waits for the first note.
@@ -72,10 +72,10 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 6. Session results (PRAC-05, PRAC-07)
 
 **References**
-- [Babbel: results with "Correct my mistakes"](S:3f19cfed-6f89-46fc-b1af-188088273652) `3f19cfed-6f89-46fc-b1af-188088273652`. "Awesome! Continue learning and challenge yourself!", "Answered correctly: 12/15", a row of streak dots with a flame, "Learn every day to keep your streak alive", then "Correct my mistakes (3)" (outline) and "Continue learning" (filled).
-- [Uxcel: Exercise complete](S:190e3dd2-239c-4f71-8eb3-b9cc2ab459f0) `190e3dd2-239c-4f71-8eb3-b9cc2ab459f0`. Two of three stars filled, "Exercise complete!", rows for XP 250, Accuracy 97, Hints 0, Time 03:59, and Continue.
-- [Quizlet: You're learning!](S:ed1ddb57-4ef7-47a5-a9f5-60aafbbf2014) `ed1ddb57-4ef7-47a5-a9f5-60aafbbf2014`. A 70% donut, Correct 7 and Incorrect 3, "Next steps" with "Practice with Learn" (filled) and "Take a new test", then the answers below.
-- [Duolingo: completing a music lesson (flow)](F:93f3e3ec-a6f7-44c4-9319-81930368110a) `93f3e3ec-a6f7-44c4-9319-81930368110a`. Ends on "You made 0 mistakes" with three stat tiles.
+- [Babbel: results with "Correct my mistakes"](https://mobbin.com/screens/3f19cfed-6f89-46fc-b1af-188088273652?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `3f19cfed-6f89-46fc-b1af-188088273652`. "Awesome! Continue learning and challenge yourself!", "Answered correctly: 12/15", a row of streak dots with a flame, "Learn every day to keep your streak alive", then "Correct my mistakes (3)" (outline) and "Continue learning" (filled).
+- [Uxcel: Exercise complete](https://mobbin.com/screens/190e3dd2-239c-4f71-8eb3-b9cc2ab459f0?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `190e3dd2-239c-4f71-8eb3-b9cc2ab459f0`. Two of three stars filled, "Exercise complete!", rows for XP 250, Accuracy 97, Hints 0, Time 03:59, and Continue.
+- [Quizlet: You're learning!](https://mobbin.com/screens/ed1ddb57-4ef7-47a5-a9f5-60aafbbf2014?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `ed1ddb57-4ef7-47a5-a9f5-60aafbbf2014`. A 70% donut, Correct 7 and Incorrect 3, "Next steps" with "Practice with Learn" (filled) and "Take a new test", then the answers below.
+- [Duolingo: completing a music lesson (flow)](https://mobbin.com/flows/93f3e3ec-a6f7-44c4-9319-81930368110a?tab=screens&utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `93f3e3ec-a6f7-44c4-9319-81930368110a`. Ends on "You made 0 mistakes" with three stat tiles.
 
 **Pattern.** A headline, one main number, a short list of stats, and two next steps: fix what went wrong, or carry on. The fix button carries the count ("Correct my mistakes (3)").
 
@@ -85,8 +85,8 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 7. Sound check (PRAC-06)
 
 **References**
-- [Babbel: microphone sensitivity](S:aca1437e-12f6-4343-ba19-5cf51515d5d6) `aca1437e-12f6-4343-ba19-5cf51515d5d6`. Settings > Microphone: "Say something! Adjust the sensitivity until the dot stays in the green area while you speak." A Volume bar with a moving dot and a Sensitivity slider.
-- [[untitled]: recorder with dB](S:8a8ae0fd-0f4b-4369-b2ee-18dd88e7fb15) `8a8ae0fd-0f4b-4369-b2ee-18dd88e7fb15`. A "0.0 dB" readout and a live level trace.
+- [Babbel: microphone sensitivity](https://mobbin.com/screens/aca1437e-12f6-4343-ba19-5cf51515d5d6?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `aca1437e-12f6-4343-ba19-5cf51515d5d6`. Settings > Microphone: "Say something! Adjust the sensitivity until the dot stays in the green area while you speak." A Volume bar with a moving dot and a Sensitivity slider.
+- [[untitled]: recorder with dB](https://mobbin.com/screens/8a8ae0fd-0f4b-4369-b2ee-18dd88e7fb15?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8a8ae0fd-0f4b-4369-b2ee-18dd88e7fb15`. A "0.0 dB" readout and a live level trace.
 
 **Recommendation for Keyleaf**
 - "Play middle C" with a live level bar and a big note name that shows what the app hears. Then "Play C–E–G together". Pass: "Sounds good." Fail: tips (move the phone onto the music stand, lift the sustain pedal, quiet room) and a sensitivity slider like Babbel's.
@@ -94,8 +94,8 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 8. Print and export (SONG-07)
 
 **References**
-- [Canva: Save as](S:22db95ee-5140-45da-92dc-2c9ae2c9102f) `22db95ee-5140-45da-92dc-2c9ae2c9102f`. A sheet listing JPG, PNG (Suggested badge, checked), PDF Standard, PDF Print, SVG, MP4 Video and GIF, each with a "Best for…" line.
-- [Craft: Share & Export](S:177ef850-67cd-4fda-b3ab-3d5004b5dc1c) `177ef850-67cd-4fda-b3ab-3d5004b5dc1c`. "Export As / Transfer" tabs, then rows for PDF, Print, MS Word, Image, Markdown, E-mail and links.
+- [Canva: Save as](https://mobbin.com/screens/22db95ee-5140-45da-92dc-2c9ae2c9102f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `22db95ee-5140-45da-92dc-2c9ae2c9102f`. A sheet listing JPG, PNG (Suggested badge, checked), PDF Standard, PDF Print, SVG, MP4 Video and GIF, each with a "Best for…" line.
+- [Craft: Share & Export](https://mobbin.com/screens/177ef850-67cd-4fda-b3ab-3d5004b5dc1c?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `177ef850-67cd-4fda-b3ab-3d5004b5dc1c`. "Export As / Transfer" tabs, then rows for PDF, Print, MS Word, Image, Markdown, E-mail and links.
 
 **Recommendation for Keyleaf**
 - Export sheet with "Best for" lines: Print (AirPrint), PDF ("best for printing and sharing with your teacher"), MusicXML ("open in MuseScore, Sibelius, Dorico"), MIDI ("open in GarageBand or a DAW").
@@ -103,8 +103,8 @@ Research notes from a Mobbin MCP search pass (iOS), 2026-11-28. Duolingo's Music
 ## 9. Fixing a note (SONG-05)
 
 **References**
-- [Edits: Beats](S:aaf68682-a415-4c66-a1d5-7695dac7c04b) `aaf68682-a415-4c66-a1d5-7695dac7c04b`. Selecting one marker shows a single contextual action (Delete) under the timeline.
-- [[untitled]: key picker](S:8c18917c-95a5-4c93-bea3-993fe16aa182) `8c18917c-95a5-4c93-bea3-993fe16aa182`. A compact popover for a musical choice.
+- [Edits: Beats](https://mobbin.com/screens/aaf68682-a415-4c66-a1d5-7695dac7c04b?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `aaf68682-a415-4c66-a1d5-7695dac7c04b`. Selecting one marker shows a single contextual action (Delete) under the timeline.
+- [[untitled]: key picker](https://mobbin.com/screens/8c18917c-95a5-4c93-bea3-993fe16aa182?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) `8c18917c-95a5-4c93-bea3-993fe16aa182`. A compact popover for a musical choice.
 
 **Pattern (structure only).** Select one item, get a short row of actions for that item.
 
