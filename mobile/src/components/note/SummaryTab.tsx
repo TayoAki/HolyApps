@@ -8,7 +8,7 @@ import { prompt, showActions } from '@/src/components/Sheets';
 import { VerseChip } from '@/src/components/VerseChip';
 import { useQuery } from '@/src/db/client';
 import { cardsForNote, getRefs, getSections, listQuiz, listWeekPlan, setSection, updateNote, type Note, type SectionKind } from '@/src/db/repo';
-import { formatClock } from '@/src/lib/util';
+import { formatClock, plural } from '@/src/lib/util';
 import { bucket } from '@/src/study/srs';
 import { radius, space, useTheme } from '@/src/theme';
 import { Badge, Card, Icon, ListRow, Row, Section, Text, toast } from '@/src/ui';
@@ -127,9 +127,9 @@ export function SummaryTab({ note, onAsk }: { note: Note; onAsk: () => void }) {
 
       <Section title="Remember it">
         {cards.length ? (
-          <ListRow icon="cards" title={`Review ${cards.length} cards`} subtitle={due ? `${due} due now · ${mastered} mastered` : `${mastered} mastered`} onPress={() => router.push({ pathname: '/note/[id]/cards', params: { id: note.id } })} />
+          <ListRow icon="cards" title={`Review ${plural(cards.length, 'card')}`} subtitle={due ? `${due} due now · ${mastered} mastered` : `${mastered} mastered`} onPress={() => router.push({ pathname: '/note/[id]/cards', params: { id: note.id } })} />
         ) : null}
-        {quiz.length ? <ListRow icon="question" title="Take the quiz" subtitle={`${quiz.length} questions`} onPress={() => router.push({ pathname: '/note/[id]/quiz', params: { id: note.id } })} /> : null}
+        {quiz.length ? <ListRow icon="question" title="Take the quiz" subtitle={plural(quiz.length, 'question')} onPress={() => router.push({ pathname: '/note/[id]/quiz', params: { id: note.id } })} /> : null}
         {plan.length ? (
           <ListRow
             icon="calendar"

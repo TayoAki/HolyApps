@@ -45,15 +45,15 @@ export default function ImportLink() {
       <View style={{ paddingHorizontal: space.xl, gap: space.lg }}>
         <Text muted>A podcast episode, a direct audio link (.mp3, .m4a), or your church’s sermon page.</Text>
         <Row>
-          <TextInput value={url} onChangeText={setUrl} placeholder="https://…" placeholderTextColor={colors.faint} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={[input, { flex: 1 }]} />
+          <TextInput value={url} onChangeText={setUrl} placeholder="https://…" placeholderTextColor={colors.faint} autoCapitalize="none" autoCorrect={false} keyboardType="url" style={[input, { flex: 1, minWidth: 0 }]} />
           <Button title="Paste" variant="secondary" size="md" onPress={async () => setUrl((await Clipboard.getStringAsync()).trim())} />
         </Row>
         {isYouTube ? <Text variant="caption">YouTube may not be supported. If it fails, try your church’s podcast feed or download the audio.</Text> : null}
         <Text variant="label">Trim (optional)</Text>
         <Text variant="caption">Livestreams include worship and announcements. Enter where the sermon starts and ends, like 34:10.</Text>
         <Row>
-          <TextInput value={start} onChangeText={setStart} placeholder="Starts at" placeholderTextColor={colors.faint} keyboardType="numbers-and-punctuation" style={[input, { flex: 1 }]} />
-          <TextInput value={end} onChangeText={setEnd} placeholder="Ends at" placeholderTextColor={colors.faint} keyboardType="numbers-and-punctuation" style={[input, { flex: 1 }]} />
+          <TextInput value={start} onChangeText={setStart} placeholder="Starts at" placeholderTextColor={colors.faint} keyboardType="numbers-and-punctuation" style={[input, { flex: 1, minWidth: 0 }]} />
+          <TextInput value={end} onChangeText={setEnd} placeholder="Ends at" placeholderTextColor={colors.faint} keyboardType="numbers-and-punctuation" style={[input, { flex: 1, minWidth: 0 }]} />
         </Row>
         {error ? <Text color={colors.danger}>{error}</Text> : null}
         <Button title="Generate notes" icon="sparkles" disabled={!valid} loading={busy} onPress={submit} />

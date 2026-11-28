@@ -8,6 +8,7 @@ import { totals } from '@/src/db/repo';
 import { openManageSubscription } from '@/src/services/purchases';
 import { space } from '@/src/theme';
 import { Button, Card, Screen, Text, TopBar } from '@/src/ui';
+import { plural } from '@/src/lib/util';
 
 const REASONS = [
   { key: 'price', label: 'It’s too expensive', reply: 'The yearly plan works out much cheaper per week. You can switch to it in your App Store subscriptions.' },
@@ -28,9 +29,9 @@ export default function Cancel() {
       <View style={{ paddingHorizontal: space.xl, gap: space.md }}>
         {data ? (
           <Card tone="accent">
-            <Text variant="heading">You’ve kept {data.sermons} sermons</Text>
+            <Text variant="heading">You’ve kept {plural(data.sermons, 'sermon')}</Text>
             <Text muted>
-              {data.reviews} cards reviewed and {data.devotionals} devotionals completed. All of it stays on this phone either way.
+              {plural(data.reviews, 'card')} reviewed and {plural(data.devotionals, 'devotional')} completed. All of it stays on this phone either way.
             </Text>
           </Card>
         ) : null}

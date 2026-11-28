@@ -56,7 +56,7 @@ export default function RemindersScreen() {
               <Button title="+" variant="secondary" size="md" onPress={() => { const [h, m] = shift(s.serviceHour, s.serviceMinute, 15); s.set({ serviceHour: h, serviceMinute: m }); }} />
             </Row>
           </Row>
-          <Row gap={6}>
+          <Row gap={6} style={{ flexWrap: 'wrap' }}>
             {[0, 15, 30, 60].map((m) => (
               <Chip key={m} label={m ? `${m} min before` : 'At start'} selected={s.remindMinutesBefore === m} onPress={() => s.set({ remindMinutesBefore: m })} />
             ))}

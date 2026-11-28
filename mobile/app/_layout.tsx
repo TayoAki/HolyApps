@@ -7,7 +7,7 @@ import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-rout
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { AppState, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { RecordingPill } from '@/src/components/RecordingPill';
@@ -18,6 +18,7 @@ import { purgeOldDeleted } from '@/src/db/repo';
 import { resumeJobs } from '@/src/services/jobs';
 import { configureNotifications, rescheduleReminders } from '@/src/services/notifications';
 import { initPurchases } from '@/src/services/purchases';
+import { useSettings } from '@/src/store/settings';
 import { RecorderProvider, recoverOrphanedRecordings } from '@/src/services/recorder';
 import { useTheme } from '@/src/theme';
 import { toast, ToastHost } from '@/src/ui';
@@ -36,6 +37,7 @@ export default function RootLayout() {
     (async () => {
       try {
         await getDb();
+        if (Platform.OS === 'web') await useSettings.persist.rehydrate();
         getBible().catch(() => {}); // warm the Bible database in the background
         await initPurchases();
       } finally {

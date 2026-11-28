@@ -22,6 +22,7 @@ import { startRecordingFlow } from '@/src/lib/gates';
 import { createSampleNote } from '@/src/services/jobs';
 import { space, useTheme } from '@/src/theme';
 import { Button, EmptyState, IconButton, ListRow, Row, Segmented, Text, toast } from '@/src/ui';
+import { plural } from '@/src/lib/util';
 
 type View_ = 'all' | 'folders' | 'deleted';
 
@@ -158,7 +159,7 @@ export default function Notes() {
       <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg, paddingHorizontal: space.xl }}>
         {header}
         {(data?.folders ?? []).map((f) => (
-          <ListRow key={f.id} icon="folder" title={f.name} subtitle={`${f.count ?? 0} sermons`} onPress={() => setFolderId(f.id)} />
+          <ListRow key={f.id} icon="folder" title={f.name} subtitle={plural(f.count ?? 0, 'sermon')} onPress={() => setFolderId(f.id)} />
         ))}
         <ListRow icon="plus" title="New folder" onPress={() => prompt({ title: 'New folder', placeholder: 'e.g. Romans series', onSubmit: (name) => createFolder(name) })} />
         {data?.deletedCount ? <ListRow icon="trash" title="Recently deleted" subtitle={`${data.deletedCount} · kept for 30 days`} onPress={() => setView('deleted')} /> : null}

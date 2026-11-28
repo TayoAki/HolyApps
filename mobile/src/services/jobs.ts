@@ -57,7 +57,7 @@ export async function generateNotes(noteId: string): Promise<GenerateBlock | nul
     await updateNote(noteId, {
       status: offline ? 'saved' : 'failed',
       error_code: e instanceof ApiError ? e.code : 'server_error',
-      error: offline ? 'queued_offline' : friendlyError(e),
+      error: offline ? 'queued_offline' : friendlyError(e, { recording: true }),
     });
     if (offline) toast("You're offline. Notes will generate when you're back online.");
   }

@@ -38,7 +38,9 @@ export default function VerseCard() {
   }, [p.book, p.chapter, p.vs, p.ve]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const t = THEMES[theme];
-  const size = text.length > 320 ? 17 : text.length > 180 ? 21 : 26;
+  // Largest serif size that fits the card: lines ≈ len·0.5f/width, height ≈ lines·1.45f.
+  const fitArea = format === 'story' ? 112_000 : 72_000;
+  const size = Math.max(13, Math.min(26, Math.floor(Math.sqrt(fitArea / Math.max(40, text.length)) * 0.92)));
 
   const share = async () => {
     setBusy(true);
@@ -64,11 +66,13 @@ export default function VerseCard() {
       <ScrollView contentContainerStyle={{ padding: space.xl, gap: space.lg, alignItems: 'center' }}>
         <View ref={cardRef} collapsable={false} style={{ width: format === 'story' ? 270 : 320, aspectRatio: format === 'story' ? 9 / 16 : 1, borderRadius: radius.lg, overflow: 'hidden' }}>
           <LinearGradient colors={t.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
-            <Text style={{ fontFamily: fonts.scripture, fontSize: size, lineHeight: size * 1.45, color: t.ink, textAlign: 'center' }}>“{text}”</Text>
-            <Text style={{ color: t.ink, opacity: 0.85, fontWeight: '600', letterSpacing: 0.6, textAlign: 'center' }}>
-              {ref ? `${formatRef(ref)} · KJV` : p.attribution}
-            </Text>
-            {mark ? <Text style={{ position: 'absolute', bottom: 16, color: t.ink, opacity: 0.6, fontSize: 11, letterSpacing: 1.2 }}>KEPT</Text> : null}
+            <View style={styles.cardBody}>
+              <Text style={{ fontFamily: fonts.scripture, fontSize: size, lineHeight: size * 1.45, color: t.ink, textAlign: 'center' }}>“{text}”</Text>
+              <Text style={{ color: t.ink, opacity: 0.85, fontWeight: '600', letterSpacing: 0.6, textAlign: 'center' }}>
+                {ref ? `${formatRef(ref)} · KJV` : p.attribution}
+              </Text>
+            </View>
+            {mark ? <Text style={{ color: t.ink, opacity: 0.6, fontSize: 11, letterSpacing: 1.2, textAlign: 'center' }}>KEPT</Text> : null}
           </LinearGradient>
         </View>
         {tooLong ? <Text variant="caption">Cards fit up to 4 verses, so we used the first four.</Text> : null}
@@ -95,6 +99,7 @@ export default function VerseCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 18 },
+  card: { flex: 1, padding: 28, paddingBottom: 16, gap: 10 },
+  cardBody: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 18 },
   swatch: { width: 44, height: 44, borderRadius: 22, borderWidth: 3 },
 });

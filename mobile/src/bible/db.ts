@@ -2,6 +2,7 @@ import { importDatabaseFromAssetAsync, openDatabaseAsync, type SQLiteDatabase } 
 
 import { bookById } from '@/src/bible/books';
 import { findReferences, formatRef, type ScriptureRef, verseId } from '@/src/bible/reference';
+import { hasFts5, likeSnippet, probeFts5 } from '@/src/db/client';
 
 /** Bump when assets/bible/kjv.db changes so devices pick up the new file. */
 const BIBLE_DB = 'kjv-v1.db';
@@ -12,7 +13,9 @@ export function getBible(): Promise<SQLiteDatabase> {
   if (!biblePromise) {
     biblePromise = (async () => {
       await importDatabaseFromAssetAsync(BIBLE_DB, { assetId: require('@/assets/bible/kjv.db') });
-      return openDatabaseAsync(BIBLE_DB);
+      const db = await openDatabaseAsync(BIBLE_DB);
+      await probeFts5(db);
+      return db;
     })().catch((e) => {
       biblePromise = null;
       throw e;
@@ -68,11 +71,13 @@ export type SearchHit = Verse & { snippet: string };
 
 /** Full-text search (porter-stemmed). Accepts plain words; quotes become a phrase search. */
 export async function searchBible(query: string, opts: { limit?: number; testament?: 'OT' | 'NT'; book?: number } = {}): Promise<SearchHit[]> {
-  const q = toFtsQuery(query);
-  if (!q) return [];
   const db = await getBible();
-  const where: string[] = ['verses_fts MATCH ?'];
-  const params: (string | number)[] = [q];
+  const fts = hasFts5();
+  const q = fts ? toFtsQuery(query) : '';
+  const terms = fts ? [] : likeTerms(query);
+  if (fts ? !q : !terms.length) return [];
+  const where: string[] = fts ? ['verses_fts MATCH ?'] : terms.map(() => 'v.text LIKE ?');
+  const params: (string | number)[] = fts ? [q] : terms.map((t) => `%${t}%`);
   if (opts.book) {
     where.push('v.book = ?');
     params.push(opts.book);
@@ -80,6 +85,10 @@ export async function searchBible(query: string, opts: { limit?: number; testame
     where.push(opts.testament === 'OT' ? 'v.book <= 39' : 'v.book >= 40');
   }
   params.push(opts.limit ?? 200);
+  if (!fts) {
+    const rows = await db.getAllAsync<Verse>(`SELECT v.id, v.book, v.chapter, v.verse, v.text FROM verses v WHERE ${where.join(' AND ')} ORDER BY v.id LIMIT ?`, ...params);
+    return rows.map((r) => ({ ...r, snippet: likeSnippet(r.text, terms) }));
+  }
   return db.getAllAsync<SearchHit>(
     `SELECT v.id, v.book, v.chapter, v.verse, v.text, snippet(verses_fts, 0, '\u0001', '\u0002', '…', 14) AS snippet
        FROM verses_fts JOIN verses v ON v.id = verses_fts.rowid
@@ -87,6 +96,17 @@ export async function searchBible(query: string, opts: { limit?: number; testame
       ORDER BY v.id LIMIT ?`,
     ...params,
   );
+}
+
+/** Words, or one quoted phrase, for the LIKE fallback where FTS5 is missing. */
+function likeTerms(input: string): string[] {
+  const phrase = input.match(/^"(.+)"$/);
+  if (phrase) return [phrase[1].replace(/["%_]/g, '').toLowerCase()].filter(Boolean);
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s']/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 1);
 }
 
 function toFtsQuery(input: string): string {
@@ -121,7 +141,9 @@ export async function identifyPassage(ocrLines: string[]): Promise<PassageCandid
   const phrases: string[] = [];
   for (let i = 0; i + 4 <= words.length && phrases.length < 16; i += 3) phrases.push(words.slice(i, i + 4).join(' '));
   for (const p of phrases) {
-    const rows = await db.getAllAsync<{ id: number }>('SELECT rowid AS id FROM verses_fts WHERE verses_fts MATCH ? LIMIT 20', `"${p}"`);
+    const rows = hasFts5()
+      ? await db.getAllAsync<{ id: number }>('SELECT rowid AS id FROM verses_fts WHERE verses_fts MATCH ? LIMIT 20', `"${p}"`)
+      : await db.getAllAsync<{ id: number }>('SELECT id FROM verses WHERE text LIKE ? LIMIT 20', `%${p}%`);
     for (const r of rows) votes.set(r.id, (votes.get(r.id) ?? 0) + 1);
   }
   const ranked = [...votes.entries()].sort((a, b) => b[1] - a[1]);

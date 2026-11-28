@@ -10,6 +10,7 @@ import { cardsForNote, getNote, getRefs, updateCard, type Card } from '@/src/db/
 import { bucket } from '@/src/study/srs';
 import { space, useTheme } from '@/src/theme';
 import { Button, Card as Box, EmptyState, ListRow, Row, Text, TopBar } from '@/src/ui';
+import { plural } from '@/src/lib/util';
 
 /** REV-01 deck page (Quizlet's model): buckets, modes, the cards, then the session. */
 export default function Deck() {
@@ -46,7 +47,7 @@ export default function Deck() {
                 </View>
               ))}
             </Row>
-            <Button title={due.length ? `Study ${due.length} due cards` : `Study all ${cards.length} cards`} icon="cards" onPress={() => setSession(due.length ? due : cards)} />
+            <Button title={due.length ? `Study ${plural(due.length, 'due card')}` : `Study all ${plural(cards.length, 'card')}`} icon="cards" onPress={() => setSession(due.length ? due : cards)} />
             <Row gap={space.sm}>
               <Button title="Quiz" variant="secondary" size="md" style={{ flex: 1 }} onPress={() => router.replace({ pathname: '/note/[id]/quiz', params: { id } })} />
               {refs[0] ? (

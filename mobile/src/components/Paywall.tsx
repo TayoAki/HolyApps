@@ -4,7 +4,7 @@ import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } fro
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { config, isSandboxPurchases } from '@/src/config';
-import { addDays, formatDate } from '@/src/lib/util';
+import { addDays, formatDate, plural } from '@/src/lib/util';
 import { scheduleTrialReminder } from '@/src/services/notifications';
 import { loadPlans, purchase, restore, useEntitlement, type Plan } from '@/src/services/purchases';
 import { useSettings } from '@/src/store/settings';
@@ -138,7 +138,7 @@ export function Paywall({
               <PlanCard
                 selected={selected === 'weekly'}
                 onPress={() => setSelected('weekly')}
-                title={weekly.trialDays ? `${weekly.trialDays} days free` : 'Weekly'}
+                title={weekly.trialDays ? `${plural(weekly.trialDays, 'day')} free` : 'Weekly'}
                 price={weekly.priceString}
                 detail={weekly.trialDays ? `then ${weekly.priceString} per week` : 'billed weekly'}
               />
@@ -184,7 +184,7 @@ export function Paywall({
         <Text variant="caption" center>
           {plan
             ? trial > 0
-              ? `${trial} days free, then ${plan.priceString}/week. Cancel anytime.`
+              ? `${plural(trial, 'day')} free, then ${plan.priceString}/week. Cancel anytime.`
               : `${plan.priceString} billed ${plan.id === 'annual' ? 'yearly' : 'weekly'}. Cancel anytime.`
             : ' '}
         </Text>

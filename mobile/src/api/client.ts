@@ -33,12 +33,18 @@ const FRIENDLY: Partial<Record<ApiError['code'], string>> = {
   offline: "You're offline. We'll try again when you're back online.",
   timeout: 'The server took too long to answer. Try again in a moment.',
   not_subscribed: 'Your subscription is not active. Renew to use AI features.',
-  rate_limited: "You've reached this week's processing limit. It resets in a few days.",
-  server_error: 'Something went wrong on our side. Your recording is safe on your phone.',
+  server_error: 'Something went wrong on our side. Please try again.',
 };
 
-export const friendlyError = (e: unknown) =>
-  e instanceof ApiError ? (FRIENDLY[e.code] ?? e.message) : 'Something went wrong. Please try again.';
+/**
+ * Copy for an error. Server messages are written for people (rate limits, the weekly cap,
+ * too long or too short), so they're used as is unless a code above overrides them.
+ * Pass `recording` where a recording is involved, to reassure that it's still on the phone.
+ */
+export function friendlyError(e: unknown, opts: { recording?: boolean } = {}): string {
+  const base = e instanceof ApiError ? (FRIENDLY[e.code] ?? (e.message || 'Something went wrong. Please try again.')) : 'Something went wrong. Please try again.';
+  return opts.recording ? `${base} Your recording is safe on your phone.` : base;
+}
 
 let userIdOverride: string | null = null;
 /** RevenueCat's app user id once purchases are configured; otherwise a local anonymous id. */
@@ -105,7 +111,7 @@ export const api = {
         httpMethod: 'POST',
         uploadType: UploadType.MULTIPART,
         fieldName: 'file',
-        mimeType: fileUri.endsWith('.mp3') ? 'audio/mpeg' : fileUri.endsWith('.wav') ? 'audio/wav' : 'audio/mp4',
+        mimeType: fileUri.endsWith('.mp3') ? 'audio/mpeg' : fileUri.endsWith('.wav') ? 'audio/wav' : fileUri.endsWith('.aac') ? 'audio/aac' : 'audio/mp4',
         parameters,
         headers: headers(),
         sessionType: 'background',

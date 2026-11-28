@@ -42,8 +42,8 @@ export default function Me() {
 
       <Card style={{ marginTop: space.sm }}>
         <Row style={{ justifyContent: 'space-around' }}>
-          <Stat n={data?.totals.sermons ?? 0} label="sermons" />
-          <Stat n={data?.totals.minutes ?? 0} label="minutes" />
+          <Stat n={data?.totals.sermons ?? 0} label={data?.totals.sermons === 1 ? 'sermon' : 'sermons'} />
+          <Stat n={data?.totals.minutes ?? 0} label={data?.totals.minutes === 1 ? 'minute' : 'minutes'} />
           <Stat n={data?.totals.reviews ?? 0} label="cards reviewed" />
           <Stat n={data?.memorized ?? 0} label="verses known" />
         </Row>

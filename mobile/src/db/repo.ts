@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { FlashcardType, JobStage, ScriptureRef, SermonAnalysis, TranscriptSegment, WeekPlanKind } from '@/src/api/contract';
-import { getDb, invalidate } from '@/src/db/client';
+import { getDb, hasFts5, invalidate, likeSnippet } from '@/src/db/client';
 import { isoDate, now, safeJson, uid } from '@/src/lib/util';
 import { schedule, type Grade } from '@/src/study/srs';
 
@@ -779,11 +779,19 @@ export async function searchNotes(query: string, opts: { kinds?: string[]; preac
   const match = words.map((w) => `"${w.replace(/'/g, '')}"*`).join(' AND ');
   const db = await getDb();
   const kindFilter = opts.kinds?.length ? `AND kind IN (${opts.kinds.map(() => '?').join(',')})` : '';
-  const rows = await db.getAllAsync<{ note_id: string; kind: string; t_ms: number | null; snippet: string }>(
-    `SELECT note_id, kind, t_ms, snippet(notes_fts, 3, '\u0001', '\u0002', '…', 12) AS snippet
-       FROM notes_fts WHERE notes_fts MATCH ? ${kindFilter} ORDER BY rank LIMIT 300`,
-    match, ...(opts.kinds ?? []),
-  );
+  type Row = { note_id: string; kind: string; t_ms: number | null; snippet: string };
+  const rows: Row[] = hasFts5()
+    ? await db.getAllAsync<Row>(
+        `SELECT note_id, kind, t_ms, snippet(notes_fts, 3, '\u0001', '\u0002', '…', 12) AS snippet
+           FROM notes_fts WHERE notes_fts MATCH ? ${kindFilter} ORDER BY rank LIMIT 300`,
+        match, ...(opts.kinds ?? []),
+      )
+    : (
+        await db.getAllAsync<Omit<Row, 'snippet'> & { text: string }>(
+          `SELECT note_id, kind, t_ms, text FROM notes_fts WHERE ${words.map(() => 'text LIKE ?').join(' AND ')} ${kindFilter} LIMIT 300`,
+          ...words.map((w) => `%${w}%`), ...(opts.kinds ?? []),
+        )
+      ).map((r) => ({ note_id: r.note_id, kind: r.kind, t_ms: r.t_ms, snippet: likeSnippet(r.text, words) }));
   const byNote = new Map<string, NoteHit['hits']>();
   for (const r of rows) {
     const list = byNote.get(r.note_id) ?? [];

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Storage from 'expo-sqlite/kv-store';
 
 import { distinctValues, searchNotes, type NoteHit } from '@/src/db/repo';
-import { formatClock, formatDate, safeJson } from '@/src/lib/util';
+import { formatClock, formatDate, plural, safeJson } from '@/src/lib/util';
 import { radius, space, useTheme } from '@/src/theme';
 import { Chip, EmptyState, Row, Screen, Text, TopBar } from '@/src/ui';
 
@@ -84,7 +84,7 @@ export default function SearchNotes() {
           <EmptyState icon="search" title={`No matches for “${q}”`} body={preacher || scope !== 'all' ? 'Try removing a filter.' : 'Sermons that are still processing aren’t searchable yet.'} />
         ) : (
           <>
-            <Text variant="caption">{hits.length} sermons</Text>
+            <Text variant="caption">{plural(hits.length, 'sermon')}</Text>
             {hits.map((h) => (
               <View key={h.note.id} style={[styles.result, { borderColor: colors.line, backgroundColor: colors.surface }]}>
                 <Pressable onPress={() => { remember(q.trim()); router.push({ pathname: '/note/[id]', params: { id: h.note.id } }); }}>

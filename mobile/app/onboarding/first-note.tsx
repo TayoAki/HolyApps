@@ -49,7 +49,7 @@ export default function FirstNote() {
         <OptionCard
           icon="mic"
           label={isServiceDay ? 'Record today’s sermon' : `Record on ${dayName(s.serviceDay)}`}
-          detail={isServiceDay ? 'Tap Record when the message starts' : `We’ll remind you at ${formatTime(s.serviceHour, s.serviceMinute)}`}
+          detail={isServiceDay ? 'Tap Record when the message starts' : `We’ll remind you before your ${formatTime(s.serviceHour, s.serviceMinute)} service`}
           onPress={() => {
             finish();
             router.replace('/');

@@ -28,6 +28,8 @@ npx expo run:ios
 npx expo run:android
 ```
 
+For quick UI work, `npx expo start --web` runs the app in a browser. Recording, uploads, scanning, notifications and purchases don't work there, and search uses simple word matching because the browser build of SQLite has no full-text search. The phone builds are unaffected.
+
 To generate notes you also need the API server in [`../server`](../server). Run it locally on port 8787, or point `EXPO_PUBLIC_API_URL` at a deployed copy. On a physical phone, `localhost` is the phone itself, so use your computer's LAN address or a deployed URL.
 
 ## Configuration

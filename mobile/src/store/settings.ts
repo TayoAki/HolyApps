@@ -1,4 +1,5 @@
 import Storage from 'expo-sqlite/kv-store';
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 
@@ -104,6 +105,9 @@ export const useSettings = create<SettingsState>()(
       storage: createJSONStorage(() => syncStorage),
       version: 1,
       partialize: ({ set: _s, reset: _r, ...rest }) => rest,
+      // Web preview only: SQLite runs in a worker there and can't be read synchronously until it
+      // has loaded, so the root layout rehydrates after opening the database. Native reads at import.
+      skipHydration: Platform.OS === 'web',
     },
   ),
 );

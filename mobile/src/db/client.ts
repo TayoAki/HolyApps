@@ -102,16 +102,69 @@ const MIGRATIONS: string[] = [
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
 
+/* ------------------------------------------------------- full-text search */
+
+let fts5: boolean | null = null;
+
+/**
+ * FTS5 ships in the iOS and Android builds (expo-sqlite `enableFTS`). The web preview's
+ * WebAssembly SQLite lacks it; there FTS tables become plain tables searched with LIKE.
+ */
+export async function probeFts5(db: SQLiteDatabase): Promise<boolean> {
+  if (fts5 === null) {
+    try {
+      await db.execAsync('CREATE VIRTUAL TABLE temp.fts5_probe USING fts5(x); DROP TABLE temp.fts5_probe;');
+      fts5 = true;
+    } catch (e) {
+      // Only a missing module means "no FTS5"; anything else should surface in the migration.
+      fts5 = !/no such module/i.test(String(e));
+    }
+  }
+  return fts5;
+}
+
+export const hasFts5 = () => fts5 !== false;
+
+/** Plain-table stand-in for each FTS5 table in a migration: same columns, no options. */
+function withoutFts5(sql: string): string {
+  return sql.replace(/CREATE VIRTUAL TABLE (\w+) USING fts5\(([\s\S]*?)\);/g, (_m, name: string, cols: string) => {
+    const columns = cols
+      .split(',')
+      .map((c) => c.trim())
+      .filter((c) => c && !c.includes('='))
+      .map((c) => c.replace(/\s+UNINDEXED$/i, ''));
+    return `CREATE TABLE ${name} (${columns.join(', ')});`;
+  });
+}
+
+/** Snippet with \u0001…\u0002 around matches, like FTS5's snippet(), for the LIKE fallback. */
+export function likeSnippet(text: string, words: string[], radius = 70): string {
+  const lower = text.toLowerCase();
+  const first = Math.min(...words.map((w) => lower.indexOf(w)).filter((i) => i >= 0), Number.MAX_SAFE_INTEGER);
+  const at = first === Number.MAX_SAFE_INTEGER ? 0 : first;
+  const start = Math.max(0, at - radius);
+  const end = Math.min(text.length, at + radius);
+  let out = text.slice(start, end);
+  for (const w of words) {
+    if (!w) continue;
+    out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `\u0001${m}\u0002`);
+  }
+  return `${start > 0 ? '…' : ''}${out}${end < text.length ? '…' : ''}`;
+}
+
+/* ------------------------------------------------------------ migrations */
+
 async function openAndMigrate(): Promise<SQLiteDatabase> {
   const db = await openDatabaseAsync('kept.db');
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  const fts = await probeFts5(db);
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const current = row?.user_version ?? 0;
   if (current > MIGRATIONS.length) throw new Error('Database schema is newer than this app supports');
   if (current < MIGRATIONS.length) {
     await db.withTransactionAsync(async () => {
       for (let v = current; v < MIGRATIONS.length; v++) {
-        await db.execAsync(MIGRATIONS[v]);
+        await db.execAsync(fts ? MIGRATIONS[v] : withoutFts5(MIGRATIONS[v]));
       }
       await db.execAsync(`PRAGMA user_version = ${MIGRATIONS.length}`);
     });
