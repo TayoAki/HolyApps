@@ -30,7 +30,7 @@ For the build agent. Everything below is our own product: learn from WorkBuddy a
 | Slug / bundle id | `agent` / `com.holyapps.agent` |
 | Platforms | iOS first (iPhone, iOS 17+ for interactive Live Activities), Android from the same Expo codebase |
 | Languages | English and Simplified Chinese at launch (P1 flow ACT-08 adds the switch; strings go through i18n from day one) |
-| Stack | Expo (React Native, expo-router), a Node 22 TypeScript API (Hono, zod, the `openai` SDK for both OpenAI and OpenRouter), Postgres, a job queue (`pg-boss` on the same Postgres), object storage (S3-compatible) for files, RevenueCat |
+| Stack | Expo (React Native, expo-router), a Node 22 TypeScript API (Hono, zod, the `openai` SDK pointed at OpenRouter), Postgres, a job queue (`pg-boss` on the same Postgres), object storage (S3-compatible) for files, RevenueCat |
 
 ### Tab structure and app map
 
@@ -94,21 +94,29 @@ Statuses: `draft → queued → running → needs_you → running → done | fai
 
 ### AI models and providers
 
-OpenRouter model ids and prices were read from OpenRouter's public model list on 2026-11-28; re-check before building. OpenAI-direct is used for transcription.
+**Every AI call goes through OpenRouter** (`https://openrouter.ai/api/v1`, OpenAI-compatible, so the `openai` SDK works with `baseURL` set). Direct OpenAI calls don't work in this environment: the key the proxy injects is an OpenRouter key. Model ids and prices below were read from OpenRouter's model list on 2026-11-28 (input / output per million tokens); re-check before building. "Per use" is our estimate for one typical call or step at those prices.
 
-| Job | Provider · model id | Why |
-|---|---|---|
-| Plan a task (steps, outputs, estimate, clarifying questions) | OpenRouter · `openai/gpt-6.1-terra` ($1 in / $5 out per M tokens) | Good planning and strict JSON schema at a mid price; a plan must appear in about 3 s |
-| Run steps in **Auto** mode (tool calls, analysis, writing the final document JSON) | OpenRouter · `openai/gpt-6.1-terra` | Same model keeps context consistent between plan and run |
-| **Fast** mode, titles, classifying, short summaries | OpenRouter · `openai/gpt-6-luna` ($0.10 / $0.50) | Cheapest current OpenAI model with tools and JSON schema |
-| **Best** mode (Pro plan) | OpenRouter · `anthropic/claude-sonnet-5.5` ($2 / $10), fallback `openai/gpt-6.2-sol` ($2 / $10) | Stronger long-form writing; the HolyNote server already uses this pair |
-| Read long public web pages and long PDFs before the main model sees them | OpenRouter · `deepseek/deepseek-v4.1-flash` ($0.051 / $0.567, 1M context) for public web pages only; `openai/gpt-6-luna` for the user's own files | Very cheap compression of long text. User files never go to a model outside OpenAI's routes, which matters for the privacy copy in ACT-04 |
-| Web search with citations | OpenRouter · `perplexity/sonar` ($1 / $1 per M, plus per-request fees) | Returns sources we can cite; fetch_page then reads the pages |
-| Photos, receipts, screenshots | OpenRouter · `openai/gpt-6-luna` (image input), retry on `openai/gpt-6.1-terra` when totals don't add up | Cheap vision; the retry catches misread amounts |
-| Voice prompts | OpenAI · `gpt-4o-mini-transcribe` | Short dictation, text only, no timestamps needed |
-| Images inside decks (P2) | OpenRouter · `openai/gpt-5-image-mini` | Only when the user asks; behind a cost confirmation |
+| Job | OpenRouter model id | Price | Per use (estimate) | Why |
+|---|---|---|---|---|
+| Plan a task (steps, outputs, estimate, clarifying questions) | `openai/gpt-6.1-terra` | $1 / $5 | ~$0.007 per plan (3K in, 0.8K out) | Good planning and strict JSON schema at a mid price; a plan must appear in about 3 s |
+| Run steps in **Auto** mode (tool calls, analysis, writing the document JSON) | `openai/gpt-6.1-terra` | $1 / $5 | ~$0.045 to write a 5-page report (20K in, 5K out) | Same model keeps plan and run consistent |
+| **Fast** mode, titles, classifying, short summaries | `openai/gpt-6-luna` | $0.10 / $0.50 | ~$0.002 per step (10K in, 2K out) | Cheapest OpenAI model with tools and JSON schema |
+| **Best** mode (Pro plan) | `anthropic/claude-sonnet-5.5`, fallback `openai/gpt-6.2-sol` | $2 / $10 | ~$0.09 to write a 5-page report | Stronger long-form writing; the HolyNote server already uses this pair |
+| Compress long **public web pages** before the main model reads them | `deepseek/deepseek-v4.1-flash` | $0.051 / $0.567 | ~$0.0006 per page (6K in, 0.5K out) | Very cheap with 1M context. Public pages only |
+| Compress the **user's own files** | `openai/gpt-6-luna` | $0.10 / $0.50 | ~$0.001 per 10 pages of text | User files only go to OpenAI models, which the privacy copy in ACT-04 and ACC-05 promises |
+| Web search with citations | `perplexity/sonar` | $1 / $1 plus $0.005 per search request | ~$0.0065 per search | Returns citable sources; half the $0.01 per-search fee OpenRouter charges for web search on the OpenAI models |
+| Photos, receipts, screenshots | `openai/gpt-6-luna` (image input), retry on `openai/gpt-6.1-terra` when totals don't add up | $0.10 / $0.50 | ~$0.0005 per photo | Cheap vision; the retry catches misread amounts |
+| Voice prompts (ASK-03) | `google/gemini-2.5-flash-lite` (audio input), fallback `mistralai/voxtral-small-24b-2507` | $0.10 / $0.40; audio $0.30 per M tokens | ~$0.001 per minute of speech | Cheapest audio-input model on the list. Send the clip as an `input_audio` part with "Transcribe exactly, no commentary" |
+| Images inside decks (P2) | `openai/gpt-5-image-mini` | $2.50 / $2, image output $8 per M tokens | ~$0.01 to $0.02 per image (*estimate*) | Only when the user asks, behind a cost confirmation |
 
-**Cost check (at the prices above, estimated).** A research brief to PDF (plan, 6 searches, 8 pages read, a 5-page document) costs about $0.08 to $0.12. A receipts-to-spreadsheet task costs about $0.01 to $0.03. A 10-slide deck costs about $0.10 to $0.15. We price **1 credit ≈ $0.002 of model and tool cost**, so those tasks are about 45, 10 and 60 credits.
+**Cost per task (estimated, at the prices above).** Research brief to PDF (plan, 6 searches, 8 pages read, a 5-page document): about $0.10. Receipts to spreadsheet (plan, 3 photos, sheet and summary): about $0.02. A 10-slide deck: about $0.10 to $0.15. We price **1 credit ≈ $0.002 of model and tool cost**, so those tasks are about 45, 10 and 60 credits. A free first task costs us $0.01 to $0.12.
+
+**Build and test budget.** The shared OpenRouter key has about **$97 left for everything** (build, tests and the first users). At the prices above that is roughly 900 research tasks or 4,000 receipt tasks. So:
+
+- Unit and route tests mock the model client and make no network calls (the HolyNote server works this way).
+- The live smoke test runs 5 starter tasks on Fast and Auto (about $0.15 a run). Never run Best, decks or image generation in automated tests.
+- The server enforces a global spend cap from an env var (`OPENROUTER_DAILY_USD_CAP`, default `3`) and refuses new runs with a clear "Service busy, try later" when it is reached, on top of the per-task credit ceiling.
+- Log the `usage` and cost OpenRouter returns on every call against the task, so the estimate table can be calibrated.
 
 ### Monetization
 
@@ -552,7 +560,7 @@ Get the task and its inputs into the app in one breath.
 
 **Build notes.**
 
-- `expo-audio` recording to m4a (AAC, mono, 32 kbps); server transcribes with OpenAI `gpt-4o-mini-transcribe`, passing the user's locale as the language hint.
+- `expo-audio` recording to m4a (AAC, mono, 32 kbps); the server converts it to 16 kHz mono MP3 with ffmpeg and transcribes it through OpenRouter with `google/gemini-2.5-flash-lite` (fallback `mistralai/voxtral-small-24b-2507`), passing the user's locale as the language hint. About $0.001 per minute.
 
 **Watch:** Voice share of tasks
 
@@ -1251,7 +1259,7 @@ Make money visible and trust easy to check.
 
 **How.**
 
-1. Data & privacy screen: a plain-language card ("Your files are used only to do your tasks. We don't train models on them. Public web pages may be read by low-cost models; your own files are only sent to OpenAI models."), then rows:
+1. Data & privacy screen: a plain-language card ("Your files are used only to do your tasks. We don't train models on them. Public web pages may be read by low-cost models; your own files are only processed by OpenAI models, through our model provider OpenRouter."), then rows:
    - **Download my data** (ZIP of tasks and files by email link).
    - **Auto-delete files after** 30 / 90 days / Never.
    - **Delete all tasks and files**.
@@ -1385,6 +1393,6 @@ Server-side Postgres is the source of truth; the app caches in SQLite for offlin
 - **WorkBuddy.** US and China App Store lookups and store pages (IAP lists, full version history, 10 newest reviews each), the six US screenshots, workbuddy.ai docs (Quick Start, Pricing, Remote Control, Changelog), Tencent News (05-28, 10-30), a Tencent Cloud developer guide (07-10), Developers Digest (10-16). See [teardown.md](teardown.md).
 - **Last 30 days.** Done by hand because the `/last30days` engine isn't installed: App Store reviews, Hacker News Algolia, and extended web search. Reddit returned 403, so Reddit is only cited through search snippets or articles. See [last-30-days.md](last-30-days.md).
 - **Competitors.** Eight US App Store listings through the iTunes Search and Lookup APIs and store pages. See [competitors.md](competitors.md).
-- **Models.** OpenRouter's public model list, read 2026-11-28 (ids and per-million-token prices). The OpenAI model list wasn't readable from here; `gpt-4o-mini-transcribe` is taken from the HolyNote server's notes and must be checked.
+- **Models.** OpenRouter's public model list, read 2026-11-28 (ids and per-million-token prices). Only OpenRouter works in this environment (the injected key is an OpenRouter key), so every model in the spec is an OpenRouter id, including voice (audio-input models) and images.
 - **Mobbin MCP.** 35 searches (29 screen searches, 6 flow searches; iOS except two web checks). WorkBuddy and Tencent's apps are not indexed; Manus is, on iOS and web. 94 items (82 screens, 12 flows) saved to the collection [Offload flows (WorkBuddy rival)](https://mobbin.com/collections/d27e2fa2-14e9-4385-9fb6-a0d1af6066cc/mobile/screens?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp). Every saved item has a flow-ID comment from `add_comment`; one burst of 20 calls was rate-limited ("Too Many Requests") and redone in smaller batches. Raw notes, with every reference and the searches that came up short, are in [mobbin-references/](mobbin-references/).
 - **Limits.** Mobbin shows static screens, so Live Activity animation, timing and App Review outcomes can't be seen. Mobbin preview images expire 30 days after retrieval; the Mobbin page links don't. Download and revenue numbers are the user's chart-tool estimates.
