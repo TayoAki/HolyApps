@@ -1,0 +1,30 @@
+{
+  "id": "pharmacy-cough",
+  "area": "health",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "At the pharmacy",
+  "setting": "You're at a pharmacy. You have a cough and need medicine. The pharmacist will ask you questions.",
+  "partnerRole": "pharmacist",
+  "learnerGoal": "Get the right cough medicine and know how to take it",
+  "openingLine": "Hi there, what can I help you with today?",
+  "freeze": "After the learner asks for cough medicine, ask: \"Sure. Is it a dry cough, or are you coughing stuff up?\"",
+  "tasks": [
+    { "id": "t1", "label": "Ask for cough medicine", "i18n": { "es": "Pide medicina para la tos", "pt-BR": "Peça um remédio para tosse" } },
+    { "id": "t2", "label": "Say what kind of cough you have", "i18n": { "es": "Di qué tipo de tos tienes", "pt-BR": "Diga que tipo de tosse você tem" } },
+    { "id": "t3", "label": "Ask how often to take it", "i18n": { "es": "Pregunta cada cuánto tomarla", "pt-BR": "Pergunte de quanto em quanto tempo tomar" } }
+  ],
+  "keyPhrases": [
+    { "en": "I need something for a cough.", "i18n": { "es": "Necesito algo para la tos.", "pt-BR": "Preciso de algo para tosse." } },
+    { "en": "It's a dry cough.", "i18n": { "es": "Es una tos seca.", "pt-BR": "É uma tosse seca." } },
+    { "en": "I'm coughing up mucus.", "i18n": { "es": "Estoy tosiendo con flema.", "pt-BR": "Estou tossindo com catarro." } },
+    { "en": "How often do I take it?", "i18n": { "es": "¿Cada cuánto la tomo?", "pt-BR": "De quanto em quanto tempo eu tomo?" } },
+    { "en": "Does it make you sleepy?", "i18n": { "es": "¿Da sueño?", "pt-BR": "Dá sono?" } }
+  ],
+  "i18n": {
+    "title": { "es": "En la farmacia", "pt-BR": "Na farmácia" },
+    "setting": { "es": "Estás en una farmacia. Tienes tos y necesitas medicina. El farmacéutico te hará preguntas.", "pt-BR": "Você está numa farmácia. Está com tosse e precisa de um remédio. O farmacêutico vai fazer perguntas." },
+    "openingLine": { "es": "Hola, ¿en qué te puedo ayudar hoy?", "pt-BR": "Oi, em que posso ajudar hoje?" }
+  }
+}

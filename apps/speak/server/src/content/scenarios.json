@@ -1,0 +1,3602 @@
+[
+ {
+  "id": "pharmacy-cough",
+  "area": "health",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "At the pharmacy",
+  "setting": "You're at a pharmacy. You have a cough and need medicine. The pharmacist will ask you questions.",
+  "partnerRole": "pharmacist",
+  "learnerGoal": "Get the right cough medicine and know how to take it",
+  "openingLine": "Hi there, what can I help you with today?",
+  "freeze": "After the learner asks for cough medicine, ask: \"Sure. Is it a dry cough, or are you coughing stuff up?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for cough medicine",
+    "i18n": {
+     "es": "Pide medicina para la tos",
+     "pt-BR": "Peça um remédio para tosse"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say what kind of cough you have",
+    "i18n": {
+     "es": "Di qué tipo de tos tienes",
+     "pt-BR": "Diga que tipo de tosse você tem"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask how often to take it",
+    "i18n": {
+     "es": "Pregunta cada cuánto tomarla",
+     "pt-BR": "Pergunte de quanto em quanto tempo tomar"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I need something for a cough.",
+    "i18n": {
+     "es": "Necesito algo para la tos.",
+     "pt-BR": "Preciso de algo para tosse."
+    }
+   },
+   {
+    "en": "It's a dry cough.",
+    "i18n": {
+     "es": "Es una tos seca.",
+     "pt-BR": "É uma tosse seca."
+    }
+   },
+   {
+    "en": "I'm coughing up mucus.",
+    "i18n": {
+     "es": "Estoy tosiendo con flema.",
+     "pt-BR": "Estou tossindo com catarro."
+    }
+   },
+   {
+    "en": "How often do I take it?",
+    "i18n": {
+     "es": "¿Cada cuánto la tomo?",
+     "pt-BR": "De quanto em quanto tempo eu tomo?"
+    }
+   },
+   {
+    "en": "Does it make you sleepy?",
+    "i18n": {
+     "es": "¿Da sueño?",
+     "pt-BR": "Dá sono?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "En la farmacia",
+    "pt-BR": "Na farmácia"
+   },
+   "setting": {
+    "es": "Estás en una farmacia. Tienes tos y necesitas medicina. El farmacéutico te hará preguntas.",
+    "pt-BR": "Você está numa farmácia. Está com tosse e precisa de um remédio. O farmacêutico vai fazer perguntas."
+   },
+   "openingLine": {
+    "es": "Hola, ¿en qué te puedo ayudar hoy?",
+    "pt-BR": "Oi, em que posso ajudar hoje?"
+   }
+  }
+ },
+ {
+  "id": "doctor-appointment",
+  "area": "health",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "priya",
+  "title": "Make a doctor appointment",
+  "setting": "You're at the front desk of a clinic. You need an appointment, and you will talk to Priya, the receptionist.",
+  "partnerRole": "receptionist",
+  "learnerGoal": "Make an appointment and ask the cost without insurance.",
+  "openingLine": "Good morning, Valley Clinic. How can I help you?",
+  "freeze": "After the learner gives their name and date of birth, ask: \"What is the reason for your visit?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for an appointment",
+    "i18n": {
+     "es": "Pide una cita",
+     "pt-BR": "Peça uma consulta"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give your name and birthday",
+    "i18n": {
+     "es": "Di tu nombre y fecha de nacimiento",
+     "pt-BR": "Diga seu nome e data de nascimento"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask the cost without insurance",
+    "i18n": {
+     "es": "Pregunta el costo sin seguro",
+     "pt-BR": "Pergunte o preço sem seguro"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I need an appointment, please.",
+    "i18n": {
+     "es": "Necesito una cita, por favor.",
+     "pt-BR": "Preciso marcar uma consulta, por favor."
+    }
+   },
+   {
+    "en": "My name is Ana Lopez.",
+    "i18n": {
+     "es": "Me llamo Ana López.",
+     "pt-BR": "Meu nome é Ana Lopes."
+    }
+   },
+   {
+    "en": "My date of birth is May 3, 1988.",
+    "i18n": {
+     "es": "Mi fecha de nacimiento es el 3 de mayo de 1988.",
+     "pt-BR": "Minha data de nascimento é 3 de maio de 1988."
+    }
+   },
+   {
+    "en": "Do you have any times next week?",
+    "i18n": {
+     "es": "¿Tienen horarios la próxima semana?",
+     "pt-BR": "Vocês têm horários na semana que vem?"
+    }
+   },
+   {
+    "en": "How much is it without insurance?",
+    "i18n": {
+     "es": "¿Cuánto cuesta sin seguro?",
+     "pt-BR": "Quanto custa sem plano de saúde?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Pedir cita con el médico",
+    "pt-BR": "Marcar consulta médica"
+   },
+   "setting": {
+    "es": "Estás en la recepción de una clínica. Necesitas una cita, y vas a hablar con Priya, la recepcionista.",
+    "pt-BR": "Você está na recepção de uma clínica. Você precisa marcar uma consulta e vai falar com a Priya, a recepcionista."
+   },
+   "openingLine": {
+    "es": "Buenos días, Clínica Valley. ¿En qué te puedo ayudar?",
+    "pt-BR": "Bom dia, Clínica Valley. Como posso ajudar você?"
+   }
+  }
+ },
+ {
+  "id": "describe-pain",
+  "area": "health",
+  "level": "A2",
+  "minutes": 5,
+  "characterId": "tom",
+  "title": "Describe your pain",
+  "setting": "You're in an exam room with a pain that won't go away. You need to tell Tom, the doctor, where it hurts and how bad it is.",
+  "partnerRole": "doctor",
+  "learnerGoal": "Say where it hurts, since when, and how bad the pain is.",
+  "openingLine": "Good afternoon. Please sit down. What brings you in today?",
+  "freeze": "After the learner says where it hurts, ask: \"Can you describe the pain? Is it sharp, dull, or burning?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say where it hurts",
+    "i18n": {
+     "es": "Di dónde te duele",
+     "pt-BR": "Diga onde dói"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say when it started",
+    "i18n": {
+     "es": "Di desde cuándo te duele",
+     "pt-BR": "Diga desde quando dói"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Say how bad the pain is",
+    "i18n": {
+     "es": "Di qué tan fuerte es el dolor",
+     "pt-BR": "Diga o quanto a dor é forte"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My back hurts.",
+    "i18n": {
+     "es": "Me duele la espalda.",
+     "pt-BR": "Minhas costas doem."
+    }
+   },
+   {
+    "en": "It started three days ago.",
+    "i18n": {
+     "es": "Empezó hace tres días.",
+     "pt-BR": "Começou há três dias."
+    }
+   },
+   {
+    "en": "It hurts when I walk.",
+    "i18n": {
+     "es": "Me duele cuando camino.",
+     "pt-BR": "Dói quando eu ando."
+    }
+   },
+   {
+    "en": "The pain is a seven out of ten.",
+    "i18n": {
+     "es": "El dolor es un siete de diez.",
+     "pt-BR": "A dor é sete em dez."
+    }
+   },
+   {
+    "en": "It's worse at night.",
+    "i18n": {
+     "es": "Es peor en la noche.",
+     "pt-BR": "É pior à noite."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Describe tu dolor",
+    "pt-BR": "Descreva sua dor"
+   },
+   "setting": {
+    "es": "Estás en un consultorio con un dolor que no se va. Tienes que decirle a Tom, el doctor, dónde te duele y qué tan fuerte es.",
+    "pt-BR": "Você está em um consultório com uma dor que não passa. Você precisa dizer ao Tom, o médico, onde dói e o quanto é forte."
+   },
+   "openingLine": {
+    "es": "Buenas tardes. Siéntate, por favor. ¿Qué te trae por aquí hoy?",
+    "pt-BR": "Boa tarde. Sente-se, por favor. O que traz você aqui hoje?"
+   }
+  }
+ },
+ {
+  "id": "urgent-care",
+  "area": "health",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "grace",
+  "title": "Cut at urgent care",
+  "setting": "You're at urgent care check-in with a cut on your hand from work. You need to explain what happened, and Grace, the receptionist, will talk to you.",
+  "partnerRole": "receptionist",
+  "learnerGoal": "Explain your work injury, answer the intake questions, and ask about the wait.",
+  "openingLine": "Hi there, come on up. What happened to your hand?",
+  "freeze": "After the learner explains the cut, ask: \"Is this a work injury, and have you had a tetanus shot recently?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Explain how you got hurt",
+    "i18n": {
+     "es": "Explica cómo te lastimaste",
+     "pt-BR": "Explique como você se machucou"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Answer the intake questions",
+    "i18n": {
+     "es": "Responde las preguntas del registro",
+     "pt-BR": "Responda às perguntas do cadastro"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask how long the wait is",
+    "i18n": {
+     "es": "Pregunta cuánto hay que esperar",
+     "pt-BR": "Pergunte quanto tempo vai esperar"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I cut my hand at work today.",
+    "i18n": {
+     "es": "Me corté la mano en el trabajo hoy.",
+     "pt-BR": "Eu cortei a mão no trabalho hoje."
+    }
+   },
+   {
+    "en": "It happened about an hour ago.",
+    "i18n": {
+     "es": "Pasó hace como una hora.",
+     "pt-BR": "Aconteceu há mais ou menos uma hora."
+    }
+   },
+   {
+    "en": "I'm not allergic to any medicine.",
+    "i18n": {
+     "es": "No soy alérgico a ningún medicamento.",
+     "pt-BR": "Não tenho alergia a nenhum remédio."
+    }
+   },
+   {
+    "en": "Do I need to fill out a form?",
+    "i18n": {
+     "es": "¿Tengo que llenar un formulario?",
+     "pt-BR": "Preciso preencher um formulário?"
+    }
+   },
+   {
+    "en": "How long is the wait?",
+    "i18n": {
+     "es": "¿Cuánto tiempo hay que esperar?",
+     "pt-BR": "Quanto tempo de espera?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Corte en urgencias",
+    "pt-BR": "Corte no pronto atendimento"
+   },
+   "setting": {
+    "es": "Estás en el registro de una clínica de urgencias con un corte en la mano que te hiciste en el trabajo. Tienes que explicar qué pasó, y Grace, la recepcionista, hablará contigo.",
+    "pt-BR": "Você está na recepção de um pronto atendimento com um corte na mão que fez no trabalho. Você precisa explicar o que aconteceu, e a Grace, a recepcionista, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Hola, pasa por aquí. ¿Qué le pasó a tu mano?",
+    "pt-BR": "Oi, venha até aqui. O que aconteceu com a sua mão?"
+   }
+  }
+ },
+ {
+  "id": "rent-apartment",
+  "area": "home",
+  "level": "A2",
+  "minutes": 5,
+  "characterId": "marcus",
+  "title": "Call about an apartment",
+  "setting": "You saw an apartment ad and you're calling the number. You want to ask about the rent, and Marcus, the leasing agent, answers.",
+  "partnerRole": "leasing agent",
+  "learnerGoal": "Ask the rent, what is included, and when you can see the apartment.",
+  "openingLine": "Hey, this is Marcus. You calling about the one-bedroom?",
+  "freeze": "After the learner asks about the rent, ask: \"When are you looking to move in, and how many people will live there?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask how much the rent is",
+    "i18n": {
+     "es": "Pregunta cuánto es la renta",
+     "pt-BR": "Pergunte quanto é o aluguel"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask what is included",
+    "i18n": {
+     "es": "Pregunta qué incluye",
+     "pt-BR": "Pergunte o que está incluído"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask when you can visit",
+    "i18n": {
+     "es": "Pregunta cuándo puedes verlo",
+     "pt-BR": "Pergunte quando pode visitar"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I'm calling about the apartment.",
+    "i18n": {
+     "es": "Llamo por el apartamento.",
+     "pt-BR": "Estou ligando por causa do apartamento."
+    }
+   },
+   {
+    "en": "How much is the rent?",
+    "i18n": {
+     "es": "¿Cuánto es la renta?",
+     "pt-BR": "Quanto é o aluguel?"
+    }
+   },
+   {
+    "en": "Does the rent include water?",
+    "i18n": {
+     "es": "¿La renta incluye el agua?",
+     "pt-BR": "O aluguel inclui água?"
+    }
+   },
+   {
+    "en": "Can I see it this week?",
+    "i18n": {
+     "es": "¿Puedo verlo esta semana?",
+     "pt-BR": "Posso ver o apartamento esta semana?"
+    }
+   },
+   {
+    "en": "Is Saturday morning okay?",
+    "i18n": {
+     "es": "¿Le parece bien el sábado en la mañana?",
+     "pt-BR": "Sábado de manhã pode ser?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Llamar por un apartamento",
+    "pt-BR": "Ligar sobre um apartamento"
+   },
+   "setting": {
+    "es": "Viste un anuncio de un apartamento y estás llamando al número. Quieres preguntar por la renta, y contesta Marcus, el agente de alquileres.",
+    "pt-BR": "Você viu um anúncio de apartamento e está ligando para o número. Você quer perguntar sobre o aluguel, e quem atende é o Marcus, o corretor de locação."
+   },
+   "openingLine": {
+    "es": "Hola, habla Marcus. ¿Llamas por el de un dormitorio?",
+    "pt-BR": "Oi, é o Marcus. Você está ligando pelo de um quarto?"
+   }
+  }
+ },
+ {
+  "id": "broken-heater",
+  "area": "home",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "tom",
+  "title": "Broken heater",
+  "setting": "It's cold at home and the heater doesn't work. You're calling Tom, your landlord, to report it.",
+  "partnerRole": "landlord",
+  "learnerGoal": "Report the broken heater, say since when, and ask when it can be fixed.",
+  "openingLine": "Hello, this is Tom speaking. How can I help?",
+  "freeze": "After the learner says since when, ask: \"Can you tell me exactly what the heater is doing, or not doing?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say the heater is broken",
+    "i18n": {
+     "es": "Di que la calefacción no sirve",
+     "pt-BR": "Diga que o aquecedor quebrou"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say since when",
+    "i18n": {
+     "es": "Di desde cuándo",
+     "pt-BR": "Diga desde quando"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask when it can be fixed",
+    "i18n": {
+     "es": "Pregunta cuándo lo arreglan",
+     "pt-BR": "Pergunte quando vão consertar"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "The heater is broken.",
+    "i18n": {
+     "es": "La calefacción está dañada.",
+     "pt-BR": "O aquecedor está quebrado."
+    }
+   },
+   {
+    "en": "It stopped working two days ago.",
+    "i18n": {
+     "es": "Dejó de funcionar hace dos días.",
+     "pt-BR": "Parou de funcionar há dois dias."
+    }
+   },
+   {
+    "en": "It's very cold in the apartment.",
+    "i18n": {
+     "es": "Hace mucho frío en el apartamento.",
+     "pt-BR": "Está muito frio no apartamento."
+    }
+   },
+   {
+    "en": "When can someone fix it?",
+    "i18n": {
+     "es": "¿Cuándo puede venir alguien a arreglarla?",
+     "pt-BR": "Quando alguém pode vir consertar?"
+    }
+   },
+   {
+    "en": "I'm home after five o'clock.",
+    "i18n": {
+     "es": "Estoy en casa después de las cinco.",
+     "pt-BR": "Estou em casa depois das cinco."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Calefacción dañada",
+    "pt-BR": "Aquecedor quebrado"
+   },
+   "setting": {
+    "es": "Hace frío en casa y la calefacción no funciona. Estás llamando a Tom, tu arrendador, para avisarle.",
+    "pt-BR": "Está frio em casa e o aquecedor não funciona. Você está ligando para o Tom, seu senhorio, para avisar."
+   },
+   "openingLine": {
+    "es": "Hola, habla Tom. ¿En qué te puedo ayudar?",
+    "pt-BR": "Olá, aqui é o Tom. Em que posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "security-deposit",
+  "area": "home",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "priya",
+  "title": "Security deposit refund",
+  "setting": "You moved out of your apartment last month, and you're at the property manager's office. You want your security deposit back, and Priya, the property manager, will talk to you.",
+  "partnerRole": "property manager",
+  "learnerGoal": "Ask for your deposit back and ask about the deduction.",
+  "openingLine": "Hello, I'm Priya. You're here about your deposit, correct?",
+  "freeze": "After Priya mentions a $150 cleaning deduction and the learner reacts, ask: \"Do you disagree with this charge, and what would you like me to do?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for your deposit back",
+    "i18n": {
+     "es": "Pide que te devuelvan el depósito",
+     "pt-BR": "Peça seu depósito de volta"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask about the deduction",
+    "i18n": {
+     "es": "Pregunta por el descuento",
+     "pt-BR": "Pergunte sobre o desconto"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask for an itemized list",
+    "i18n": {
+     "es": "Pide una lista detallada",
+     "pt-BR": "Peça uma lista detalhada"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I moved out last month.",
+    "i18n": {
+     "es": "Me mudé el mes pasado.",
+     "pt-BR": "Eu me mudei no mês passado."
+    }
+   },
+   {
+    "en": "I'd like my security deposit back.",
+    "i18n": {
+     "es": "Quisiera que me devuelvan mi depósito de garantía.",
+     "pt-BR": "Gostaria de receber meu depósito caução de volta."
+    }
+   },
+   {
+    "en": "Why was money taken out?",
+    "i18n": {
+     "es": "¿Por qué descontaron dinero?",
+     "pt-BR": "Por que descontaram dinheiro?"
+    }
+   },
+   {
+    "en": "The apartment was clean when I left.",
+    "i18n": {
+     "es": "El apartamento estaba limpio cuando me fui.",
+     "pt-BR": "O apartamento estava limpo quando eu saí."
+    }
+   },
+   {
+    "en": "Can you send me a list of the charges?",
+    "i18n": {
+     "es": "¿Me puedes enviar una lista de los cargos?",
+     "pt-BR": "Você pode me enviar uma lista das cobranças?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Devolución del depósito",
+    "pt-BR": "Devolução do depósito caução"
+   },
+   "setting": {
+    "es": "Te mudaste del apartamento el mes pasado y estás en la oficina de administración. Quieres que te devuelvan tu depósito de garantía, y hablarás con Priya, la administradora.",
+    "pt-BR": "Você se mudou do apartamento no mês passado e está no escritório da administradora. Você quer seu depósito caução de volta e vai falar com a Priya, a administradora."
+   },
+   "openingLine": {
+    "es": "Hola, soy Priya. Viene por su depósito, ¿correcto?",
+    "pt-BR": "Olá, sou a Priya. Você veio por causa do depósito, certo?"
+   }
+  }
+ },
+ {
+  "id": "noisy-neighbor",
+  "area": "home",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "grace",
+  "title": "Noisy neighbor",
+  "setting": "Your neighbor plays loud music at night, and you can't sleep. You knock on the door, and Grace answers.",
+  "partnerRole": "neighbor",
+  "learnerGoal": "Politely ask her to keep the music down and agree on a quiet time.",
+  "openingLine": "Oh, hello there! Is everything all right, honey?",
+  "freeze": "After the learner explains the problem, ask: \"What time does the music bother you the most?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Greet your neighbor politely",
+    "i18n": {
+     "es": "Saluda a tu vecina con cortesía",
+     "pt-BR": "Cumprimente sua vizinha com educação"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask her to lower the music",
+    "i18n": {
+     "es": "Pídele que baje la música",
+     "pt-BR": "Peça para ela baixar a música"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Agree on a quiet time",
+    "i18n": {
+     "es": "Acuerden una hora de silencio",
+     "pt-BR": "Combinem um horário de silêncio"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Sorry to bother you.",
+    "i18n": {
+     "es": "Disculpa la molestia.",
+     "pt-BR": "Desculpe incomodar."
+    }
+   },
+   {
+    "en": "The music is loud at night.",
+    "i18n": {
+     "es": "La música está muy fuerte en la noche.",
+     "pt-BR": "A música está muito alta à noite."
+    }
+   },
+   {
+    "en": "Can you turn it down, please?",
+    "i18n": {
+     "es": "¿Puedes bajarla, por favor?",
+     "pt-BR": "Você pode abaixar o volume, por favor?"
+    }
+   },
+   {
+    "en": "I have to wake up early.",
+    "i18n": {
+     "es": "Tengo que levantarme temprano.",
+     "pt-BR": "Eu preciso acordar cedo."
+    }
+   },
+   {
+    "en": "Is ten o'clock okay?",
+    "i18n": {
+     "es": "¿Te parece bien a las diez?",
+     "pt-BR": "Às dez horas está bom?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Vecina ruidosa",
+    "pt-BR": "Vizinha barulhenta"
+   },
+   "setting": {
+    "es": "Tu vecina pone música fuerte en la noche y no puedes dormir. Tocas a su puerta, y Grace te abre.",
+    "pt-BR": "Sua vizinha toca música alta à noite e você não consegue dormir. Você bate na porta dela, e a Grace atende."
+   },
+   "openingLine": {
+    "es": "¡Ay, hola! ¿Está todo bien, cariño?",
+    "pt-BR": "Ah, olá! Está tudo bem, querido?"
+   }
+  }
+ },
+ {
+  "id": "fast-food",
+  "area": "food",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "marcus",
+  "title": "Order fast food",
+  "setting": "You're at a fast-food counter and you're hungry. Marcus, the cashier, takes your order.",
+  "partnerRole": "cashier",
+  "learnerGoal": "Order a meal, choose a drink, and say for here or to go.",
+  "openingLine": "Hi! What can I get you?",
+  "freeze": "After the learner orders food, ask: \"Would you like to make it a combo with fries and a drink?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Order a burger meal",
+    "i18n": {
+     "es": "Pide una hamburguesa combo",
+     "pt-BR": "Peça um combo de hambúrguer"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Choose a drink",
+    "i18n": {
+     "es": "Elige una bebida",
+     "pt-BR": "Escolha uma bebida"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Say for here or to go",
+    "i18n": {
+     "es": "Di si es para aquí o llevar",
+     "pt-BR": "Diga se é para comer aqui ou levar"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I'd like a cheeseburger, please.",
+    "i18n": {
+     "es": "Quiero una hamburguesa con queso, por favor.",
+     "pt-BR": "Eu quero um cheeseburger, por favor."
+    }
+   },
+   {
+    "en": "A small Coke, please.",
+    "i18n": {
+     "es": "Una Coca-Cola pequeña, por favor.",
+     "pt-BR": "Uma Coca-Cola pequena, por favor."
+    }
+   },
+   {
+    "en": "Can I have fries?",
+    "i18n": {
+     "es": "¿Me das papas fritas?",
+     "pt-BR": "Pode ser com batata frita?"
+    }
+   },
+   {
+    "en": "For here.",
+    "i18n": {
+     "es": "Para comer aquí.",
+     "pt-BR": "Para comer aqui."
+    }
+   },
+   {
+    "en": "To go, please.",
+    "i18n": {
+     "es": "Para llevar, por favor.",
+     "pt-BR": "Para viagem, por favor."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Pedir comida rápida",
+    "pt-BR": "Pedir fast food"
+   },
+   "setting": {
+    "es": "Estás en el mostrador de un restaurante de comida rápida y tienes hambre. Marcus, el cajero, toma tu pedido.",
+    "pt-BR": "Você está no balcão de uma lanchonete fast food e está com fome. O Marcus, o caixa, anota seu pedido."
+   },
+   "openingLine": {
+    "es": "¡Hola! ¿Qué te sirvo?",
+    "pt-BR": "Oi! O que vai ser?"
+   }
+  }
+ },
+ {
+  "id": "restaurant",
+  "area": "food",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "luis",
+  "title": "Dinner at a restaurant",
+  "setting": "You're at a restaurant with your family. You want a table, your dinner, and a safe meal for your allergy. Luis, your server, will talk to you.",
+  "partnerRole": "server",
+  "learnerGoal": "Get a table, order dinner, and ask if a dish has food you are allergic to.",
+  "openingLine": "Hi, welcome! How many people today?",
+  "freeze": "After you order your meal, ask: \"Can you tell me what you're allergic to and what you'd like instead?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for a table",
+    "i18n": {
+     "es": "Pide una mesa",
+     "pt-BR": "Peça uma mesa"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Order your meal",
+    "i18n": {
+     "es": "Pide tu comida",
+     "pt-BR": "Peça sua refeição"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about the ingredient",
+    "i18n": {
+     "es": "Pregunta por el ingrediente",
+     "pt-BR": "Pergunte sobre o ingrediente"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "A table for three, please.",
+    "i18n": {
+     "es": "Una mesa para tres, por favor.",
+     "pt-BR": "Uma mesa para três, por favor."
+    }
+   },
+   {
+    "en": "I'd like the chicken, please.",
+    "i18n": {
+     "es": "Quisiera el pollo, por favor.",
+     "pt-BR": "Eu gostaria do frango, por favor."
+    }
+   },
+   {
+    "en": "I'm allergic to peanuts.",
+    "i18n": {
+     "es": "Soy alérgico a los cacahuates.",
+     "pt-BR": "Sou alérgico a amendoim."
+    }
+   },
+   {
+    "en": "Does this have nuts?",
+    "i18n": {
+     "es": "¿Esto tiene nueces?",
+     "pt-BR": "Isso tem nozes?"
+    }
+   },
+   {
+    "en": "Can I have the check, please?",
+    "i18n": {
+     "es": "¿Me trae la cuenta, por favor?",
+     "pt-BR": "Pode trazer a conta, por favor?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Cena en un restaurante",
+    "pt-BR": "Jantar em um restaurante"
+   },
+   "setting": {
+    "es": "Estás en un restaurante con tu familia. Quieres una mesa, tu cena y una comida segura para tu alergia. Hablarás con Luis, tu mesero.",
+    "pt-BR": "Você está em um restaurante com sua família. Você quer uma mesa, seu jantar e uma refeição segura para a sua alergia. Você vai falar com o Luis, seu garçom."
+   },
+   "openingLine": {
+    "es": "¡Hola, bienvenido! ¿Cuántas personas son hoy?",
+    "pt-BR": "Olá, bem-vindo! Quantas pessoas hoje?"
+   }
+  }
+ },
+ {
+  "id": "grocery-store",
+  "area": "food",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "grace",
+  "title": "Find rice and eggs",
+  "setting": "You're in a grocery store. You need rice and eggs, and you saw a sale sign. Grace, a store worker, will talk to you.",
+  "partnerRole": "grocery store worker",
+  "learnerGoal": "Find rice and eggs and ask about a sale price.",
+  "openingLine": "Hi there, honey. Can I help you find something?",
+  "freeze": "After you find out where the eggs are, ask: \"What else do you need for dinner tonight?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask where the rice is",
+    "i18n": {
+     "es": "Pregunta dónde está el arroz",
+     "pt-BR": "Pergunte onde está o arroz"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask where the eggs are",
+    "i18n": {
+     "es": "Pregunta dónde están los huevos",
+     "pt-BR": "Pergunte onde estão os ovos"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about the sale price",
+    "i18n": {
+     "es": "Pregunta por el precio de oferta",
+     "pt-BR": "Pergunte o preço da promoção"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Where is the rice?",
+    "i18n": {
+     "es": "¿Dónde está el arroz?",
+     "pt-BR": "Onde está o arroz?"
+    }
+   },
+   {
+    "en": "Where are the eggs?",
+    "i18n": {
+     "es": "¿Dónde están los huevos?",
+     "pt-BR": "Onde estão os ovos?"
+    }
+   },
+   {
+    "en": "How much is this?",
+    "i18n": {
+     "es": "¿Cuánto cuesta esto?",
+     "pt-BR": "Quanto custa isto?"
+    }
+   },
+   {
+    "en": "Is this on sale?",
+    "i18n": {
+     "es": "¿Esto está en oferta?",
+     "pt-BR": "Isto está em promoção?"
+    }
+   },
+   {
+    "en": "Thank you very much.",
+    "i18n": {
+     "es": "Muchas gracias.",
+     "pt-BR": "Muito obrigado."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Busca arroz y huevos",
+    "pt-BR": "Encontre arroz e ovos"
+   },
+   "setting": {
+    "es": "Estás en un supermercado. Necesitas arroz y huevos, y viste un letrero de oferta. Hablarás con Grace, una empleada de la tienda.",
+    "pt-BR": "Você está em um supermercado. Você precisa de arroz e ovos e viu uma placa de promoção. Você vai falar com a Grace, uma funcionária da loja."
+   },
+   "openingLine": {
+    "es": "Hola, cariño. ¿Te ayudo a encontrar algo?",
+    "pt-BR": "Oi, querido. Posso ajudar você a encontrar alguma coisa?"
+   }
+  }
+ },
+ {
+  "id": "coffee-shop",
+  "area": "food",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "Coffee and a snack",
+  "setting": "You're at a coffee shop. You want a coffee and something to eat, and then you pay. Ana, the barista, will talk to you.",
+  "partnerRole": "barista",
+  "learnerGoal": "Order a coffee and a snack, give your name, and pay.",
+  "openingLine": "Hi! What can I get for you?",
+  "freeze": "After you order your coffee, ask: \"Would you like any milk or sugar, and what size?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Order a coffee",
+    "i18n": {
+     "es": "Pide un café",
+     "pt-BR": "Peça um café"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Order something to eat",
+    "i18n": {
+     "es": "Pide algo de comer",
+     "pt-BR": "Peça algo para comer"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Give your name and pay",
+    "i18n": {
+     "es": "Da tu nombre y paga",
+     "pt-BR": "Diga seu nome e pague"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "A small coffee, please.",
+    "i18n": {
+     "es": "Un café chico, por favor.",
+     "pt-BR": "Um café pequeno, por favor."
+    }
+   },
+   {
+    "en": "I'd like a muffin.",
+    "i18n": {
+     "es": "Quiero un muffin.",
+     "pt-BR": "Quero um muffin."
+    }
+   },
+   {
+    "en": "My name is Rosa.",
+    "i18n": {
+     "es": "Me llamo Rosa.",
+     "pt-BR": "Meu nome é Rosa."
+    }
+   },
+   {
+    "en": "Can I pay by card?",
+    "i18n": {
+     "es": "¿Puedo pagar con tarjeta?",
+     "pt-BR": "Posso pagar com cartão?"
+    }
+   },
+   {
+    "en": "To go, please.",
+    "i18n": {
+     "es": "Para llevar, por favor.",
+     "pt-BR": "Para viagem, por favor."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Café y algo de comer",
+    "pt-BR": "Café e um lanche"
+   },
+   "setting": {
+    "es": "Estás en una cafetería. Quieres un café y algo de comer, y luego pagar. Hablarás con Ana, la barista.",
+    "pt-BR": "Você está em uma cafeteria. Você quer um café e algo para comer, e depois pagar. Você vai falar com a Ana, a barista."
+   },
+   "openingLine": {
+    "es": "¡Hola! ¿Qué te sirvo?",
+    "pt-BR": "Oi! O que posso servir para você?"
+   }
+  }
+ },
+ {
+  "id": "job-interview",
+  "area": "work",
+  "level": "B1",
+  "minutes": 6,
+  "characterId": "priya",
+  "title": "Warehouse job interview",
+  "setting": "You're at an interview for a warehouse or restaurant job. You want to talk about your experience and schedule, and ask about pay. Priya, the hiring manager, will talk to you.",
+  "partnerRole": "hiring manager",
+  "learnerGoal": "Describe your experience, explain your schedule, and ask about pay.",
+  "openingLine": "Hello, please have a seat. Tell me about your experience.",
+  "freeze": "After you describe your experience, ask: \"Can you tell me about a time you solved a problem at work?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Describe your work experience",
+    "i18n": {
+     "es": "Describe tu experiencia laboral",
+     "pt-BR": "Descreva sua experiência de trabalho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Explain your availability",
+    "i18n": {
+     "es": "Explica tu disponibilidad",
+     "pt-BR": "Explique sua disponibilidade"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about the pay",
+    "i18n": {
+     "es": "Pregunta por el pago",
+     "pt-BR": "Pergunte sobre o pagamento"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I have two years of experience in a warehouse.",
+    "i18n": {
+     "es": "Tengo dos años de experiencia en un almacén.",
+     "pt-BR": "Tenho dois anos de experiência em um depósito."
+    }
+   },
+   {
+    "en": "I can work mornings or evenings.",
+    "i18n": {
+     "es": "Puedo trabajar por la mañana o por la noche.",
+     "pt-BR": "Posso trabalhar de manhã ou à noite."
+    }
+   },
+   {
+    "en": "I'm available Monday through Saturday.",
+    "i18n": {
+     "es": "Estoy disponible de lunes a sábado.",
+     "pt-BR": "Estou disponível de segunda a sábado."
+    }
+   },
+   {
+    "en": "What is the hourly pay?",
+    "i18n": {
+     "es": "¿Cuánto pagan por hora?",
+     "pt-BR": "Quanto vocês pagam por hora?"
+    }
+   },
+   {
+    "en": "When will I hear from you?",
+    "i18n": {
+     "es": "¿Cuándo me darán una respuesta?",
+     "pt-BR": "Quando vocês vão me dar uma resposta?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Entrevista en un almacén",
+    "pt-BR": "Entrevista em um depósito"
+   },
+   "setting": {
+    "es": "Estás en una entrevista para un trabajo en un almacén o restaurante. Quieres hablar de tu experiencia y tu horario, y preguntar por el pago. Hablarás con Priya, la gerente de contratación.",
+    "pt-BR": "Você está em uma entrevista para um emprego em um depósito ou restaurante. Você quer falar sobre sua experiência e seu horário, e perguntar sobre o pagamento. Você vai falar com a Priya, a gerente de contratação."
+   },
+   "openingLine": {
+    "es": "Hola, siéntese, por favor. Cuénteme sobre su experiencia.",
+    "pt-BR": "Olá, sente-se, por favor. Fale-me sobre sua experiência."
+   }
+  }
+ },
+ {
+  "id": "first-day",
+  "area": "work",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "luis",
+  "title": "First day at work",
+  "setting": "You're starting a new job today. You want to meet a coworker and learn where things are. Luis, a coworker, will talk to you.",
+  "partnerRole": "coworker",
+  "learnerGoal": "Introduce yourself and ask where things are and when the break is.",
+  "openingLine": "Hey, you must be new. I'm Luis. Nice to meet you.",
+  "freeze": "After you introduce yourself, ask: \"What kind of work did you do before this job?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Introduce yourself to Luis",
+    "i18n": {
+     "es": "Preséntate a Luis",
+     "pt-BR": "Apresente-se ao Luis"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask where things are",
+    "i18n": {
+     "es": "Pregunta dónde están las cosas",
+     "pt-BR": "Pergunte onde ficam as coisas"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about break time",
+    "i18n": {
+     "es": "Pregunta por el descanso",
+     "pt-BR": "Pergunte sobre o intervalo"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Nice to meet you. I'm Maria.",
+    "i18n": {
+     "es": "Mucho gusto. Soy María.",
+     "pt-BR": "Prazer em conhecer você. Eu sou a Maria."
+    }
+   },
+   {
+    "en": "Where is the break room?",
+    "i18n": {
+     "es": "¿Dónde está la sala de descanso?",
+     "pt-BR": "Onde fica a sala de descanso?"
+    }
+   },
+   {
+    "en": "Where can I put my bag?",
+    "i18n": {
+     "es": "¿Dónde puedo dejar mi bolsa?",
+     "pt-BR": "Onde posso deixar minha bolsa?"
+    }
+   },
+   {
+    "en": "What time is the break?",
+    "i18n": {
+     "es": "¿A qué hora es el descanso?",
+     "pt-BR": "A que horas é o intervalo?"
+    }
+   },
+   {
+    "en": "Can you show me, please?",
+    "i18n": {
+     "es": "¿Me lo puedes mostrar, por favor?",
+     "pt-BR": "Você pode me mostrar, por favor?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Primer día de trabajo",
+    "pt-BR": "Primeiro dia de trabalho"
+   },
+   "setting": {
+    "es": "Hoy empiezas un trabajo nuevo. Quieres conocer a un compañero y saber dónde están las cosas. Hablarás con Luis, un compañero de trabajo.",
+    "pt-BR": "Hoje você começa um emprego novo. Você quer conhecer um colega e saber onde ficam as coisas. Você vai falar com o Luis, um colega de trabalho."
+   },
+   "openingLine": {
+    "es": "Hola, tú eres el nuevo. Soy Luis. Mucho gusto.",
+    "pt-BR": "Oi, você deve ser o novato. Eu sou o Luis. Prazer."
+   }
+  }
+ },
+ {
+  "id": "day-off",
+  "area": "work",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "marcus",
+  "title": "Ask for Friday off",
+  "setting": "You're at work and you need Friday off for a family reason. You want to ask your manager and offer to switch shifts. Marcus, your manager, will talk to you.",
+  "partnerRole": "manager",
+  "learnerGoal": "Ask for Friday off, give your reason, and offer to switch shifts.",
+  "openingLine": "Hey, come on in. What's going on?",
+  "freeze": "After you ask for Friday off, ask: \"Okay, but who's going to cover your shift?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for Friday off",
+    "i18n": {
+     "es": "Pide el viernes libre",
+     "pt-BR": "Peça a sexta-feira de folga"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give the family reason",
+    "i18n": {
+     "es": "Explica el motivo familiar",
+     "pt-BR": "Explique o motivo familiar"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Offer to switch shifts",
+    "i18n": {
+     "es": "Ofrece cambiar de turno",
+     "pt-BR": "Ofereça trocar de turno"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Can I have Friday off?",
+    "i18n": {
+     "es": "¿Puedo tener el viernes libre?",
+     "pt-BR": "Posso folgar na sexta-feira?"
+    }
+   },
+   {
+    "en": "I have a family event.",
+    "i18n": {
+     "es": "Tengo un evento familiar.",
+     "pt-BR": "Tenho um evento de família."
+    }
+   },
+   {
+    "en": "My mother has a doctor's appointment.",
+    "i18n": {
+     "es": "Mi mamá tiene una cita con el médico.",
+     "pt-BR": "Minha mãe tem consulta médica."
+    }
+   },
+   {
+    "en": "I can work Saturday instead.",
+    "i18n": {
+     "es": "Puedo trabajar el sábado en su lugar.",
+     "pt-BR": "Posso trabalhar no sábado no lugar."
+    }
+   },
+   {
+    "en": "Can I switch with Carlos?",
+    "i18n": {
+     "es": "¿Puedo cambiar con Carlos?",
+     "pt-BR": "Posso trocar com o Carlos?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Pide el viernes libre",
+    "pt-BR": "Peça folga na sexta"
+   },
+   "setting": {
+    "es": "Estás en el trabajo y necesitas el viernes libre por un motivo familiar. Quieres pedírselo a tu jefe y ofrecer cambiar de turno. Hablarás con Marcus, tu jefe.",
+    "pt-BR": "Você está no trabalho e precisa de folga na sexta-feira por um motivo familiar. Você quer pedir ao seu gerente e oferecer trocar de turno. Você vai falar com o Marcus, seu gerente."
+   },
+   "openingLine": {
+    "es": "Hola, pasa. ¿Qué pasa?",
+    "pt-BR": "Oi, entra. O que houve?"
+   }
+  }
+ },
+ {
+  "id": "payroll-problem",
+  "area": "work",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "tom",
+  "title": "Missing overtime pay",
+  "setting": "Your paycheck is missing overtime hours. You want to explain the problem and find out when it will be fixed. Tom, from payroll, will talk to you.",
+  "partnerRole": "payroll clerk",
+  "learnerGoal": "Explain the missing overtime hours and ask when it will be fixed.",
+  "openingLine": "Good morning. How can I help you today?",
+  "freeze": "After you explain the problem, ask: \"Do you have any record of the hours you worked?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Explain the missing overtime",
+    "i18n": {
+     "es": "Explica las horas extra faltantes",
+     "pt-BR": "Explique as horas extras que faltam"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give your hours",
+    "i18n": {
+     "es": "Di tus horas trabajadas",
+     "pt-BR": "Diga as horas que trabalhou"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask when it's fixed",
+    "i18n": {
+     "es": "Pregunta cuándo se arregla",
+     "pt-BR": "Pergunte quando será corrigido"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My paycheck is missing overtime hours.",
+    "i18n": {
+     "es": "A mi cheque le faltan horas extra.",
+     "pt-BR": "No meu contracheque faltam horas extras."
+    }
+   },
+   {
+    "en": "I worked ten extra hours last week.",
+    "i18n": {
+     "es": "Trabajé diez horas extra la semana pasada.",
+     "pt-BR": "Trabalhei dez horas extras na semana passada."
+    }
+   },
+   {
+    "en": "I have my schedule here.",
+    "i18n": {
+     "es": "Aquí tengo mi horario.",
+     "pt-BR": "Tenho meu horário aqui."
+    }
+   },
+   {
+    "en": "When will it be fixed?",
+    "i18n": {
+     "es": "¿Cuándo lo van a corregir?",
+     "pt-BR": "Quando isso será corrigido?"
+    }
+   },
+   {
+    "en": "Can you send me an email to confirm?",
+    "i18n": {
+     "es": "¿Me puede enviar un correo para confirmar?",
+     "pt-BR": "Você pode me enviar um e-mail para confirmar?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Horas extra sin pagar",
+    "pt-BR": "Horas extras não pagas"
+   },
+   "setting": {
+    "es": "A tu cheque le faltan horas extra. Quieres explicar el problema y saber cuándo se va a arreglar. Hablarás con Tom, de nómina.",
+    "pt-BR": "No seu contracheque faltam horas extras. Você quer explicar o problema e saber quando será corrigido. Você vai falar com o Tom, do departamento de folha de pagamento."
+   },
+   "openingLine": {
+    "es": "Buenos días. ¿En qué le puedo ayudar hoy?",
+    "pt-BR": "Bom dia. Em que posso ajudá-lo hoje?"
+   }
+  }
+ },
+ {
+  "id": "bank-account",
+  "area": "money",
+  "level": "A2",
+  "minutes": 5,
+  "characterId": "priya",
+  "title": "Open a checking account",
+  "setting": "You're at a bank to open a checking account. You'll show your ID and ask about fees. Priya, a bank representative, will talk to you.",
+  "partnerRole": "bank representative",
+  "learnerGoal": "Open a checking account, answer ID questions, and ask about fees.",
+  "openingLine": "Welcome. How can I help you today?",
+  "freeze": "After you show your ID, ask: \"What's your address, and how will you use this account?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask to open an account",
+    "i18n": {
+     "es": "Pide abrir una cuenta",
+     "pt-BR": "Peça para abrir uma conta"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Show your ID",
+    "i18n": {
+     "es": "Muestra tu identificación",
+     "pt-BR": "Mostre seu documento"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about monthly fees",
+    "i18n": {
+     "es": "Pregunta por las comisiones",
+     "pt-BR": "Pergunte sobre as tarifas mensais"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want to open a checking account.",
+    "i18n": {
+     "es": "Quiero abrir una cuenta de cheques.",
+     "pt-BR": "Quero abrir uma conta corrente."
+    }
+   },
+   {
+    "en": "Here is my ID.",
+    "i18n": {
+     "es": "Aquí está mi identificación.",
+     "pt-BR": "Aqui está o meu documento."
+    }
+   },
+   {
+    "en": "Is there a monthly fee?",
+    "i18n": {
+     "es": "¿Hay una comisión mensual?",
+     "pt-BR": "Existe uma tarifa mensal?"
+    }
+   },
+   {
+    "en": "How much is the fee?",
+    "i18n": {
+     "es": "¿Cuánto es la comisión?",
+     "pt-BR": "Quanto é a tarifa?"
+    }
+   },
+   {
+    "en": "Can I get a debit card?",
+    "i18n": {
+     "es": "¿Puedo tener una tarjeta de débito?",
+     "pt-BR": "Posso ter um cartão de débito?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Abrir una cuenta de cheques",
+    "pt-BR": "Abrir uma conta corrente"
+   },
+   "setting": {
+    "es": "Estás en un banco para abrir una cuenta de cheques. Mostrarás tu identificación y preguntarás por las comisiones. Hablarás con Priya, una representante del banco.",
+    "pt-BR": "Você está em um banco para abrir uma conta corrente. Você vai mostrar seu documento e perguntar sobre as tarifas. Você vai falar com a Priya, uma representante do banco."
+   },
+   "openingLine": {
+    "es": "Bienvenido. ¿En qué le puedo ayudar hoy?",
+    "pt-BR": "Bem-vindo. Em que posso ajudá-lo hoje?"
+   }
+  }
+ },
+ {
+  "id": "wrong-bill",
+  "area": "money",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "marcus",
+  "title": "Wrong charge on bill",
+  "setting": "You're at a phone company store. There is a charge on your bill that is wrong. You talk to Marcus, a store representative.",
+  "partnerRole": "phone store representative",
+  "learnerGoal": "Get the wrong charge removed from your bill.",
+  "openingLine": "Hey, welcome in! What's going on with your account today?",
+  "freeze": "After the learner shows the charge, ask: \"Can you explain why you think this charge is a mistake?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Show the wrong charge",
+    "i18n": {
+     "es": "Muestra el cargo equivocado",
+     "pt-BR": "Mostre a cobrança errada"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say you didn't buy it",
+    "i18n": {
+     "es": "Di que tú no lo compraste",
+     "pt-BR": "Diga que você não comprou isso"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask them to remove it",
+    "i18n": {
+     "es": "Pide que lo quiten",
+     "pt-BR": "Peça para remover"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "There's a charge on my bill I don't understand.",
+    "i18n": {
+     "es": "Hay un cargo en mi factura que no entiendo.",
+     "pt-BR": "Há uma cobrança na minha fatura que eu não entendo."
+    }
+   },
+   {
+    "en": "I didn't sign up for this service.",
+    "i18n": {
+     "es": "Yo no me inscribí en este servicio.",
+     "pt-BR": "Eu não contratei este serviço."
+    }
+   },
+   {
+    "en": "Can you remove this charge, please?",
+    "i18n": {
+     "es": "¿Puede quitar este cargo, por favor?",
+     "pt-BR": "Você pode remover essa cobrança, por favor?"
+    }
+   },
+   {
+    "en": "Could you speak a little slower?",
+    "i18n": {
+     "es": "¿Podría hablar un poco más despacio?",
+     "pt-BR": "Você poderia falar um pouco mais devagar?"
+    }
+   },
+   {
+    "en": "Will I see the change on my next bill?",
+    "i18n": {
+     "es": "¿Veré el cambio en mi próxima factura?",
+     "pt-BR": "Vou ver a mudança na minha próxima fatura?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Cargo equivocado en la factura",
+    "pt-BR": "Cobrança errada na fatura"
+   },
+   "setting": {
+    "es": "Estás en una tienda de la compañía telefónica. Hay un cargo equivocado en tu factura. Hablas con Marcus, un representante de la tienda.",
+    "pt-BR": "Você está em uma loja da operadora de telefone. Há uma cobrança errada na sua fatura. Você fala com Marcus, um atendente da loja."
+   },
+   "openingLine": {
+    "es": "¡Hola, bienvenido! ¿Qué pasa con tu cuenta hoy?",
+    "pt-BR": "Oi, seja bem-vindo! O que está acontecendo com a sua conta hoje?"
+   }
+  }
+ },
+ {
+  "id": "return-item",
+  "area": "money",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "grace",
+  "title": "Return a jacket",
+  "setting": "You're at a clothing store. You need to return a jacket that doesn't fit. You talk to Grace, a store clerk.",
+  "partnerRole": "store clerk",
+  "learnerGoal": "Return the jacket with your receipt and get your money back.",
+  "openingLine": "Hi there, hon! How can I help you today?",
+  "freeze": "After the learner asks for their money back, ask: \"Would you like the money back on your card, or store credit?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say the jacket doesn't fit",
+    "i18n": {
+     "es": "Di que la chaqueta no te queda",
+     "pt-BR": "Diga que a jaqueta não serve"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Show your receipt",
+    "i18n": {
+     "es": "Muestra tu recibo",
+     "pt-BR": "Mostre seu recibo"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask for your money back",
+    "i18n": {
+     "es": "Pide que te devuelvan el dinero",
+     "pt-BR": "Peça seu dinheiro de volta"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want to return this jacket.",
+    "i18n": {
+     "es": "Quiero devolver esta chaqueta.",
+     "pt-BR": "Quero devolver esta jaqueta."
+    }
+   },
+   {
+    "en": "It doesn't fit me.",
+    "i18n": {
+     "es": "No me queda bien.",
+     "pt-BR": "Não serve em mim."
+    }
+   },
+   {
+    "en": "I have the receipt.",
+    "i18n": {
+     "es": "Tengo el recibo.",
+     "pt-BR": "Tenho o recibo."
+    }
+   },
+   {
+    "en": "Can I get my money back?",
+    "i18n": {
+     "es": "¿Me pueden devolver mi dinero?",
+     "pt-BR": "Posso receber meu dinheiro de volta?"
+    }
+   },
+   {
+    "en": "Do you have a bigger size?",
+    "i18n": {
+     "es": "¿Tienen una talla más grande?",
+     "pt-BR": "Vocês têm um tamanho maior?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Devolver una chaqueta",
+    "pt-BR": "Devolver uma jaqueta"
+   },
+   "setting": {
+    "es": "Estás en una tienda de ropa. Necesitas devolver una chaqueta que no te queda. Hablas con Grace, una empleada de la tienda.",
+    "pt-BR": "Você está em uma loja de roupas. Você precisa devolver uma jaqueta que não serve. Você fala com Grace, uma atendente da loja."
+   },
+   "openingLine": {
+    "es": "¡Hola, cariño! ¿En qué te puedo ayudar hoy?",
+    "pt-BR": "Olá, querido! Como posso ajudar você hoje?"
+   }
+  }
+ },
+ {
+  "id": "cash-check",
+  "area": "money",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "luis",
+  "title": "Cash a check",
+  "setting": "You're at the bank. You need to cash a check. You talk to Luis, a bank teller.",
+  "partnerRole": "bank teller",
+  "learnerGoal": "Cash your check and ask for small bills.",
+  "openingLine": "Hi! Welcome. How can I help you today?",
+  "freeze": "After the learner asks to cash the check, ask: \"How would you like your money? Which bills?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask to cash a check",
+    "i18n": {
+     "es": "Pide cobrar un cheque",
+     "pt-BR": "Peça para descontar um cheque"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Show your ID",
+    "i18n": {
+     "es": "Muestra tu identificación",
+     "pt-BR": "Mostre seu documento"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask for small bills",
+    "i18n": {
+     "es": "Pide billetes pequeños",
+     "pt-BR": "Peça notas pequenas"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want to cash a check.",
+    "i18n": {
+     "es": "Quiero cobrar un cheque.",
+     "pt-BR": "Quero descontar um cheque."
+    }
+   },
+   {
+    "en": "Here is my ID.",
+    "i18n": {
+     "es": "Aquí está mi identificación.",
+     "pt-BR": "Aqui está meu documento."
+    }
+   },
+   {
+    "en": "Small bills, please.",
+    "i18n": {
+     "es": "Billetes pequeños, por favor.",
+     "pt-BR": "Notas pequenas, por favor."
+    }
+   },
+   {
+    "en": "Can you say it again?",
+    "i18n": {
+     "es": "¿Puede repetirlo?",
+     "pt-BR": "Pode repetir?"
+    }
+   },
+   {
+    "en": "Thank you very much.",
+    "i18n": {
+     "es": "Muchas gracias.",
+     "pt-BR": "Muito obrigado."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Cobrar un cheque",
+    "pt-BR": "Descontar um cheque"
+   },
+   "setting": {
+    "es": "Estás en el banco. Necesitas cobrar un cheque. Hablas con Luis, un cajero del banco.",
+    "pt-BR": "Você está no banco. Você precisa descontar um cheque. Você fala com Luis, um caixa do banco."
+   },
+   "openingLine": {
+    "es": "¡Hola! Bienvenido. ¿En qué te puedo ayudar hoy?",
+    "pt-BR": "Oi! Bem-vindo. Como posso ajudar você hoje?"
+   }
+  }
+ },
+ {
+  "id": "parent-teacher",
+  "area": "school",
+  "level": "B1",
+  "minutes": 6,
+  "characterId": "grace",
+  "title": "Parent-teacher meeting",
+  "setting": "You're at your child's school. You want to hear how your child is doing in class. You talk to Grace, your child's teacher.",
+  "partnerRole": "teacher",
+  "learnerGoal": "Learn how your child is doing, ask about homework, and ask how to help at home.",
+  "openingLine": "Come on in! I'm so glad you could make it today.",
+  "freeze": "After the learner asks about homework, ask: \"What does a normal evening look like for your child at home?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask how your child is doing",
+    "i18n": {
+     "es": "Pregunta cómo le va a tu hijo",
+     "pt-BR": "Pergunte como seu filho está indo"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask about homework",
+    "i18n": {
+     "es": "Pregunta por la tarea",
+     "pt-BR": "Pergunte sobre o dever de casa"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask how to help at home",
+    "i18n": {
+     "es": "Pregunta cómo ayudar en casa",
+     "pt-BR": "Pergunte como ajudar em casa"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "How is my child doing in class?",
+    "i18n": {
+     "es": "¿Cómo le va a mi hijo en clase?",
+     "pt-BR": "Como meu filho está indo na aula?"
+    }
+   },
+   {
+    "en": "Does he do his homework on time?",
+    "i18n": {
+     "es": "¿Entrega la tarea a tiempo?",
+     "pt-BR": "Ele entrega o dever de casa no prazo?"
+    }
+   },
+   {
+    "en": "What can I do to help at home?",
+    "i18n": {
+     "es": "¿Qué puedo hacer para ayudar en casa?",
+     "pt-BR": "O que posso fazer para ajudar em casa?"
+    }
+   },
+   {
+    "en": "I'm not sure I understand. Can you explain?",
+    "i18n": {
+     "es": "No estoy seguro de entender. ¿Puede explicarme?",
+     "pt-BR": "Não tenho certeza se entendi. Você pode explicar?"
+    }
+   },
+   {
+    "en": "Thank you for your time.",
+    "i18n": {
+     "es": "Gracias por su tiempo.",
+     "pt-BR": "Obrigado pelo seu tempo."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Reunión con la maestra",
+    "pt-BR": "Reunião com a professora"
+   },
+   "setting": {
+    "es": "Estás en la escuela de tu hijo. Quieres saber cómo le va en clase. Hablas con Grace, la maestra de tu hijo.",
+    "pt-BR": "Você está na escola do seu filho. Você quer saber como ele está indo na aula. Você fala com Grace, a professora do seu filho."
+   },
+   "openingLine": {
+    "es": "¡Pasa, pasa! Me alegra mucho que hayas podido venir hoy.",
+    "pt-BR": "Entre, entre! Fico muito feliz que você pôde vir hoje."
+   }
+  }
+ },
+ {
+  "id": "school-office",
+  "area": "school",
+  "level": "A2",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "School front office",
+  "setting": "You're at the school front office. You have a signed form and a question about the bus. You talk to Ana, the office assistant.",
+  "partnerRole": "school office assistant",
+  "learnerGoal": "Drop off the signed form and ask about the school bus schedule.",
+  "openingLine": "Hello! Welcome to the school office. How can I help?",
+  "freeze": "After the learner hands over the form, ask: \"Where does your child need the bus to stop?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say you have a signed form",
+    "i18n": {
+     "es": "Di que tienes un formulario firmado",
+     "pt-BR": "Diga que você tem um formulário assinado"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask about the school bus",
+    "i18n": {
+     "es": "Pregunta por el autobús escolar",
+     "pt-BR": "Pergunte sobre o ônibus escolar"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Confirm the pickup time",
+    "i18n": {
+     "es": "Confirma la hora de recogida",
+     "pt-BR": "Confirme o horário de embarque"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I have a signed form for my son.",
+    "i18n": {
+     "es": "Tengo un formulario firmado para mi hijo.",
+     "pt-BR": "Tenho um formulário assinado do meu filho."
+    }
+   },
+   {
+    "en": "Where do I leave it?",
+    "i18n": {
+     "es": "¿Dónde lo dejo?",
+     "pt-BR": "Onde eu deixo?"
+    }
+   },
+   {
+    "en": "What time does the bus come?",
+    "i18n": {
+     "es": "¿A qué hora pasa el autobús?",
+     "pt-BR": "A que horas o ônibus passa?"
+    }
+   },
+   {
+    "en": "Which bus goes to my street?",
+    "i18n": {
+     "es": "¿Qué autobús pasa por mi calle?",
+     "pt-BR": "Qual ônibus passa na minha rua?"
+    }
+   },
+   {
+    "en": "Could you write it down, please?",
+    "i18n": {
+     "es": "¿Podría escribirlo, por favor?",
+     "pt-BR": "Você poderia escrever, por favor?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Oficina de la escuela",
+    "pt-BR": "Secretaria da escola"
+   },
+   "setting": {
+    "es": "Estás en la oficina de la escuela. Tienes un formulario firmado y una pregunta sobre el autobús. Hablas con Ana, la asistente de la oficina.",
+    "pt-BR": "Você está na secretaria da escola. Você tem um formulário assinado e uma dúvida sobre o ônibus. Você fala com Ana, a assistente da secretaria."
+   },
+   "openingLine": {
+    "es": "¡Hola! Bienvenido a la oficina de la escuela. ¿En qué le ayudo?",
+    "pt-BR": "Olá! Bem-vindo à secretaria da escola. Como posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "enroll-child",
+  "area": "school",
+  "level": "A2",
+  "minutes": 5,
+  "characterId": "priya",
+  "title": "Enroll your child",
+  "setting": "You're at the school district office. You want to enroll your child in school. You talk to Priya, the office manager.",
+  "partnerRole": "school office manager",
+  "learnerGoal": "Enroll your child and find out what documents you need.",
+  "openingLine": "Good morning. How can I help you today?",
+  "freeze": "After the learner says the child's age, ask: \"What grade was your child in at their last school?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your child's age",
+    "i18n": {
+     "es": "Di la edad de tu hijo",
+     "pt-BR": "Diga a idade do seu filho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say which grade you want",
+    "i18n": {
+     "es": "Di qué grado quieres",
+     "pt-BR": "Diga qual série você quer"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask what documents you need",
+    "i18n": {
+     "es": "Pregunta qué documentos necesitas",
+     "pt-BR": "Pergunte quais documentos precisa"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want to enroll my daughter.",
+    "i18n": {
+     "es": "Quiero inscribir a mi hija.",
+     "pt-BR": "Quero matricular minha filha."
+    }
+   },
+   {
+    "en": "She is eight years old.",
+    "i18n": {
+     "es": "Ella tiene ocho años.",
+     "pt-BR": "Ela tem oito anos."
+    }
+   },
+   {
+    "en": "She needs third grade.",
+    "i18n": {
+     "es": "Ella necesita tercer grado.",
+     "pt-BR": "Ela precisa do terceiro ano."
+    }
+   },
+   {
+    "en": "What documents do I need?",
+    "i18n": {
+     "es": "¿Qué documentos necesito?",
+     "pt-BR": "Quais documentos eu preciso?"
+    }
+   },
+   {
+    "en": "Can I bring them tomorrow?",
+    "i18n": {
+     "es": "¿Puedo traerlos mañana?",
+     "pt-BR": "Posso trazê-los amanhã?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Inscribir a tu hijo",
+    "pt-BR": "Matricular seu filho"
+   },
+   "setting": {
+    "es": "Estás en la oficina del distrito escolar. Quieres inscribir a tu hijo en la escuela. Hablas con Priya, la gerente de la oficina.",
+    "pt-BR": "Você está na secretaria do distrito escolar. Você quer matricular seu filho na escola. Você fala com Priya, a gerente da secretaria."
+   },
+   "openingLine": {
+    "es": "Buenos días. ¿En qué le puedo ayudar hoy?",
+    "pt-BR": "Bom dia. Como posso ajudar você hoje?"
+   }
+  }
+ },
+ {
+  "id": "pick-up-early",
+  "area": "school",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "tom",
+  "title": "Early school pickup",
+  "setting": "You're at the school office. You need to take your child to a doctor appointment. You talk to Tom, the school receptionist.",
+  "partnerRole": "school receptionist",
+  "learnerGoal": "Pick up your child early for a doctor appointment.",
+  "openingLine": "Good afternoon. How may I help you?",
+  "freeze": "After the learner says the child's name, ask: \"Which classroom is your child in, and what time is the appointment?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your child's name",
+    "i18n": {
+     "es": "Di el nombre de tu hijo",
+     "pt-BR": "Diga o nome do seu filho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say you have a doctor visit",
+    "i18n": {
+     "es": "Di que tienes cita médica",
+     "pt-BR": "Diga que tem consulta médica"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Show your ID",
+    "i18n": {
+     "es": "Muestra tu identificación",
+     "pt-BR": "Mostre seu documento"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I am here for my son.",
+    "i18n": {
+     "es": "Vengo por mi hijo.",
+     "pt-BR": "Vim buscar meu filho."
+    }
+   },
+   {
+    "en": "His name is Leo Silva.",
+    "i18n": {
+     "es": "Se llama Leo Silva.",
+     "pt-BR": "O nome dele é Leo Silva."
+    }
+   },
+   {
+    "en": "He has a doctor appointment.",
+    "i18n": {
+     "es": "Tiene cita con el médico.",
+     "pt-BR": "Ele tem consulta com o médico."
+    }
+   },
+   {
+    "en": "I need to take him now.",
+    "i18n": {
+     "es": "Necesito llevarlo ahora.",
+     "pt-BR": "Preciso levá-lo agora."
+    }
+   },
+   {
+    "en": "Thank you for your help.",
+    "i18n": {
+     "es": "Gracias por su ayuda.",
+     "pt-BR": "Obrigado pela ajuda."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Recoger al niño temprano",
+    "pt-BR": "Buscar o filho mais cedo"
+   },
+   "setting": {
+    "es": "Estás en la oficina de la escuela. Necesitas llevar a tu hijo a una cita médica. Hablas con Tom, el recepcionista de la escuela.",
+    "pt-BR": "Você está na secretaria da escola. Você precisa levar seu filho a uma consulta médica. Você fala com Tom, o recepcionista da escola."
+   },
+   "openingLine": {
+    "es": "Buenas tardes. ¿En qué puedo ayudarle?",
+    "pt-BR": "Boa tarde. Em que posso ajudar o senhor?"
+   }
+  }
+ },
+ {
+  "id": "take-the-bus",
+  "area": "transport",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "luis",
+  "title": "Take the bus",
+  "setting": "You're at a bus stop and the bus just arrived. You want to go downtown. You talk to Luis, the bus driver.",
+  "partnerRole": "bus driver",
+  "learnerGoal": "Find out if the bus goes downtown, the price, and where to get off.",
+  "openingLine": "Hi! Come in. Where are you going?",
+  "freeze": "After the learner asks about the price, ask: \"Do you have exact change, or a bus card?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask if it goes downtown",
+    "i18n": {
+     "es": "Pregunta si va al centro",
+     "pt-BR": "Pergunte se vai ao centro"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask how much it costs",
+    "i18n": {
+     "es": "Pregunta cuánto cuesta",
+     "pt-BR": "Pergunte quanto custa"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask where to get off",
+    "i18n": {
+     "es": "Pregunta dónde bajar",
+     "pt-BR": "Pergunte onde descer"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Does this bus go downtown?",
+    "i18n": {
+     "es": "¿Este autobús va al centro?",
+     "pt-BR": "Este ônibus vai ao centro?"
+    }
+   },
+   {
+    "en": "How much is it?",
+    "i18n": {
+     "es": "¿Cuánto cuesta?",
+     "pt-BR": "Quanto custa?"
+    }
+   },
+   {
+    "en": "Where do I get off?",
+    "i18n": {
+     "es": "¿Dónde me bajo?",
+     "pt-BR": "Onde eu desço?"
+    }
+   },
+   {
+    "en": "Can you tell me when?",
+    "i18n": {
+     "es": "¿Me avisa cuándo?",
+     "pt-BR": "Você me avisa quando?"
+    }
+   },
+   {
+    "en": "Thank you!",
+    "i18n": {
+     "es": "¡Gracias!",
+     "pt-BR": "Obrigado!"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Tomar el autobús",
+    "pt-BR": "Pegar o ônibus"
+   },
+   "setting": {
+    "es": "Estás en una parada y el autobús acaba de llegar. Quieres ir al centro. Hablas con Luis, el conductor del autobús.",
+    "pt-BR": "Você está em um ponto de ônibus e o ônibus acabou de chegar. Você quer ir ao centro. Você fala com Luis, o motorista do ônibus."
+   },
+   "openingLine": {
+    "es": "¡Hola! Sube. ¿A dónde vas?",
+    "pt-BR": "Oi! Pode entrar. Para onde você vai?"
+   }
+  }
+ },
+ {
+  "id": "car-repair",
+  "area": "transport",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "marcus",
+  "title": "Car making noise",
+  "setting": "You're at an auto shop. Your car makes a loud noise when you brake. Marcus, the mechanic, will talk to you.",
+  "partnerRole": "mechanic",
+  "learnerGoal": "Describe the noise, ask for a price estimate, and ask when the car will be ready.",
+  "openingLine": "Hey, how's it going? What's going on with your car?",
+  "freeze": "After the learner describes the noise, ask: \"Do you hear it all the time, or only in certain situations?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Describe the noise",
+    "i18n": {
+     "es": "Describe el ruido",
+     "pt-BR": "Descreva o barulho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask for a price estimate",
+    "i18n": {
+     "es": "Pide un presupuesto",
+     "pt-BR": "Peça um orçamento"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask when it's ready",
+    "i18n": {
+     "es": "Pregunta cuándo estará listo",
+     "pt-BR": "Pergunte quando fica pronto"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My car makes a loud noise when I brake.",
+    "i18n": {
+     "es": "Mi auto hace un ruido fuerte cuando freno.",
+     "pt-BR": "Meu carro faz um barulho forte quando eu freio."
+    }
+   },
+   {
+    "en": "It started about a week ago.",
+    "i18n": {
+     "es": "Empezó hace como una semana.",
+     "pt-BR": "Começou faz mais ou menos uma semana."
+    }
+   },
+   {
+    "en": "Can you give me an estimate first?",
+    "i18n": {
+     "es": "¿Me puedes dar un presupuesto primero?",
+     "pt-BR": "Você pode me passar um orçamento primeiro?"
+    }
+   },
+   {
+    "en": "How much will it cost, more or less?",
+    "i18n": {
+     "es": "¿Cuánto costaría, más o menos?",
+     "pt-BR": "Quanto vai custar, mais ou menos?"
+    }
+   },
+   {
+    "en": "When will my car be ready?",
+    "i18n": {
+     "es": "¿Para cuándo estará listo mi auto?",
+     "pt-BR": "Quando o meu carro fica pronto?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Ruido en el auto",
+    "pt-BR": "Barulho no carro"
+   },
+   "setting": {
+    "es": "Estás en un taller mecánico. Tu auto hace un ruido fuerte cuando frenas. Marcus, el mecánico, hablará contigo.",
+    "pt-BR": "Você está em uma oficina mecânica. Seu carro faz um barulho forte quando você freia. Marcus, o mecânico, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Hola, ¿cómo andas? ¿Qué le pasa a tu auto?",
+    "pt-BR": "E aí, tudo bem? O que está acontecendo com o seu carro?"
+   }
+  }
+ },
+ {
+  "id": "dmv",
+  "area": "transport",
+  "level": "A2",
+  "minutes": 5,
+  "characterId": "priya",
+  "title": "Getting a driver license",
+  "setting": "You're at the DMV counter. You want to get a driver license. Priya, the DMV clerk, will talk to you.",
+  "partnerRole": "DMV clerk",
+  "learnerGoal": "Ask how to get a driver license, what documents to bring, and about the test.",
+  "openingLine": "Good morning. How can I help you today?",
+  "freeze": "After the learner asks about documents, ask: \"Which documents do you have with you today?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask about a driver license",
+    "i18n": {
+     "es": "Pregunta por la licencia",
+     "pt-BR": "Pergunte sobre a carteira"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask what documents to bring",
+    "i18n": {
+     "es": "Pregunta qué documentos llevar",
+     "pt-BR": "Pergunte quais documentos levar"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about the test",
+    "i18n": {
+     "es": "Pregunta por el examen",
+     "pt-BR": "Pergunte sobre a prova"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want to get a driver license.",
+    "i18n": {
+     "es": "Quiero sacar una licencia de conducir.",
+     "pt-BR": "Quero tirar a carteira de motorista."
+    }
+   },
+   {
+    "en": "What documents do I need?",
+    "i18n": {
+     "es": "¿Qué documentos necesito?",
+     "pt-BR": "Quais documentos eu preciso?"
+    }
+   },
+   {
+    "en": "Do I need to make an appointment?",
+    "i18n": {
+     "es": "¿Necesito hacer una cita?",
+     "pt-BR": "Preciso marcar horário?"
+    }
+   },
+   {
+    "en": "Is there a written test?",
+    "i18n": {
+     "es": "¿Hay un examen escrito?",
+     "pt-BR": "Tem prova escrita?"
+    }
+   },
+   {
+    "en": "Where do I take the driving test?",
+    "i18n": {
+     "es": "¿Dónde hago el examen de manejo?",
+     "pt-BR": "Onde eu faço a prova de direção?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Sacar la licencia de conducir",
+    "pt-BR": "Tirar a carteira de motorista"
+   },
+   "setting": {
+    "es": "Estás en el mostrador del DMV. Quieres sacar una licencia de conducir. Priya, la empleada del DMV, hablará contigo.",
+    "pt-BR": "Você está no balcão do DMV. Você quer tirar a carteira de motorista. Priya, a atendente do DMV, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Buenos días. ¿En qué le puedo ayudar hoy?",
+    "pt-BR": "Bom dia. Como posso ajudar você hoje?"
+   }
+  }
+ },
+ {
+  "id": "ask-directions",
+  "area": "transport",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "Directions to the library",
+  "setting": "You're on the street. You need to find the library. Ana, a woman walking by, will talk to you.",
+  "partnerRole": "passerby",
+  "learnerGoal": "Ask how to get to the library and how far it is.",
+  "openingLine": "Hello! Do you need help?",
+  "freeze": "After the learner asks for the library, ask: \"Can you tell me where you are coming from?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say hello politely",
+    "i18n": {
+     "es": "Saluda con cortesía",
+     "pt-BR": "Cumprimente com educação"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask where the library is",
+    "i18n": {
+     "es": "Pregunta dónde está la biblioteca",
+     "pt-BR": "Pergunte onde fica a biblioteca"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask how far it is",
+    "i18n": {
+     "es": "Pregunta qué tan lejos está",
+     "pt-BR": "Pergunte a que distância fica"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Excuse me, please.",
+    "i18n": {
+     "es": "Disculpa, por favor.",
+     "pt-BR": "Com licença, por favor."
+    }
+   },
+   {
+    "en": "Where is the library?",
+    "i18n": {
+     "es": "¿Dónde está la biblioteca?",
+     "pt-BR": "Onde fica a biblioteca?"
+    }
+   },
+   {
+    "en": "How do I get there?",
+    "i18n": {
+     "es": "¿Cómo llego allí?",
+     "pt-BR": "Como eu chego lá?"
+    }
+   },
+   {
+    "en": "Is it far from here?",
+    "i18n": {
+     "es": "¿Está lejos de aquí?",
+     "pt-BR": "É longe daqui?"
+    }
+   },
+   {
+    "en": "Thank you for your help.",
+    "i18n": {
+     "es": "Gracias por tu ayuda.",
+     "pt-BR": "Obrigado pela ajuda."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Cómo llegar a la biblioteca",
+    "pt-BR": "Como chegar à biblioteca"
+   },
+   "setting": {
+    "es": "Estás en la calle. Necesitas encontrar la biblioteca. Ana, una mujer que pasa caminando, hablará contigo.",
+    "pt-BR": "Você está na rua. Você precisa encontrar a biblioteca. Ana, uma mulher que está passando, vai falar com você."
+   },
+   "openingLine": {
+    "es": "¡Hola! ¿Necesitas ayuda?",
+    "pt-BR": "Olá! Você precisa de ajuda?"
+   }
+  }
+ },
+ {
+  "id": "traffic-stop",
+  "area": "safety",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "tom",
+  "title": "Traffic stop practice",
+  "setting": "Practice only: a police officer stops your car. You stay calm and answer his questions. Tom, the officer, will talk to you.",
+  "partnerRole": "police officer",
+  "learnerGoal": "Stay calm, answer simple questions, and ask what you did wrong.",
+  "openingLine": "Good evening. License and registration, please.",
+  "freeze": "After the learner gives the documents, ask: \"Where are you coming from tonight, and where are you going?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Greet the officer politely",
+    "i18n": {
+     "es": "Saluda al oficial con respeto",
+     "pt-BR": "Cumprimente o policial com educação"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Answer his questions",
+    "i18n": {
+     "es": "Responde sus preguntas",
+     "pt-BR": "Responda às perguntas dele"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask what you did wrong",
+    "i18n": {
+     "es": "Pregunta qué hiciste mal",
+     "pt-BR": "Pergunte o que você fez de errado"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Good evening, officer.",
+    "i18n": {
+     "es": "Buenas noches, oficial.",
+     "pt-BR": "Boa noite, policial."
+    }
+   },
+   {
+    "en": "My license is in my wallet.",
+    "i18n": {
+     "es": "Mi licencia está en mi billetera.",
+     "pt-BR": "Minha carteira de motorista está na minha carteira."
+    }
+   },
+   {
+    "en": "Can I reach for my documents?",
+    "i18n": {
+     "es": "¿Puedo sacar mis documentos?",
+     "pt-BR": "Posso pegar meus documentos?"
+    }
+   },
+   {
+    "en": "I'm coming home from work.",
+    "i18n": {
+     "es": "Vengo del trabajo a mi casa.",
+     "pt-BR": "Estou voltando do trabalho para casa."
+    }
+   },
+   {
+    "en": "What did I do wrong?",
+    "i18n": {
+     "es": "¿Qué hice mal?",
+     "pt-BR": "O que eu fiz de errado?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Práctica de parada policial",
+    "pt-BR": "Treino de abordagem policial"
+   },
+   "setting": {
+    "es": "Solo práctica: un oficial de policía detiene tu auto. Mantienes la calma y respondes sus preguntas. Tom, el oficial, hablará contigo.",
+    "pt-BR": "Apenas treino: um policial para o seu carro. Você mantém a calma e responde às perguntas dele. Tom, o policial, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Buenas noches. Licencia y registro, por favor.",
+    "pt-BR": "Boa noite. Carteira de motorista e documento do carro, por favor."
+   }
+  }
+ },
+ {
+  "id": "report-theft",
+  "area": "safety",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "priya",
+  "title": "Report a stolen bike",
+  "setting": "You're at the front desk of a police station. Your bike was stolen last night. Priya, the desk officer, will talk to you.",
+  "partnerRole": "desk officer",
+  "learnerGoal": "Report the stolen bike, describe it, and ask for a report number.",
+  "openingLine": "Good afternoon. How can I help you today?",
+  "freeze": "After the learner says the bike was stolen, ask: \"Do you remember the serial number, or do you have a photo of the bike?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your bike was stolen",
+    "i18n": {
+     "es": "Di que robaron tu bicicleta",
+     "pt-BR": "Diga que roubaram sua bicicleta"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Describe your bike",
+    "i18n": {
+     "es": "Describe tu bicicleta",
+     "pt-BR": "Descreva sua bicicleta"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask for a report number",
+    "i18n": {
+     "es": "Pide un número de reporte",
+     "pt-BR": "Peça um número do boletim"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I'd like to report a stolen bike.",
+    "i18n": {
+     "es": "Quiero reportar el robo de una bicicleta.",
+     "pt-BR": "Quero denunciar o roubo de uma bicicleta."
+    }
+   },
+   {
+    "en": "It's a blue mountain bike with a black seat.",
+    "i18n": {
+     "es": "Es una bicicleta de montaña azul con asiento negro.",
+     "pt-BR": "É uma bicicleta de montanha azul com selim preto."
+    }
+   },
+   {
+    "en": "It was locked outside my building.",
+    "i18n": {
+     "es": "Estaba con candado afuera de mi edificio.",
+     "pt-BR": "Estava com cadeado do lado de fora do meu prédio."
+    }
+   },
+   {
+    "en": "It happened last night, around ten.",
+    "i18n": {
+     "es": "Pasó anoche, como a las diez.",
+     "pt-BR": "Aconteceu ontem à noite, por volta das dez."
+    }
+   },
+   {
+    "en": "Can I have a report number, please?",
+    "i18n": {
+     "es": "¿Me puedes dar un número de reporte, por favor?",
+     "pt-BR": "Você pode me dar um número do boletim, por favor?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Reportar bicicleta robada",
+    "pt-BR": "Denunciar bicicleta roubada"
+   },
+   "setting": {
+    "es": "Estás en el mostrador de una estación de policía. Anoche te robaron la bicicleta. Priya, la oficial de recepción, hablará contigo.",
+    "pt-BR": "Você está no balcão de uma delegacia. Sua bicicleta foi roubada ontem à noite. Priya, a atendente da delegacia, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Buenas tardes. ¿En qué le puedo ayudar hoy?",
+    "pt-BR": "Boa tarde. Como posso ajudar você hoje?"
+   }
+  }
+ },
+ {
+  "id": "call-911",
+  "area": "safety",
+  "level": "A2",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "Call 911 practice",
+  "setting": "Practice only: you call 911 because your neighbor fell and is hurt. You give the address and answer questions. Ana, the 911 operator, will talk to you.",
+  "partnerRole": "911 operator",
+  "learnerGoal": "Say your neighbor is hurt, give the address, and answer the questions.",
+  "openingLine": "911, what's your emergency?",
+  "freeze": "After the learner gives the address, ask: \"Is your neighbor awake and breathing?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask for an ambulance",
+    "i18n": {
+     "es": "Pide una ambulancia",
+     "pt-BR": "Peça uma ambulância"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give the address",
+    "i18n": {
+     "es": "Da la dirección",
+     "pt-BR": "Informe o endereço"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Say what happened",
+    "i18n": {
+     "es": "Cuenta qué pasó",
+     "pt-BR": "Conte o que aconteceu"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My neighbor fell and he's hurt.",
+    "i18n": {
+     "es": "Mi vecino se cayó y está herido.",
+     "pt-BR": "Meu vizinho caiu e está machucado."
+    }
+   },
+   {
+    "en": "I need an ambulance, please.",
+    "i18n": {
+     "es": "Necesito una ambulancia, por favor.",
+     "pt-BR": "Preciso de uma ambulância, por favor."
+    }
+   },
+   {
+    "en": "The address is 25 Oak Street.",
+    "i18n": {
+     "es": "La dirección es 25 Oak Street.",
+     "pt-BR": "O endereço é 25 Oak Street."
+    }
+   },
+   {
+    "en": "He's awake, but he can't stand up.",
+    "i18n": {
+     "es": "Está despierto, pero no puede levantarse.",
+     "pt-BR": "Ele está acordado, mas não consegue se levantar."
+    }
+   },
+   {
+    "en": "Please come quickly.",
+    "i18n": {
+     "es": "Por favor, vengan rápido.",
+     "pt-BR": "Por favor, venham rápido."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Práctica de llamada al 911",
+    "pt-BR": "Treino de ligação para o 911"
+   },
+   "setting": {
+    "es": "Solo práctica: llamas al 911 porque tu vecino se cayó y está herido. Das la dirección y respondes preguntas. Ana, la operadora del 911, hablará contigo.",
+    "pt-BR": "Apenas treino: você liga para o 911 porque seu vizinho caiu e está machucado. Você informa o endereço e responde às perguntas. Ana, a atendente do 911, vai falar com você."
+   },
+   "openingLine": {
+    "es": "911, ¿cuál es su emergencia?",
+    "pt-BR": "911, qual é a sua emergência?"
+   }
+  }
+ },
+ {
+  "id": "lost-wallet",
+  "area": "safety",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "grace",
+  "title": "Lost wallet",
+  "setting": "You're at the customer service desk in a store. You lost your wallet. Grace, the store employee, will talk to you.",
+  "partnerRole": "customer service employee",
+  "learnerGoal": "Say you lost your wallet, describe it, and give your phone number.",
+  "openingLine": "Hi there, honey. How can I help you?",
+  "freeze": "After the learner says the wallet is lost, ask: \"Where do you think you lost it, sweetheart?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say you lost your wallet",
+    "i18n": {
+     "es": "Di que perdiste tu billetera",
+     "pt-BR": "Diga que perdeu a carteira"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Describe your wallet",
+    "i18n": {
+     "es": "Describe tu billetera",
+     "pt-BR": "Descreva sua carteira"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Give your phone number",
+    "i18n": {
+     "es": "Da tu número de teléfono",
+     "pt-BR": "Informe seu telefone"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I lost my wallet.",
+    "i18n": {
+     "es": "Perdí mi billetera.",
+     "pt-BR": "Perdi minha carteira."
+    }
+   },
+   {
+    "en": "It is small and black.",
+    "i18n": {
+     "es": "Es pequeña y negra.",
+     "pt-BR": "É pequena e preta."
+    }
+   },
+   {
+    "en": "I was here one hour ago.",
+    "i18n": {
+     "es": "Estuve aquí hace una hora.",
+     "pt-BR": "Estive aqui há uma hora."
+    }
+   },
+   {
+    "en": "My phone number is 555-0142.",
+    "i18n": {
+     "es": "Mi número de teléfono es 555-0142.",
+     "pt-BR": "Meu telefone é 555-0142."
+    }
+   },
+   {
+    "en": "Please call me.",
+    "i18n": {
+     "es": "Por favor, llámame.",
+     "pt-BR": "Por favor, ligue para mim."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Billetera perdida",
+    "pt-BR": "Carteira perdida"
+   },
+   "setting": {
+    "es": "Estás en el mostrador de atención al cliente de una tienda. Perdiste tu billetera. Grace, la empleada de la tienda, hablará contigo.",
+    "pt-BR": "Você está no balcão de atendimento ao cliente de uma loja. Você perdeu sua carteira. Grace, a funcionária da loja, vai falar com você."
+   },
+   "openingLine": {
+    "es": "Hola, cariño. ¿En qué te puedo ayudar?",
+    "pt-BR": "Olá, querido. Em que posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "neighbor-small-talk",
+  "area": "social",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "grace",
+  "title": "Meet a neighbor",
+  "setting": "You're outside your building. You meet a new neighbor. Grace, your neighbor, will talk to you.",
+  "partnerRole": "neighbor",
+  "learnerGoal": "Say hello, say where you are from, and talk about the weather.",
+  "openingLine": "Well, hello there! I'm Grace. I live next door.",
+  "freeze": "After the learner says where they are from, ask: \"What do you like most about living here so far?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say hello",
+    "i18n": {
+     "es": "Saluda",
+     "pt-BR": "Diga olá"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say where you are from",
+    "i18n": {
+     "es": "Di de dónde eres",
+     "pt-BR": "Diga de onde você é"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Talk about the weather",
+    "i18n": {
+     "es": "Habla del clima",
+     "pt-BR": "Fale sobre o tempo"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Hi, nice to meet you.",
+    "i18n": {
+     "es": "Hola, mucho gusto.",
+     "pt-BR": "Oi, prazer em conhecer você."
+    }
+   },
+   {
+    "en": "I'm from Colombia.",
+    "i18n": {
+     "es": "Soy de Colombia.",
+     "pt-BR": "Eu sou da Colômbia."
+    }
+   },
+   {
+    "en": "It's a beautiful day today.",
+    "i18n": {
+     "es": "Hoy es un día muy bonito.",
+     "pt-BR": "Hoje está um dia lindo."
+    }
+   },
+   {
+    "en": "It's very hot today.",
+    "i18n": {
+     "es": "Hoy hace mucho calor.",
+     "pt-BR": "Hoje está muito quente."
+    }
+   },
+   {
+    "en": "I live in apartment 3.",
+    "i18n": {
+     "es": "Vivo en el apartamento 3.",
+     "pt-BR": "Eu moro no apartamento 3."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Conoce a una vecina",
+    "pt-BR": "Conheça uma vizinha"
+   },
+   "setting": {
+    "es": "Estás afuera de tu edificio. Conoces a una vecina nueva. Grace, tu vecina, hablará contigo.",
+    "pt-BR": "Você está do lado de fora do seu prédio. Você conhece uma vizinha nova. Grace, sua vizinha, vai falar com você."
+   },
+   "openingLine": {
+    "es": "¡Hola! Soy Grace. Vivo en la casa de al lado.",
+    "pt-BR": "Olá! Eu sou a Grace. Moro aqui ao lado."
+   }
+  }
+ },
+ {
+  "id": "party",
+  "area": "social",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "marcus",
+  "title": "Coworker's birthday party",
+  "setting": "You're at a coworker's birthday party in an apartment. You want to meet new people and chat. You'll talk to Marcus, a friendly coworker.",
+  "partnerRole": "coworker",
+  "learnerGoal": "Meet new people and talk about your work and your weekend.",
+  "openingLine": "Hey! I'm Marcus, I work with Dana. How do you know her?",
+  "freeze": "After the learner says what they do for work, ask: \"What was the hardest thing about your job when you started?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Introduce yourself to Marcus",
+    "i18n": {
+     "es": "Preséntate con Marcus",
+     "pt-BR": "Apresente-se ao Marcus"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Talk about your job",
+    "i18n": {
+     "es": "Habla de tu trabajo",
+     "pt-BR": "Fale sobre seu trabalho"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Say what you did this weekend",
+    "i18n": {
+     "es": "Cuenta qué hiciste el fin de semana",
+     "pt-BR": "Conte o que fez no fim de semana"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "Nice to meet you. I'm ...",
+    "i18n": {
+     "es": "Mucho gusto. Soy ...",
+     "pt-BR": "Prazer em conhecer. Eu sou ..."
+    }
+   },
+   {
+    "en": "I work as a cook at a restaurant.",
+    "i18n": {
+     "es": "Trabajo como cocinero en un restaurante.",
+     "pt-BR": "Trabalho como cozinheiro em um restaurante."
+    }
+   },
+   {
+    "en": "What do you do for work?",
+    "i18n": {
+     "es": "¿A qué te dedicas?",
+     "pt-BR": "O que você faz da vida?"
+    }
+   },
+   {
+    "en": "This weekend, I'm going to visit my family.",
+    "i18n": {
+     "es": "Este fin de semana voy a visitar a mi familia.",
+     "pt-BR": "Neste fim de semana vou visitar minha família."
+    }
+   },
+   {
+    "en": "Sorry, could you say that again? You talk fast.",
+    "i18n": {
+     "es": "Perdón, ¿puedes repetirlo? Hablas rápido.",
+     "pt-BR": "Desculpe, pode repetir? Você fala rápido."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Fiesta de cumpleaños de un compañero",
+    "pt-BR": "Festa de aniversário de um colega"
+   },
+   "setting": {
+    "es": "Estás en la fiesta de cumpleaños de un compañero de trabajo, en un apartamento. Quieres conocer gente nueva y conversar. Hablarás con Marcus, un compañero amistoso.",
+    "pt-BR": "Você está na festa de aniversário de um colega de trabalho, em um apartamento. Você quer conhecer gente nova e conversar. Você vai falar com o Marcus, um colega simpático."
+   },
+   "openingLine": {
+    "es": "¡Hola! Soy Marcus, trabajo con Dana. ¿De dónde la conoces?",
+    "pt-BR": "Oi! Eu sou o Marcus, trabalho com a Dana. De onde você a conhece?"
+   }
+  }
+ },
+ {
+  "id": "coworker-lunch",
+  "area": "social",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "luis",
+  "title": "Lunch with a coworker",
+  "setting": "You're on your lunch break in the break room. You sit and eat with a coworker. You'll talk to Luis, a relaxed coworker.",
+  "partnerRole": "coworker",
+  "learnerGoal": "Talk about food you like and your family.",
+  "openingLine": "Hey, good to sit with you. What did you bring for lunch?",
+  "freeze": "After the learner says what food they like, ask: \"Can you tell me about a special meal your family makes?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say what you're eating",
+    "i18n": {
+     "es": "Di qué estás comiendo",
+     "pt-BR": "Diga o que você está comendo"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Talk about food you like",
+    "i18n": {
+     "es": "Habla de la comida que te gusta",
+     "pt-BR": "Fale da comida que você gosta"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Tell Luis about your family",
+    "i18n": {
+     "es": "Cuéntale a Luis de tu familia",
+     "pt-BR": "Conte ao Luis sobre sua família"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I brought rice and chicken.",
+    "i18n": {
+     "es": "Traje arroz con pollo.",
+     "pt-BR": "Trouxe arroz com frango."
+    }
+   },
+   {
+    "en": "I like spicy food.",
+    "i18n": {
+     "es": "Me gusta la comida picante.",
+     "pt-BR": "Eu gosto de comida picante."
+    }
+   },
+   {
+    "en": "Do you like to cook?",
+    "i18n": {
+     "es": "¿Te gusta cocinar?",
+     "pt-BR": "Você gosta de cozinhar?"
+    }
+   },
+   {
+    "en": "I have two kids.",
+    "i18n": {
+     "es": "Tengo dos hijos.",
+     "pt-BR": "Tenho dois filhos."
+    }
+   },
+   {
+    "en": "My mother makes great soup.",
+    "i18n": {
+     "es": "Mi mamá hace una sopa muy rica.",
+     "pt-BR": "Minha mãe faz uma sopa muito boa."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Almuerzo con un compañero",
+    "pt-BR": "Almoço com um colega"
+   },
+   "setting": {
+    "es": "Estás en tu hora de almuerzo, en la sala de descanso. Te sientas a comer con un compañero de trabajo. Hablarás con Luis, un compañero relajado.",
+    "pt-BR": "Você está no intervalo do almoço, na sala de descanso. Você se senta para comer com um colega de trabalho. Você vai falar com o Luis, um colega tranquilo."
+   },
+   "openingLine": {
+    "es": "Hola, qué bueno sentarme contigo. ¿Qué trajiste para almorzar?",
+    "pt-BR": "Oi, que bom sentar com você. O que você trouxe para o almoço?"
+   }
+  }
+ },
+ {
+  "id": "playdate",
+  "area": "social",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "ana",
+  "title": "Plan a playdate",
+  "setting": "You're at the park with your child. Another parent's child is playing with yours. You'll talk to Ana, a warm and patient parent.",
+  "partnerRole": "parent",
+  "learnerGoal": "Plan a playdate and exchange phone numbers.",
+  "openingLine": "Hi! Our kids are having fun together. How old is yours?",
+  "freeze": "After the learner suggests a day, ask: \"Does your child have any food allergies or anything I should know?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your child's name and age",
+    "i18n": {
+     "es": "Di el nombre y la edad de tu hijo",
+     "pt-BR": "Diga o nome e a idade do seu filho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Suggest a day and time",
+    "i18n": {
+     "es": "Propón un día y una hora",
+     "pt-BR": "Sugira um dia e um horário"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Share phone numbers",
+    "i18n": {
+     "es": "Intercambien números de teléfono",
+     "pt-BR": "Troquem números de telefone"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My son is six years old.",
+    "i18n": {
+     "es": "Mi hijo tiene seis años.",
+     "pt-BR": "Meu filho tem seis anos."
+    }
+   },
+   {
+    "en": "Do you want to have a playdate?",
+    "i18n": {
+     "es": "¿Quieres que los niños jueguen juntos?",
+     "pt-BR": "Você quer marcar para as crianças brincarem juntas?"
+    }
+   },
+   {
+    "en": "Are you free on Saturday?",
+    "i18n": {
+     "es": "¿Estás libre el sábado?",
+     "pt-BR": "Você está livre no sábado?"
+    }
+   },
+   {
+    "en": "What's your phone number?",
+    "i18n": {
+     "es": "¿Cuál es tu número de teléfono?",
+     "pt-BR": "Qual é o seu número de telefone?"
+    }
+   },
+   {
+    "en": "Can I text you?",
+    "i18n": {
+     "es": "¿Te puedo mandar un mensaje?",
+     "pt-BR": "Posso te mandar uma mensagem?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Planear una salida de niños",
+    "pt-BR": "Marcar um encontro de crianças"
+   },
+   "setting": {
+    "es": "Estás en el parque con tu hijo. El hijo de otra mamá o papá está jugando con el tuyo. Hablarás con Ana, una madre amable y paciente.",
+    "pt-BR": "Você está no parque com seu filho. O filho de outra mãe ou pai está brincando com o seu. Você vai falar com a Ana, uma mãe simpática e paciente."
+   },
+   "openingLine": {
+    "es": "¡Hola! Nuestros niños se están divirtiendo. ¿Cuántos años tiene el tuyo?",
+    "pt-BR": "Oi! As crianças estão se divertindo juntas. Quantos anos o seu tem?"
+   }
+  }
+ },
+ {
+  "id": "phone-doctor-office",
+  "area": "phone",
+  "level": "A2",
+  "minutes": 4,
+  "characterId": "priya",
+  "title": "Change a doctor appointment",
+  "setting": "You have an appointment on Tuesday, but you can't go. You call the doctor's office to change it. You'll talk to Priya, the receptionist.",
+  "partnerRole": "receptionist",
+  "learnerGoal": "Change your appointment to another day.",
+  "openingLine": "Doctor Miller's office, this is Priya. How can I help you?",
+  "freeze": "After Priya offers a new day, ask: \"What is the reason for your visit, so I can note it?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your name and birthday",
+    "i18n": {
+     "es": "Di tu nombre y fecha de nacimiento",
+     "pt-BR": "Diga seu nome e data de nascimento"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Ask to change your appointment",
+    "i18n": {
+     "es": "Pide cambiar tu cita",
+     "pt-BR": "Peça para remarcar sua consulta"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Choose a new day",
+    "i18n": {
+     "es": "Elige un nuevo día",
+     "pt-BR": "Escolha um novo dia"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I need to change my appointment.",
+    "i18n": {
+     "es": "Necesito cambiar mi cita.",
+     "pt-BR": "Preciso remarcar minha consulta."
+    }
+   },
+   {
+    "en": "My appointment is on Tuesday at ten.",
+    "i18n": {
+     "es": "Mi cita es el martes a las diez.",
+     "pt-BR": "Minha consulta é na terça às dez."
+    }
+   },
+   {
+    "en": "Do you have anything on Thursday?",
+    "i18n": {
+     "es": "¿Tiene algo disponible el jueves?",
+     "pt-BR": "Tem algum horário na quinta?"
+    }
+   },
+   {
+    "en": "Can you repeat that, please?",
+    "i18n": {
+     "es": "¿Puede repetir, por favor?",
+     "pt-BR": "Pode repetir, por favor?"
+    }
+   },
+   {
+    "en": "Thank you. See you then.",
+    "i18n": {
+     "es": "Gracias. Nos vemos entonces.",
+     "pt-BR": "Obrigado. Até lá."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Cambiar la cita médica",
+    "pt-BR": "Remarcar consulta médica"
+   },
+   "setting": {
+    "es": "Tienes una cita el martes, pero no puedes ir. Llamas al consultorio del médico para cambiarla. Hablarás con Priya, la recepcionista.",
+    "pt-BR": "Você tem uma consulta na terça, mas não pode ir. Você liga para o consultório para remarcar. Você vai falar com a Priya, a recepcionista."
+   },
+   "openingLine": {
+    "es": "Consultorio del doctor Miller, habla Priya. ¿En qué puedo ayudarle?",
+    "pt-BR": "Consultório do doutor Miller, Priya falando. Como posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "phone-electric",
+  "area": "phone",
+  "level": "B1",
+  "minutes": 5,
+  "characterId": "tom",
+  "title": "Start electric service",
+  "setting": "You just moved into a new apartment and need electricity. You call the electric company to start service. You'll talk to Tom, a calm customer service agent.",
+  "partnerRole": "customer service agent",
+  "learnerGoal": "Start service at your new address and ask about the first bill.",
+  "openingLine": "Thank you for calling Metro Electric. This is Tom. How may I help?",
+  "freeze": "After the learner gives their new address, ask: \"Can you describe what you would like to know about your first bill?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Ask to start electric service",
+    "i18n": {
+     "es": "Pide iniciar el servicio de luz",
+     "pt-BR": "Peça para ativar o serviço de luz"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give your new address",
+    "i18n": {
+     "es": "Da tu nueva dirección",
+     "pt-BR": "Informe seu novo endereço"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask about the first bill",
+    "i18n": {
+     "es": "Pregunta por la primera factura",
+     "pt-BR": "Pergunte sobre a primeira conta"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I'd like to start service at a new address.",
+    "i18n": {
+     "es": "Quisiera iniciar el servicio en una nueva dirección.",
+     "pt-BR": "Gostaria de ativar o serviço em um novo endereço."
+    }
+   },
+   {
+    "en": "I'm moving in on the first of May.",
+    "i18n": {
+     "es": "Me mudo el primero de mayo.",
+     "pt-BR": "Vou me mudar no dia primeiro de maio."
+    }
+   },
+   {
+    "en": "Could you speak more slowly, please?",
+    "i18n": {
+     "es": "¿Podría hablar más despacio, por favor?",
+     "pt-BR": "Poderia falar mais devagar, por favor?"
+    }
+   },
+   {
+    "en": "When will I get my first bill?",
+    "i18n": {
+     "es": "¿Cuándo me llegará la primera factura?",
+     "pt-BR": "Quando vou receber a primeira conta?"
+    }
+   },
+   {
+    "en": "How can I pay my bill each month?",
+    "i18n": {
+     "es": "¿Cómo puedo pagar la factura cada mes?",
+     "pt-BR": "Como posso pagar a conta todo mês?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Iniciar el servicio de luz",
+    "pt-BR": "Ativar o serviço de luz"
+   },
+   "setting": {
+    "es": "Acabas de mudarte a un nuevo apartamento y necesitas electricidad. Llamas a la compañía de luz para iniciar el servicio. Hablarás con Tom, un agente de servicio al cliente muy tranquilo.",
+    "pt-BR": "Você acabou de se mudar para um novo apartamento e precisa de energia elétrica. Você liga para a companhia de energia para ativar o serviço. Você vai falar com o Tom, um atendente calmo."
+   },
+   "openingLine": {
+    "es": "Gracias por llamar a Metro Electric. Habla Tom. ¿En qué le puedo ayudar?",
+    "pt-BR": "Obrigado por ligar para a Metro Electric. Aqui é o Tom. Como posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "phone-school-absence",
+  "area": "phone",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "ana",
+  "title": "Report a sick child",
+  "setting": "Your child is sick today. You call the school to say your child will not come. You'll talk to Ana, who answers the attendance line.",
+  "partnerRole": "school secretary",
+  "learnerGoal": "Tell the school your child is sick and will be absent today.",
+  "openingLine": "Good morning, school office. How can I help you?",
+  "freeze": "After the learner says the child is sick, ask: \"What symptoms does your child have?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Say your child's name",
+    "i18n": {
+     "es": "Di el nombre de tu hijo",
+     "pt-BR": "Diga o nome do seu filho"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Say your child is sick",
+    "i18n": {
+     "es": "Di que tu hijo está enfermo",
+     "pt-BR": "Diga que seu filho está doente"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Say your child's grade",
+    "i18n": {
+     "es": "Di el grado de tu hijo",
+     "pt-BR": "Diga a série do seu filho"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "My son is sick.",
+    "i18n": {
+     "es": "Mi hijo está enfermo.",
+     "pt-BR": "Meu filho está doente."
+    }
+   },
+   {
+    "en": "He cannot come today.",
+    "i18n": {
+     "es": "Hoy no puede ir.",
+     "pt-BR": "Hoje ele não pode ir."
+    }
+   },
+   {
+    "en": "His name is Carlos.",
+    "i18n": {
+     "es": "Se llama Carlos.",
+     "pt-BR": "O nome dele é Carlos."
+    }
+   },
+   {
+    "en": "He is in third grade.",
+    "i18n": {
+     "es": "Está en tercer grado.",
+     "pt-BR": "Ele está no terceiro ano."
+    }
+   },
+   {
+    "en": "Thank you. Goodbye.",
+    "i18n": {
+     "es": "Gracias. Adiós.",
+     "pt-BR": "Obrigado. Tchau."
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Avisar que tu hijo está enfermo",
+    "pt-BR": "Avisar que a criança está doente"
+   },
+   "setting": {
+    "es": "Tu hijo está enfermo hoy. Llamas a la escuela para avisar que no irá. Hablarás con Ana, quien contesta la línea de asistencia.",
+    "pt-BR": "Seu filho está doente hoje. Você liga para a escola para avisar que ele não vai. Você vai falar com a Ana, que atende a linha de frequência."
+   },
+   "openingLine": {
+    "es": "Buenos días, oficina de la escuela. ¿En qué puedo ayudarle?",
+    "pt-BR": "Bom dia, secretaria da escola. Como posso ajudar?"
+   }
+  }
+ },
+ {
+  "id": "phone-pizza",
+  "area": "phone",
+  "level": "A1",
+  "minutes": 3,
+  "characterId": "marcus",
+  "title": "Order pizza delivery",
+  "setting": "You're at home and you're hungry. You call a pizza place for delivery. You'll talk to Marcus, who takes the orders.",
+  "partnerRole": "pizza shop worker",
+  "learnerGoal": "Order a pizza, give your address, and ask how long it takes.",
+  "openingLine": "Tony's Pizza! What can I get you?",
+  "freeze": "After the learner gives their address, ask: \"Any apartment number or special directions for the driver?\"",
+  "tasks": [
+   {
+    "id": "t1",
+    "label": "Order a pizza",
+    "i18n": {
+     "es": "Pide una pizza",
+     "pt-BR": "Peça uma pizza"
+    }
+   },
+   {
+    "id": "t2",
+    "label": "Give your address",
+    "i18n": {
+     "es": "Da tu dirección",
+     "pt-BR": "Informe seu endereço"
+    }
+   },
+   {
+    "id": "t3",
+    "label": "Ask how long it takes",
+    "i18n": {
+     "es": "Pregunta cuánto tarda",
+     "pt-BR": "Pergunte quanto tempo demora"
+    }
+   }
+  ],
+  "keyPhrases": [
+   {
+    "en": "I want a large pizza, please.",
+    "i18n": {
+     "es": "Quiero una pizza grande, por favor.",
+     "pt-BR": "Quero uma pizza grande, por favor."
+    }
+   },
+   {
+    "en": "Cheese, please.",
+    "i18n": {
+     "es": "De queso, por favor.",
+     "pt-BR": "De queijo, por favor."
+    }
+   },
+   {
+    "en": "My address is 25 Main Street.",
+    "i18n": {
+     "es": "Mi dirección es 25 Main Street.",
+     "pt-BR": "Meu endereço é 25 Main Street."
+    }
+   },
+   {
+    "en": "How long does it take?",
+    "i18n": {
+     "es": "¿Cuánto tarda?",
+     "pt-BR": "Quanto tempo demora?"
+    }
+   },
+   {
+    "en": "Can you say that again?",
+    "i18n": {
+     "es": "¿Puede repetir eso?",
+     "pt-BR": "Pode repetir isso?"
+    }
+   }
+  ],
+  "i18n": {
+   "title": {
+    "es": "Pedir pizza a domicilio",
+    "pt-BR": "Pedir pizza por entrega"
+   },
+   "setting": {
+    "es": "Estás en casa y tienes hambre. Llamas a una pizzería para pedir a domicilio. Hablarás con Marcus, quien toma los pedidos.",
+    "pt-BR": "Você está em casa e com fome. Você liga para uma pizzaria para pedir entrega. Você vai falar com o Marcus, que anota os pedidos."
+   },
+   "openingLine": {
+    "es": "¡Tony's Pizza! ¿Qué te preparo?",
+    "pt-BR": "Tony's Pizza! O que vai ser?"
+   }
+  }
+ }
+]
