@@ -26,7 +26,7 @@ Behind an HTTPS proxy (a sandboxed dev container), start Node with `NODE_USE_ENV
 |---|---|
 | `npm run dev` | Runs `src/index.ts` with reload (tsx). Reads `.env`. |
 | `npm run build` / `npm start` | Compiles to `dist/` / runs it. |
-| `npm test` | 127 unit and route tests (vitest). Fake model, no network; needs ffmpeg. |
+| `npm test` | 132 unit and route tests (vitest). Fake model, no network; needs ffmpeg. |
 | `npm run typecheck` | `tsc --noEmit` over source, tests and scripts. |
 | `npm run smoke` | **Live, costs money (about $0.15):** five starter tasks on Fast and Auto through the real app, then opens every file. See [Testing](#testing). |
 | `npx tsx scripts/render-samples.ts <dir>` | Renders sample PDF/DOCX/XLSX/PPTX files and their page PNGs, no model. |
@@ -39,6 +39,7 @@ Behind an HTTPS proxy (a sandboxed dev container), start Node with `NODE_USE_ENV
 3. **Run** ([`src/agent/runtime.ts`](src/agent/runtime.ts)): a tool-calling loop with `web_search`, `fetch_page`, `read_file`, `table_ops`, `make_chart`, `make_pdf`, `make_docx`, `make_xlsx`, `make_csv`, `make_md`, `make_pptx`, `ask_user`, `request_approval`, `report_problem` and `finish`. State is checkpointed to SQLite after every model turn and tool result, so a restart resumes the run where it was.
    - **Questions** pause the run (`needs_you`, push sent); an unanswered question takes its default after `QUESTION_DEFAULT_MINUTES`.
    - **Budget guard:** the run's ceiling is the high estimate × 1.2. Going over asks for a spend approval ("Approve +49 credits" / "Stop here and deliver what you have"); a denied or free task switches to forced-finish mode (only the file tools and `finish` remain, tool choice required).
+   - **Research budget:** about 1.5× the plan's searches and page reads (4 to 10 searches, 6 to 20 pages); past it the tool tells the model to write with what it has. Re-rendering a deliverable updates that file instead of adding another.
    - **Untrusted content:** every page, search result and file is fenced as data (`<untrusted_…>`; the fence can't be closed from inside) and the system prompt says instructions in it are not instructions. `fetch_page` refuses private, loopback, link-local and metadata addresses on every redirect ([`src/links/safeFetch.ts`](src/links/safeFetch.ts), from Kept). Citations are validated: a `[n]` must point to a source the run actually saw.
    - **Notes** the user adds while it runs are injected before the next turn.
 4. **Done:** charges the actual cost in credits (never more than the hold, never more than the free cap), releases the rest, sends a push, and stores a headline and follow-up suggestions. **Failure** refunds everything charged; a **partial** delivery refunds the missing file's share. **Stop** delivers what's done (charged so far) or discards (refund).
@@ -60,9 +61,9 @@ All through OpenRouter (`LLM_PROVIDER=openrouter`), ids checked against OpenRout
 
 | Job | Env var | Default | Price (in/out per M) | Typical |
 |---|---|---|---|---|
-| Plan | `MODEL_PLAN` | `openai/gpt-6.1-terra` | $1 / $5 | ~$0.007 a plan |
-| Run on Auto | `MODEL_AUTO` | `openai/gpt-6.1-terra` | $1 / $5 | $0.02–0.08 a task |
-| Run on Fast | `MODEL_FAST` | `openai/gpt-6-luna` | $0.10 / $0.50 | under $0.01 a task |
+| Plan | `MODEL_PLAN` (+ `PLAN_REASONING_EFFORT`, default `none`) | `openai/gpt-6.1-terra` | $1 / $5 | ~$0.002 a plan, 2.6–3.0 s measured (medium effort took 4.4 s) |
+| Run on Auto | `MODEL_AUTO` | `openai/gpt-6.1-terra` | $1 / $5 | $0.015 (receipts) to $0.05 (brief) in model turns |
+| Run on Fast | `MODEL_FAST` | `openai/gpt-6-luna` | $0.10 / $0.50 | $0.002–0.006 a task |
 | Run on Best (Pro) | `MODEL_BEST`, `MODEL_BEST_FALLBACK` | `anthropic/claude-sonnet-5.5`, then `openai/gpt-6.2-sol` | $2 / $10 | ~2× Auto |
 | Web search | `MODEL_SEARCH` | `perplexity/sonar` | $1 / $1 + $0.005 a request | ~$0.006 a search |
 | Compress web pages | `MODEL_PAGE_COMPRESS` | `deepseek/deepseek-v4.1-flash` | $0.05 / $0.57 | ~$0.001 a page |
@@ -152,6 +153,8 @@ On `SIGTERM` the server stops taking requests; running tasks stay `running` and 
 
 ## Testing
 
-`npm test` runs 127 tests with a fake model and no network: the credit ledger and every billing rule (holds, charges, releases, refunds, free cap, spend order, expiry, packs, referrals, idempotent webhooks), Apple and Google token verification against locally generated JWKS (bad issuer, audience, expiry, signature, nonce), the full wedge through HTTP (plan → start → SSE → files), questions and defaults, spend approval (approve and deny), failure refunds, outages and retry, partial delivery, stop (deliver and discard), notes, follow-ups, restart resume, the daily USD cap, user isolation, prompt fencing, `fetch_page` private-address refusal, and the renderers. **Renderer tests open every file they make**: DOCX and PPTX are unzipped and their XML checked, XLSX is loaded with ExcelJS (formulas, formats), and PDFs are parsed with pdf.js (text and page count).
+`npm test` runs 132 tests with a fake model and no network: the credit ledger and every billing rule (holds, charges, releases, refunds, free cap, spend order, expiry, packs, referrals, idempotent webhooks), Apple and Google token verification against locally generated JWKS (bad issuer, audience, expiry, signature, nonce), the full wedge through HTTP (plan → start → SSE → files), questions and defaults, spend approval (approve and deny), failure refunds, outages and retry, partial delivery, stop (deliver and discard), notes, follow-ups, restart resume, the daily USD cap, user isolation, prompt fencing, `fetch_page` private-address refusal, and the renderers. **Renderer tests open every file they make**: DOCX and PPTX are unzipped and their XML checked, XLSX is loaded with ExcelJS (formulas, formats), and PDFs are parsed with pdf.js (text and page count).
 
 `npm run smoke` is the live check (real OpenRouter calls, about $0.15 a run, capped at `SMOKE_USD_CAP`, default $0.40). It runs five starter tasks on Fast and Auto (receipts → XLSX + PDF, messy CSV → XLSX, pipeline → XLSX + PDF, a market brief with sources → PDF, a proposal → DOCX), never Best, decks or image generation, answers questions with defaults, then downloads and opens every file and prints plan latency, credits and dollars per task. Pass a directory to keep the files.
+
+Last run (2026-11-28): 5/5 tasks delivered files that open, $0.137 in all. Receipts on Auto 31 s ($0.015), CSV clean-up on Fast 26 s ($0.003), pipeline on Fast 65 s ($0.006), market brief on Auto 109 s with 10 searches and 8 cited sources ($0.108), proposal DOCX on Fast 41 s ($0.002). Model-planned tasks showed their plan in 2.6 to 3.0 s; starter templates plan instantly. The run before it found three problems, now fixed and tested: a brief made 22 searches (now a research budget from the plan), re-rendered its PDF under new names (now it updates the same file) and listed every search result as a source (now only cited ones).

@@ -204,6 +204,19 @@ describe('running tasks', () => {
     expect((await post(t, '/v1/tasks', headers, { draftId: plan.draftId })).status).toBe(404);
   });
 
+  it('"Try: <topic>" on a topic template plans the sample topic, not the bare template prompt', async () => {
+    const model = new FakeModel({ plan: () => briefPlan() });
+    const t = setup({ model });
+    const { headers } = await paidUser(t);
+    // What the composer sends: the template prompt, trimmed ("…with sources on:").
+    const plan = await json<PlanResponse>(await post(t, '/v1/tasks/plan', headers, { prompt: 'Write a 2-page market brief with sources on:', mode: 'fast', templateId: 'market-brief', useSample: true, locale: 'en' }));
+    // The sample topic's fixed plan, instantly: no planner call, no "Which market?" question.
+    expect(model.count('plan')).toBe(0);
+    expect(plan.title).toBe('US home coffee equipment market');
+    expect(plan.clarify ?? []).toEqual([]);
+    expect(t.deps.store.getDraft(plan.draftId)!.request_json).toContain('US home coffee equipment market: size');
+  });
+
   it('refusals come back as a plain sentence with rewrites, and cannot start', async () => {
     const model = new FakeModel({ plan: () => briefPlan({ steps: [], outputs: [], refusal: { reason: "Offload can't send emails for you.", suggestions: ['Draft the email as a Word file', 'Write a 3-email sequence'] } }) });
     const t = setup({ model });

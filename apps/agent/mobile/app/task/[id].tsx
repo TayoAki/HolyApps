@@ -307,11 +307,11 @@ function ResultCard({ task }: { task: Task }) {
       <View style={[styles.result, { backgroundColor: colors.surface, borderColor: colors.line }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={main.name} onPress={() => router.push({ pathname: '/file/[id]', params: { id: main.id } })}>
           {main.previewUrl ? (
-            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }, sheetLike(main.kind) && ratio ? { aspectRatio: Math.max(ratio, 1.6) } : { height: 220 }]}>
+            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }, sheetLike(main.kind) && ratio ? { aspectRatio: Math.max(ratio, 1.6) } : main.kind === 'pptx' ? { aspectRatio: 16 / 9 } : { height: 220 }]}>
               <Image
                 source={{ uri: main.previewUrl }}
                 style={{ width: '100%', height: '100%' }}
-                contentFit={sheetLike(main.kind) ? 'contain' : 'cover'}
+                contentFit={sheetLike(main.kind) || main.kind === 'pptx' ? 'contain' : 'cover'}
                 contentPosition={sheetLike(main.kind) ? 'top left' : 'top'}
                 transition={150}
                 onLoad={(e) => e.source.height && setRatio(e.source.width / e.source.height)}

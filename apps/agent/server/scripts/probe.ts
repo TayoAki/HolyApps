@@ -21,7 +21,7 @@ const what = process.argv[2] ?? 'all';
 const t0 = Date.now();
 if (what === 'all' || what === 'plan') {
   const s = Date.now();
-  const r = await completeJson(model, { ctx: { purpose: 'plan' }, models: [config.llm.models.plan], name: 'task_plan', schema: PlanJsonSchema, messages: [{ role: 'system', content: PLANNER_SYSTEM }, { role: 'user', content: plannerUser({ prompt: 'Compare Notion and Asana pricing for a 10-person team', inputs: [], links: [], outputLanguage: 'auto', locale: 'en', workType: null }) }], maxTokens: 1200 });
+  const r = await completeJson(model, { ctx: { purpose: 'plan' }, models: [config.llm.models.plan], name: 'task_plan', schema: PlanJsonSchema, reasoningEffort: config.llm.planReasoningEffort, messages: [{ role: 'system', content: PLANNER_SYSTEM }, { role: 'user', content: plannerUser({ prompt: 'Compare Notion and Asana pricing for a 10-person team', inputs: [], links: [], outputLanguage: 'auto', locale: 'en', workType: null }) }], maxTokens: 1200 });
   console.log('PLAN', Date.now() - s, 'ms', JSON.stringify(r.value).slice(0, 500));
 }
 if (what === 'all' || what === 'tools') {

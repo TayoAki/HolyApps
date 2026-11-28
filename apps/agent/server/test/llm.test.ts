@@ -91,3 +91,18 @@ describe('privacy routing', () => {
     expect(runModelsFor(loadConfig({ MODEL_FAST: 'x/y' }), 'fast', true)).toEqual(['openai/gpt-6.1-terra']);
   });
 });
+
+describe('planner speed', () => {
+  it('sends the planner reasoning effort (OpenRouter reasoning.effort; none by default)', async () => {
+    expect(loadConfig({}).llm.planReasoningEffort).toBe('none');
+    const c = new OpenAICompatibleClient({ apiKey: 'k', baseUrl: 'http://x', timeoutMs: 1000, provider: 'openrouter' }, silentLogger);
+    const bodies: Record<string, unknown>[] = [];
+    (c as unknown as { client: unknown }).client = {
+      chat: { completions: { create: async (p: Record<string, unknown>) => (bodies.push(p), { model: 'm', choices: [{ message: { role: 'assistant', content: '{"title":"Okay","n":1}' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, cost: 0.001 } }) } },
+    };
+    await completeJson(c, { ctx: { purpose: 'plan' }, models: ['m'], name: 't', schema: z.object({ title: z.string(), n: z.number() }), messages: [], maxTokens: 50, reasoningEffort: 'none' });
+    expect(bodies[0]!.reasoning).toEqual({ effort: 'none' });
+    await c.chat({ ctx: { purpose: 'run' }, models: ['m'], messages: [], maxTokens: 10 });
+    expect(bodies[1]!.reasoning).toBeUndefined();
+  });
+});

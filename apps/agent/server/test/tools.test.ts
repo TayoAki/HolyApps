@@ -222,6 +222,15 @@ describe('citations (OUT-05)', () => {
     expect(out.sections[0]!.blocks[0]).toMatchObject({ sourceIds: [1] });
     expect(out.sections[0]!.blocks[1]).toMatchObject({ items: [{ sourceIds: [2, 1] }] });
   });
+  it('pulls run-numbered markers out of the prose and renumbers them (a live brief showed "[23]")', () => {
+    const doc = DocSchema.parse({ title: 'x', summary: 'Prices rose [2].', sections: [{ heading: 'a', blocks: [{ type: 'paragraph', text: 'Asana costs $10.99 [3]. Linear is $16 [1, 3].', sourceIds: [] }, { type: 'bullets', items: [{ text: 'Unknown claim [29]' }] }] }] });
+    const { doc: out, sources } = normalizeCitations(doc, sampleSources);
+    expect(out.sections[0]!.blocks[0]).toMatchObject({ text: 'Asana costs $10.99. Linear is $16.', sourceIds: [1, 2] });
+    expect(out.sections[0]!.blocks[1]).toMatchObject({ items: [{ text: 'Unknown claim' }] });
+    expect((out.sections[0]!.blocks[1] as { items: { sourceIds?: number[] }[] }).items[0]!.sourceIds).toBeUndefined();
+    expect(out.summary).toBe('Prices rose.');
+    expect(sources.map((s) => s.url)).toEqual(['https://asana.com/pricing', 'https://linear.app/pricing']);
+  });
   it('rejects factual sections with no source when web sources exist', () => {
     const doc = DocSchema.parse({ title: 'x', sections: [{ heading: 'Prices', blocks: [{ type: 'paragraph', text: 'Notion costs $10.' }] }, { heading: 'Summary', blocks: [{ type: 'paragraph', text: '3 tools.' }] }] });
     expect(citationIssues(doc, 0)).toEqual([]);
@@ -240,5 +249,13 @@ describe('pending tool calls', () => {
     expect(pendingToolCalls(msgs).map((x) => x.id)).toEqual([b.id]);
     expect(pendingToolCalls([...msgs, { role: 'tool' as const, tool_call_id: b.id, content: 'r' }])).toEqual([]);
     expect(newId('x')).toMatch(/^x_[0-9a-z]{14}$/);
+  });
+});
+
+describe('source quotes', () => {
+  it('are plain text even when the search answer is markdown', async () => {
+    const { plainQuote } = await import('../src/agent/tools.js');
+    expect(plainQuote('- The **US household coffee machine market** is forecast to reach **USD 4.70 billion by 2031** [3].')).toBe('The US household coffee machine market is forecast to reach USD 4.70 billion by 2031.');
+    expect(plainQuote('## Key points\n1. Growth is 6.3% a year')).toBe('Key points Growth is 6.3% a year');
   });
 });

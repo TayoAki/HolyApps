@@ -73,6 +73,8 @@ export class Planner {
       ctx: { purpose: 'plan', userId: opts.user.id },
       models: [this.deps.config.llm.models.plan],
       name: 'task_plan',
+      // The plan sheet must appear in about 3 s: a short plan doesn't need medium-effort thinking.
+      reasoningEffort: this.deps.config.llm.planReasoningEffort,
       schema: PlanJsonSchema,
       messages: [
         { role: 'system', content: PLANNER_SYSTEM },

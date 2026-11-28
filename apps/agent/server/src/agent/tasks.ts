@@ -100,7 +100,8 @@ export class TaskService {
     if (template) {
       templatePrompt = template.samplePrompt || template.sample === 'topic' ? templates.samplePrompt(template, locale) : (locale === 'zh-Hans' ? template.zh.prompt : template.en.prompt);
       if (req.useSample) {
-        if (!prompt || prompt === (locale === 'zh-Hans' ? template.zh.prompt : template.en.prompt)) prompt = templates.samplePrompt(template, locale);
+        // The composer trims what it sends, and topic templates end in "on: ", so compare trimmed.
+        if (!prompt || prompt === (locale === 'zh-Hans' ? template.zh.prompt : template.en.prompt).trim()) prompt = templates.samplePrompt(template, locale);
         for (const s of await templates.sampleFiles(template)) fileIds.push((await this.d.files.copySample(user.id, s)).id);
         templatePrompt = templates.samplePrompt(template, locale);
       }

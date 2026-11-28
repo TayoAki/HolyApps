@@ -21,8 +21,12 @@ export type ChatRequest = {
   maxTokens: number;
   responseFormat?: { type: 'json_schema'; json_schema: { name: string; strict: boolean; schema: Record<string, unknown> } } | { type: 'json_object' };
   temperature?: number;
+  /** Reasoning effort for models that think before answering (OpenRouter `reasoning.effort`). */
+  reasoningEffort?: ReasoningEffort;
   signal?: AbortSignal;
 };
+
+export type ReasoningEffort = 'none' | 'low' | 'medium' | 'high';
 
 export type ChatResult = {
   content: string | null;
@@ -174,6 +178,7 @@ export class OpenAICompatibleClient implements ModelClient {
           ...(req.tools?.length ? { tools: req.tools, tool_choice: req.toolChoice ?? 'auto', parallel_tool_calls: true } : {}),
           ...(req.responseFormat ? { response_format: req.responseFormat } : {}),
           ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
+          ...(req.reasoningEffort ? (this.provider === 'openai' ? { reasoning_effort: req.reasoningEffort } : { reasoning: { effort: req.reasoningEffort } }) : {}),
           ...(this.provider === 'openai' ? { max_completion_tokens: req.maxTokens } : { max_tokens: req.maxTokens, usage: { include: true } }),
         };
         const res = (await this.client.chat.completions.create(params as never, req.signal ? { signal: req.signal } : undefined)) as unknown as OpenAI.Chat.Completions.ChatCompletion & {
@@ -279,6 +284,7 @@ export type JsonRequest<T> = {
   messages: ChatMessage[];
   maxTokens: number;
   quality?: (value: T) => string[];
+  reasoningEffort?: ReasoningEffort;
   signal?: AbortSignal;
 };
 
@@ -295,6 +301,7 @@ export async function completeJson<T>(client: ModelClient, req: JsonRequest<T>):
       messages,
       maxTokens: req.maxTokens,
       responseFormat: { type: 'json_schema', json_schema: { name: req.name, strict: true, schema: jsonSchema } },
+      ...(req.reasoningEffort ? { reasoningEffort: req.reasoningEffort } : {}),
       ...(req.signal ? { signal: req.signal } : {}),
     });
     costUsd += res.usage.costUsd;

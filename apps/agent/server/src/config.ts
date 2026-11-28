@@ -88,6 +88,11 @@ const EnvSchema = z.object({
     .transform((v) => (v?.trim() ? v.trim().toLowerCase() : 'openrouter'))
     .pipe(z.enum(['openrouter', 'openai'])),
   LLM_TIMEOUT_SECONDS: int(120, 5, 900),
+  PLAN_REASONING_EFFORT: z
+    .string()
+    .optional()
+    .transform((v) => (v?.trim() ? v.trim().toLowerCase() : 'none'))
+    .pipe(z.enum(['none', 'low', 'medium', 'high'])),
 
   MODEL_PLAN: str(),
   MODEL_AUTO: str(),
@@ -198,6 +203,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
       models,
       modeModels,
       dailyUsdCap: e.OPENROUTER_DAILY_USD_CAP,
+      planReasoningEffort: e.PLAN_REASONING_EFFORT,
     },
     credits: { usdPerCredit: e.USD_PER_CREDIT },
     agent: {

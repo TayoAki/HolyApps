@@ -192,6 +192,18 @@ export function parseArgs<N extends ToolName>(name: N, raw: string): z.infer<(ty
 }
 
 /** Renumbers citations by first appearance and returns the sources the document cites. */
+/** A source quote as plain text: no markdown emphasis, headings, bullets or citation markers. */
+export function plainQuote(text: string, max = 400): string {
+  return text
+    .replace(/\s*\[\d+\]/g, '')
+    .replace(/(\*\*|__|`)/g, '')
+    .replace(/^\s*(#+|[-*•]|\d+\.)\s+/gm, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .trim()
+    .slice(0, max);
+}
+
 export function normalizeCitations(doc: Doc, sources: { n: number; title: string; url: string; publisher: string; quote: string }[]) {
   const map = new Map<number, number>();
   const byN = new Map(sources.map((s) => [s.n, s]));
@@ -206,16 +218,36 @@ export function normalizeCitations(doc: Doc, sources: { n: number; title: string
     }
     return out.length ? out : undefined;
   };
+  // Models also write search-result numbers into the prose ("… in 2026. [23]"). Those are the
+  // run's numbering, not the document's: pull them out of the text into sourceIds, so every marker
+  // the reader sees is renumbered, and drop markers that point at nothing.
+  const INLINE = /\s*\[(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]/g;
+  const pull = (text: string, ids?: number[]) => {
+    const found: number[] = [];
+    const clean = text.replace(INLINE, (_m, list: string) => {
+      for (const part of list.split(/\s*,\s*/)) {
+        const [a, b] = part.split(/\s*[–-]\s*/).map(Number);
+        for (let k = a!; k <= (b ?? a!) && k - a! < 20; k++) found.push(k);
+      }
+      return '';
+    });
+    return { text: clean.replace(/\s+([.,;:!?])/g, '$1').trim() || text, ids: [...(ids ?? []), ...found] };
+  };
   const sections = doc.sections.map((s) => ({
     ...s,
     blocks: s.blocks.map((b) => {
-      if (b.type === 'paragraph') return { ...b, sourceIds: remap(b.sourceIds) };
-      if (b.type === 'bullets') return { ...b, items: b.items.map((i) => ({ ...i, sourceIds: remap(i.sourceIds) })) };
+      if (b.type === 'paragraph') {
+        const p = pull(b.text, b.sourceIds);
+        return { ...b, text: p.text, sourceIds: remap(p.ids) };
+      }
+      if (b.type === 'bullets') return { ...b, items: b.items.map((i) => { const p = pull(i.text, i.sourceIds); return { ...i, text: p.text, sourceIds: remap(p.ids) }; }) };
+      if (b.type === 'callout') return { ...b, text: pull(b.text).text };
       return b;
     }),
   }));
+  const summary = doc.summary ? pull(doc.summary).text : doc.summary;
   const cited = [...map.entries()].sort((a, b) => a[1] - b[1]).map(([old, n]) => ({ ...byN.get(old)!, n }));
-  return { doc: { ...doc, sections } as Doc, sources: cited };
+  return { doc: { ...doc, ...(summary !== undefined ? { summary } : {}), sections } as Doc, sources: cited };
 }
 
 const FACT_RE = /\d|\b(percent|million|billion|according|reported|announced)\b/i;
@@ -229,8 +261,8 @@ export function citationIssues(doc: Doc, sourceCount: number): string[] {
     if (UNCITED_OK.test(s.heading)) continue;
     const texts: { text: string; cited: boolean }[] = [];
     for (const b of s.blocks) {
-      if (b.type === 'paragraph') texts.push({ text: b.text, cited: !!b.sourceIds?.length });
-      if (b.type === 'bullets') for (const i of b.items) texts.push({ text: i.text, cited: !!i.sourceIds?.length });
+      if (b.type === 'paragraph') texts.push({ text: b.text, cited: !!b.sourceIds?.length || /\[\d{1,3}\]/.test(b.text) });
+      if (b.type === 'bullets') for (const i of b.items) texts.push({ text: i.text, cited: !!i.sourceIds?.length || /\[\d{1,3}\]/.test(i.text) });
     }
     const factual = texts.filter((t) => FACT_RE.test(t.text));
     if (factual.length && !texts.some((t) => t.cited)) issues.push(`Section "${s.heading}" states facts but cites no source. Add sourceIds from your search results.`);
@@ -297,7 +329,7 @@ async function webSearch(ctx: ToolContext, args: z.infer<typeof TOOL_SCHEMAS.web
     if (seen.has(c.url) || !/^https?:\/\//.test(c.url)) return;
     seen.add(c.url);
     const title = (c.title || publisherOf(c.url) || c.url).slice(0, 200);
-    const quote = (c.content || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+    const quote = plainQuote(c.content || '', 500);
     const n = ctx.store.addSource({ task_id: ctx.task.id, run_id: ctx.run.id, url: c.url, title, publisher: publisherOf(c.url), quote, fetched_at: Date.now() });
     remap.set(i + 1, n);
     results.push({ n, title, url: c.url, snippet: quote });
@@ -307,8 +339,9 @@ async function webSearch(ctx: ToolContext, args: z.infer<typeof TOOL_SCHEMAS.web
   // Quote for the Sources sheet: the answer sentence that cites each source, when the provider gave no snippet.
   for (const r of results) {
     if (r.snippet) continue;
-    const sentence = answer.split(/(?<=[.!?])\s+/).find((s) => s.includes(`[${r.n}]`));
-    if (sentence) ctx.store.updateSourceQuote(ctx.task.id, r.n, sentence.replace(/\s*\[\d+\]/g, '').replace(/\s+([.,;:!?])/g, '$1').trim().slice(0, 400));
+    // Split on sentence ends and line breaks: answers are often markdown lists and headings.
+    const sentence = answer.split(/(?<=[.!?])\s+|\n+/).find((s) => s.includes(`[${r.n}]`));
+    if (sentence) ctx.store.updateSourceQuote(ctx.task.id, r.n, plainQuote(sentence));
   }
   const body = [`Answer: ${answer}`, '', 'Sources (cite by number):', ...results.map((r) => `[${r.n}] ${r.title} — ${r.url}${r.snippet ? `\n    ${r.snippet}` : ''}`)].join('\n');
   return { ok: true, label, content: fence('search_results', body) };
@@ -594,14 +627,14 @@ const EXECUTORS: Record<ToolName, Exec> = {
 };
 
 /**
- * Research budget from the approved plan: about twice the planned searches and page reads, with a
+ * Research budget from the approved plan: 1.5× the planned searches and page reads plus a margin, with a
  * floor and a ceiling. A live run once made 22 searches for a brief planned with 4; past the budget
  * the tool says so and the model writes with what it has (the spend approval still guards credits).
  */
 export function researchBudget(plan: StoredPlan, links = 0): { web_search: number; fetch_page: number } {
   const planned = (kind: StepKind, source?: 'web') => plan.steps.filter((s) => s.kind === kind && (!source || s.source !== 'file')).reduce((n, s) => n + Math.max(0, s.count), 0);
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)));
-  return { web_search: clamp(planned('search') * 2 + 2, 4, 12), fetch_page: clamp(planned('read', 'web') * 2 + 4 + links, 6, 24) };
+  return { web_search: clamp(planned('search') * 1.5 + 2, 4, 10), fetch_page: clamp(planned('read', 'web') * 1.5 + 4 + links, 6, 20) };
 }
 
 export async function executeTool(ctx: ToolContext, name: ToolName, args: unknown, callId: string): Promise<ToolResult> {
