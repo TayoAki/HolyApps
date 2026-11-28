@@ -118,6 +118,7 @@ export default function SoundCheck() {
         {step === 'ready' ? <Text muted>Put your phone on the music stand. Keyleaf listens for 20 seconds to learn your room and your piano. Nothing is recorded.</Text> : null}
         {step === 'pass' ? <Text muted>Keyleaf can hear your piano. Practice will wait for each note.</Text> : null}
         {mic.state === 'denied' ? <Text color={colors.danger}>The microphone is off. Allow it in Settings to use the sound check.</Text> : null}
+        {mic.state === 'error' ? <Text color={colors.danger}>We couldn't start the microphone. Close other apps using it and try again.</Text> : null}
         {step === 'quiet' || step === 'c' || step === 'chord' ? (
           <View style={{ gap: space.md }}>
             <ProgressBar value={Math.max(0, Math.min(1, (level + 70) / 60))} color={colors.success} height={10} />

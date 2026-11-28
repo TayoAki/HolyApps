@@ -62,7 +62,7 @@ export function readMidi(bytes: Uint8Array | ArrayBuffer): ParsedMidi {
     return {
       index,
       name: t.name || `Track ${index + 1}`,
-      instrument: t.instrument.percussion ? 'Drums' : t.instrument.name || 'Piano',
+      instrument: t.instrument.percussion ? 'Drums' : (t.instrument.name || 'piano').replace(/^\w/, (c) => c.toUpperCase()),
       isDrum: t.instrument.percussion || t.channel === 9,
       noteCount: t.notes.length,
       minPitch: pitches[0] ?? 0,

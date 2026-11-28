@@ -134,7 +134,9 @@ export default function Listen() {
         </Text>
         {phase === 'recording' ? (
           <View style={{ width: 240, gap: space.sm }}>
-            <ProgressBar value={Math.max(0, Math.min(1, (db + 60) / 60))} color={loud ? colors.danger : colors.success} />
+            <View style={{ opacity: 0.9 }}>
+              <ProgressBar value={Math.max(0.02, Math.min(1, (db + 60) / 60))} color={loud ? colors.danger : colors.success} />
+            </View>
             <ProgressBar value={Math.min(1, seconds / MIN_SEC)} color={colors.accent} />
             <Text variant="caption" color={colors.faint} center>
               {seconds < MIN_SEC ? `${Math.ceil(MIN_SEC - seconds)} s to go` : `Stops by itself at ${maxSec / 60} min`}
@@ -145,7 +147,7 @@ export default function Listen() {
       <View style={{ padding: space.xl, gap: space.sm }}>
         {phase === 'idle' ? (
           <>
-            <Button title={self ? 'Start recording' : 'Start listening'} icon="mic" onPress={start} testID="listen-start" />
+            <Button title={self ? 'Start recording' : 'Start listening'} icon="mic" onPress={start} testID="listen-start" style={{ backgroundColor: colors.accent }} />
             {!self ? (
               <Text variant="caption" color={colors.faint} center onPress={() => router.setParams({ self: '1' })}>
                 Or record yourself playing
@@ -156,10 +158,10 @@ export default function Listen() {
             </Text>
           </>
         ) : phase === 'recording' ? (
-          <Button title="Stop and use this" icon="stop" disabled={seconds < MIN_SEC} onPress={stop} testID="listen-stop" />
+          <Button title="Stop and use this" icon="stop" disabled={seconds < MIN_SEC} onPress={stop} testID="listen-stop" style={{ backgroundColor: colors.accent }} />
         ) : (
           <>
-            <Button title="Use it" onPress={use} testID="listen-use" />
+            <Button title="Use it" onPress={use} testID="listen-use" style={{ backgroundColor: colors.accent }} />
             <Row gap={space.sm}>
               <Button title={playing ? 'Pause' : 'Play it back'} icon={playing ? 'pause' : 'play'} variant="secondary" size="md" style={{ flex: 1 }} onPress={() => (playing ? player.pause() : (player.seekTo(0), player.play()))} />
               <Button title="Record again" icon="refresh" variant="secondary" size="md" style={{ flex: 1 }} onPress={() => setPhase('idle')} />

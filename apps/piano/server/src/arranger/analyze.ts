@@ -99,8 +99,12 @@ export function buildModel(input: BuildInput): SongModel {
     vel: m.vel,
     ...(fullById.has(m.id) ? { src: m.id } : {}),
   }));
-  const end = Math.max(...full.map((n) => n.start + n.dur), ...melody.map((n) => n.start + n.dur));
-  const measures = Math.max(1, Math.ceil((end - 1e-6) / bar));
+  // The song ends with the bar of its last onset; ringing tails don't add empty bars.
+  const lastOnset = Math.max(...full.map((n) => n.start), ...melody.map((n) => n.start));
+  const measures = Math.max(1, Math.floor(lastOnset / bar + 1e-9) + 1);
+  const total = measures * bar;
+  for (const n of full) n.dur = Math.max(0.25, Math.min(n.dur, total - n.start));
+  for (const n of melody) n.dur = Math.max(0.25, Math.min(n.dur, total - n.start));
   let chords = input.chords ?? detectChords(full, measures, ts, key);
   let simpleHarmony = false;
   if (!chords.some((c) => c.root !== null)) {

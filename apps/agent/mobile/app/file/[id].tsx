@@ -101,7 +101,7 @@ export default function FileViewer() {
       <Row style={[styles.bar, { borderTopColor: colors.line }]}>
         <Button title={t('common.share')} icon="share" size="md" onPress={() => router.push({ pathname: '/share/[id]', params: { id: f.id } })} style={{ flex: 1 }} />
         {f.taskId && f.origin === 'output' ? (
-          <Button title={t('task.result.askChanges')} icon="pencil" size="md" variant="secondary" onPress={() => router.push({ pathname: '/plan', params: { taskId: f.taskId!, prompt: '' } })} style={{ flex: 1 }} />
+          <Button title={t('task.result.askChanges')} size="md" variant="secondary" onPress={() => router.push({ pathname: '/plan', params: { taskId: f.taskId!, prompt: '' } })} style={{ flex: 1.3 }} />
         ) : null}
         <IconButton
           name="more"

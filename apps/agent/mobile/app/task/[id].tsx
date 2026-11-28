@@ -292,6 +292,7 @@ function ResultCard({ task }: { task: Task }) {
   const [stars, setStars] = useState(task.rating ?? 0);
   const [comment, setComment] = useState('');
   const [sent, setSent] = useState(false);
+  const [ratio, setRatio] = useState<number | null>(null);
   const [main, ...rest] = task.outputs;
   const run = task.runs.at(-1);
   const prev = task.runs.length > 1 ? task.runs.at(-2) : null;
@@ -306,8 +307,15 @@ function ResultCard({ task }: { task: Task }) {
       <View style={[styles.result, { backgroundColor: colors.surface, borderColor: colors.line }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={main.name} onPress={() => router.push({ pathname: '/file/[id]', params: { id: main.id } })}>
           {main.previewUrl ? (
-            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }]}>
-              <Image source={{ uri: main.previewUrl }} style={{ width: '100%', height: '100%' }} contentFit={main.kind === 'xlsx' || main.kind === 'csv' ? 'contain' : 'cover'} contentPosition="top" transition={150} />
+            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }, sheetLike(main.kind) && ratio ? { height: undefined, aspectRatio: Math.max(ratio, 1.6) } : null]}>
+              <Image
+                source={{ uri: main.previewUrl }}
+                style={{ width: '100%', height: '100%' }}
+                contentFit={sheetLike(main.kind) ? 'contain' : 'cover'}
+                contentPosition={sheetLike(main.kind) ? 'top left' : 'top'}
+                transition={150}
+                onLoad={(e) => e.source.height && setRatio(e.source.width / e.source.height)}
+              />
             </View>
           ) : null}
         </Pressable>
@@ -553,6 +561,9 @@ function StopSheet({ task, visible, onClose }: { task: Task; visible: boolean; o
     </Sheet>
   );
 }
+
+/** A spreadsheet preview is a trimmed, wide crop: size its frame to the image instead of a fixed page window. */
+const sheetLike = (kind: string) => kind === 'xlsx' || kind === 'csv';
 
 const styles = StyleSheet.create({
   banner: { flexDirection: 'row', gap: space.sm, alignItems: 'center', borderRadius: radius.md, padding: space.md },

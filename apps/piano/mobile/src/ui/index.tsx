@@ -474,12 +474,15 @@ export function Badge({ label, tone = 'accent' }: { label: string; tone?: 'accen
 
 export function Stars({ value, size = 16, max = 3 }: { value: number; size?: number; max?: number }) {
   const { colors } = useTheme();
+  // Text glyphs, so filled and empty stars look the same on every platform.
   return (
-    <View style={{ flexDirection: 'row', gap: 2 }} accessibilityLabel={`${value} of ${max} stars`}>
+    <RNText accessibilityLabel={`${value} of ${max} stars`} style={{ fontSize: size, lineHeight: size + 4, letterSpacing: 1 }}>
       {Array.from({ length: max }, (_, i) => (
-        <Icon key={i} name={i < value ? 'star' : 'starEmpty'} size={size} color={i < value ? colors.gold : colors.faint} />
+        <RNText key={i} style={{ color: i < value ? colors.gold : colors.faint }}>
+          {i < value ? '★' : '☆'}
+        </RNText>
       ))}
-    </View>
+    </RNText>
   );
 }
 

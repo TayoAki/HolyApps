@@ -28,7 +28,7 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: colors.ink,
           tabBarInactiveTintColor: colors.faint,
-          tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, ...(Platform.OS === 'web' ? { height: 58, paddingTop: 4, paddingBottom: 6 } : {}) },
+          tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, ...(Platform.OS === 'web' ? { height: 60, paddingTop: 2, paddingBottom: 2 } : {}) },
           tabBarLabelStyle: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
           tabBarBadgeStyle: { backgroundColor: colors.warn, color: '#fff', fontSize: 10 },
         }}>
@@ -40,7 +40,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="repeat" options={{ title: t('tabs.repeat'), tabBarIcon: ({ color }) => <Icon name="repeat" color={color} size={22} /> }} />
         <Tabs.Screen name="me" options={{ title: t('tabs.me'), tabBarIcon: ({ color }) => <Icon name="person" color={color} size={22} /> }} />
       </Tabs>
-      <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: (Platform.OS === 'ios' ? 49 : Platform.OS === 'web' ? 58 : 56) + insets.bottom }}>
+      <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: (Platform.OS === 'ios' ? 49 : Platform.OS === 'web' ? 60 : 56) + insets.bottom }}>
         <RunningBar />
       </View>
     </View>

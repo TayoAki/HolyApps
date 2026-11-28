@@ -36,7 +36,9 @@ export default function Home() {
   const offer = useArrangeOffer();
   const own = (songs ?? []).filter((s) => s.source !== 'classic');
   const playable = (songs ?? []).filter((s) => s.model && (s.status === 'ready' || s.status === 'local'));
-  const cont = [...playable].sort((a, b) => (b.lastPracticedAt ?? b.createdAt) - (a.lastPracticedAt ?? a.createdAt))[0];
+  // Continue: the song played most recently; before any practice, the newest song of your own.
+  const practised = playable.filter((s) => s.lastPracticedAt).sort((a, b) => b.lastPracticedAt! - a.lastPracticedAt!);
+  const cont = practised[0] ?? playable.filter((s) => s.source !== 'classic').sort((a, b) => b.createdAt - a.createdAt)[0];
   const minutes = Math.round(stats?.minutesThisWeek ?? 0);
   const isNew = own.length === 0;
 

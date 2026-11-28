@@ -124,7 +124,7 @@ export function Button({
       ) : (
         <View style={styles.row}>
           {icon ? <Icon name={icon} size={18} color={fg} /> : null}
-          <Text variant="bodyStrong" color={fg}>
+          <Text variant="bodyStrong" color={fg} numberOfLines={1} style={{ flexShrink: 1 }}>
             {title}
           </Text>
         </View>

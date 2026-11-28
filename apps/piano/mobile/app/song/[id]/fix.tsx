@@ -203,7 +203,7 @@ export default function FixNotes() {
           </Card>
         ) : null}
         <Row gap={space.sm}>
-          <Button title="The beat is off" size="md" variant="secondary" style={{ flex: 1 }} onPress={() => (setBeatHelp(!beatHelp), setSel(null), setAdding(null))} />
+          <Button title="Fix the beat" size="md" variant="secondary" style={{ flex: 1 }} onPress={() => (setBeatHelp(!beatHelp), setSel(null), setAdding(null))} />
           <Button title="Report" size="md" variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/song/[id]/report', params: { id: song.id, level: String(level), ...(sel ? { measure: String(sel.tap.measure) } : {}) } })} />
           <Button testID="fix-done" title="Done" size="md" style={{ flex: 1 }} onPress={() => void save()} />
         </Row>

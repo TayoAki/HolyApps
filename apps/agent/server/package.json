@@ -24,6 +24,7 @@
     "exceljs": "4.4.0",
     "hono": "^4.13.23",
     "jose": "6.2.17",
+    "jszip": "3.10.2",
     "mammoth": "1.13.0",
     "openai": "^7.65.0",
     "pdfjs-dist": "6.5.438",
@@ -36,7 +37,6 @@
   "devDependencies": {
     "@types/busboy": "^1.5.5",
     "@types/node": "^22.20.7",
-    "jszip": "3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

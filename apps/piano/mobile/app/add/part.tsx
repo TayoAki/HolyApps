@@ -42,6 +42,7 @@ export default function PickPart() {
   const suggested = useMemo(() => (draft?.summary ? suggestPart(draft.summary) : { startSec: 0, endSec: Math.min(duration, 45) }), [draft?.summary, duration]);
   const [start, setStart] = useState(suggested.startSec);
   const [end, setEnd] = useState(suggested.endSec);
+  const [preset, setPreset] = useState<'45' | 'whole' | 'start' | null>('45');
   const initial = useMemo(() => (draft ? { title: draft.title ?? quickTitle(draft.fileName).title, artist: draft.artist ?? quickTitle(draft.fileName).artist } : { title: '', artist: '' }), [draft]);
   const [title, setTitle] = useState(initial.title);
   const [artist, setArtist] = useState(initial.artist);
@@ -97,6 +98,7 @@ export default function PickPart() {
   const len = end - start;
   const tooShort = isAudio && len < MIN_SEC;
   const setChip = (kind: '45' | 'whole' | 'start') => {
+    setPreset(kind);
     if (kind === 'whole') {
       setStart(0);
       setEnd(Math.min(duration, MAX_SEC));
@@ -211,8 +213,8 @@ export default function PickPart() {
           {isAudio ? (
             draft.summary ? (
               <View style={{ gap: space.md }}>
-                <Text variant="caption">{start === suggested.startSec && end === suggested.endSec ? 'We picked a part. Drag to change.' : 'Drag the window or its handles.'}</Text>
-                <Waveform peaks={draft.summary.peaks} duration={duration} start={start} end={end} onChange={(s, e) => (setStart(s), setEnd(e))} maxLen={MAX_SEC} playhead={status.playing ? status.currentTime : null} />
+                <Text variant="caption">{duration <= 50 ? 'Short clip: we will arrange all of it. Drag the handles to trim.' : preset === '45' ? 'We picked a part. Drag to change.' : 'Drag the window or its handles.'}</Text>
+                <Waveform peaks={draft.summary.peaks} duration={duration} start={start} end={end} onChange={(s, e) => (setStart(s), setEnd(e), setPreset(null))} maxLen={MAX_SEC} playhead={status.playing ? status.currentTime : null} />
                 <Row style={{ justifyContent: 'space-between' }}>
                   <Text variant="mono" testID="part-times">
                     {formatClock(start * 1000)} – {formatClock(end * 1000)} · {Math.round(len)} s
@@ -232,9 +234,9 @@ export default function PickPart() {
                   />
                 </Row>
                 <Row gap={6}>
-                  <Chip label="45 sec" selected={start === suggested.startSec && end === suggested.endSec} onPress={() => setChip('45')} />
-                  <Chip label="Whole song" selected={start === 0 && Math.abs(end - Math.min(duration, MAX_SEC)) < 0.2} onPress={() => setChip('whole')} />
-                  <Chip label="From the start" selected={start === 0 && Math.abs(end - Math.min(duration, 45)) < 0.2} onPress={() => setChip('start')} />
+                  <Chip label="45 sec" selected={preset === '45'} onPress={() => setChip('45')} />
+                  <Chip label="Whole song" selected={preset === 'whole'} onPress={() => setChip('whole')} />
+                  <Chip label="From the start" selected={preset === 'start'} onPress={() => setChip('start')} />
                 </Row>
                 {duration > MAX_SEC ? <Text variant="caption">Pick a part up to 10 minutes.</Text> : null}
                 {tooShort ? <Text variant="caption" color={colors.danger}>Pick at least 10 seconds.</Text> : null}

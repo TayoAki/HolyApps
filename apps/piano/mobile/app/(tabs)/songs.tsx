@@ -23,6 +23,7 @@ export default function Songs() {
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('practised');
   const [q, setQ] = useState('');
+  const [source, setSource] = useState<'all' | 'file' | 'recording' | 'midi' | 'musicxml'>('all');
   const songs = useSongs();
   const query = q.trim().toLowerCase();
 
@@ -30,13 +31,14 @@ export default function Songs() {
     let list = songs ?? [];
     if (filter === 'progress') list = list.filter((s) => !isArranging(s) && s.masteredLevel < 4);
     if (filter === 'mastered') list = list.filter((s) => s.masteredLevel > 0);
+    if (source !== 'all') list = list.filter((s) => s.source === source);
     if (query) list = list.filter((s) => `${s.title} ${s.artist}`.toLowerCase().includes(query));
     const sorted = [...list];
     if (sort === 'added') sorted.sort((a, b) => b.createdAt - a.createdAt);
     if (sort === 'title') sorted.sort((a, b) => a.title.localeCompare(b.title));
     if (sort === 'practised') sorted.sort((a, b) => (b.lastPracticedAt ?? 0) - (a.lastPracticedAt ?? 0) || b.createdAt - a.createdAt);
     return sorted;
-  }, [songs, filter, sort, query]);
+  }, [songs, filter, sort, query, source]);
 
   const classics = useMemo(() => CLASSICS.filter((c) => !query || `${c.title} ${c.composer}`.toLowerCase().includes(query)), [query]);
   const byTheme = (theme: ClassicPiece['theme']) => classics.filter((c) => c.theme === theme);
@@ -100,8 +102,13 @@ export default function Songs() {
                       { label: 'Recently practised', onPress: () => setSort('practised') },
                       { label: 'Recently added', onPress: () => setSort('added') },
                       { label: 'Title', onPress: () => setSort('title') },
+                      { label: 'All sources', onPress: () => setSource('all') },
+                      { label: 'Files only', onPress: () => setSource('file') },
+                      { label: 'Recordings only', onPress: () => setSource('recording') },
+                      { label: 'MIDI only', onPress: () => setSource('midi') },
+                      { label: 'MusicXML only', onPress: () => setSource('musicxml') },
                     ],
-                    'Sort by',
+                    'Sort and filter',
                   )
                 }
               />

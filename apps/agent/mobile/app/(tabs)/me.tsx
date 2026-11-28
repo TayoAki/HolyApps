@@ -36,8 +36,8 @@ export default function Me() {
         <Text variant="title">{t('me.title')}</Text>
         <View style={[styles.plan, { backgroundColor: colors.ink }]}>
           <Row style={{ justifyContent: 'space-between' }}>
-            <View>
-              <Text variant="label" color={colors.faint}>
+            <View style={{ flex: 1 }}>
+              <Text variant="caption" color={colors.faint} numberOfLines={1}>
                 {user?.email ?? ''}
               </Text>
               <Text variant="title" color={colors.bg}>

@@ -6,6 +6,8 @@ import { useTheme } from '@/src/theme';
 import { Text } from '@/src/ui';
 
 const BLACK = new Set([1, 3, 6, 8, 10]);
+// React Native Web delays onPressIn by 50 ms unless told not to; keys must answer at once.
+const NO_DELAY = { delayPressIn: 0, unstable_pressDelay: 0 } as object;
 const C_MAJOR = { tonic: 0, mode: 'major' as const };
 
 /**
@@ -58,6 +60,7 @@ export function PianoKeys({
             testID={`key-${p}`}
             accessibilityRole="button"
             accessibilityLabel={noteName(p, C_MAJOR, 'letters') + Math.floor(p / 12 - 1)}
+            {...NO_DELAY}
             onPressIn={() => onPress?.(p)}
             style={[styles.white, { left: `${i * w}%`, width: `${w}%`, backgroundColor: fill(p, true), borderColor: colors.keyLine }]}>
             <View style={styles.whiteLabel}>
@@ -85,6 +88,7 @@ export function PianoKeys({
             testID={`key-${b}`}
             accessibilityRole="button"
             accessibilityLabel={noteName(b, C_MAJOR, 'letters')}
+            {...NO_DELAY}
             onPressIn={() => onPress?.(b)}
             style={[styles.black, { left: `${(i + 1) * w - w * 0.32}%`, width: `${w * 0.64}%`, height: height * 0.6, backgroundColor: fill(b, false) }]}>
             {k ? (

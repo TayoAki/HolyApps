@@ -80,7 +80,8 @@ export async function pdfText(data: Buffer, maxPages = 200): Promise<{ pages: st
  * Crops a page image to its content (plus a margin), so a spreadsheet's card preview shows
  * the table instead of a mostly empty page (OUT-01).
  */
-export async function trimPng(png: Buffer, pad = 18): Promise<Buffer> {
+/** Crops white margins. The bottom `ignoreBottom` fraction (page footer) is not counted as content. */
+export async function trimPng(png: Buffer, pad = 18, ignoreBottom = 0.08): Promise<Buffer> {
   const { createCanvas, loadImage } = require('@napi-rs/canvas') as typeof import('@napi-rs/canvas');
   const img = await loadImage(png);
   const c = createCanvas(img.width, img.height);
@@ -88,7 +89,8 @@ export async function trimPng(png: Buffer, pad = 18): Promise<Buffer> {
   ctx.drawImage(img, 0, 0);
   const { data, width, height } = ctx.getImageData(0, 0, img.width, img.height);
   let top = height, bottom = -1, left = width, right = -1;
-  for (let y = 0; y < height; y++) {
+  const scanH = Math.floor(height * (1 - ignoreBottom));
+  for (let y = 0; y < scanH; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
       if (data[i]! < 245 || data[i + 1]! < 245 || data[i + 2]! < 245) {

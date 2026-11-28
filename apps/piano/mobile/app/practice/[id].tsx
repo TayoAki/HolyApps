@@ -1,4 +1,4 @@
-import { useKeepAwake } from 'expo-keep-awake';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as StoreReview from 'expo-store-review';
@@ -41,11 +41,21 @@ type Summary = {
   cleanPasses?: number;
 };
 
-const INPUT_LABEL: Record<InputKind, string> = { mic: 'Mic', midi: 'Keyboard', touch: 'On-screen keys', tap: 'Tap to move on' };
+const INPUT_LABEL: Record<InputKind, string> = { mic: 'Mic', midi: 'Keyboard', touch: 'Keys', tap: 'Tap' };
 
 /** PRAC-01 setup and count-in, PRAC-02 wait mode, PRAC-03 MIDI, PRAC-04 loop, PRAC-05 summary, PRAC-07 play-through, ACT-04 first line. */
 export default function Practice() {
-  useKeepAwake();
+  // Keep the screen on while practising (a MuseScore reviewer lost the screen mid-practice).
+  useEffect(() => {
+    void activateKeepAwakeAsync('practice').catch(() => undefined);
+    return () => {
+      try {
+        void Promise.resolve(deactivateKeepAwake('practice')).catch(() => undefined);
+      } catch {
+        /* not active */
+      }
+    };
+  }, []);
   const { colors } = useTheme();
   const p = useLocalSearchParams<{ id: string; level?: string; mode?: string; hands?: string; tempo?: string; from?: string; to?: string; first?: string; loop?: string }>();
   const song = useSong(p.id);
@@ -60,6 +70,8 @@ export default function Practice() {
   const [picking, setPicking] = useState<'from' | 'to' | null>(p.loop === 'pick' ? 'from' : null);
   const [pickFrom, setPickFrom] = useState<number | null>(null);
   const [metronome, setMetronome] = useState(false);
+  // PRAC-08: the app plays the other hand (with the mic only through headphones).
+  const [accompany, setAccompany] = useState(false);
   const [phase, setPhase] = useState<'setup' | 'countin' | 'running' | 'summary'>(first ? 'running' : 'setup');
   const [setupOpen, setSetupOpen] = useState(!first);
   const [stepIdx, setStepIdx] = useState(0);
@@ -93,6 +105,12 @@ export default function Practice() {
   const steps = useMemo(() => stepsFor(levelScore, hands, range ?? undefined), [levelScore, hands, range]);
   const current: PracticeStep | null = phase === 'running' && mode === 'wait' ? (steps[stepIdx] ?? null) : null;
   const keys = useMemo(() => keyRange(steps.flatMap((s) => s.pitches)), [steps]);
+  const otherSteps = useMemo(() => (hands === 'both' ? [] : stepsFor(levelScore, hands === 'right' ? 'left' : 'right', range ?? undefined)), [levelScore, hands, range]);
+  const playOther = (fromAt: number, toAt: number) => {
+    if (!accompany || !levelScore) return;
+    const spb = 60 / levelScore.bpm;
+    for (const o of otherSteps) if (o.at >= fromAt - 1e-6 && o.at < toAt - 1e-6) for (const p of o.pitches) synth.note(p, synth.now() + 0.02 + (o.at - fromAt) * spb, Math.min(1.5, o.dur * spb), 0.5);
+  };
 
   // Landscape for practice on phones (PRAC-01); the web preview stays as it is.
   useEffect(() => {
@@ -125,6 +143,8 @@ export default function Practice() {
           setHeard((h) => [...h, ev.pitch]);
         } else if (ev.type === 'wrong') flashWrong(ev.pitch);
         else if (ev.type === 'step') {
+          const prev = steps[before];
+          if (prev) playOther(prev.at, ev.step > before ? steps[ev.step]!.at : prev.at + prev.dur);
           setStepIdx(ev.step);
           setHeard([]);
           setHint(0);
@@ -248,11 +268,11 @@ export default function Practice() {
       setPhase('countin');
       // PRAC-01: one bar of count-in; the app's own sound plays the other hand only with headphones (not here).
       transport.start(
-        { steps: [], bpm: levelScore.bpm, tempoPct: tempo, beatsPerBar: levelScore.timeSig.beats, fromBeat: (range!.from - 1) * bar, toBeat: range!.to * bar, metronome, countInBars: 1, loop: false },
+        { steps: accompany ? otherSteps : [], bpm: levelScore.bpm, tempoPct: tempo, beatsPerBar: levelScore.timeSig.beats, fromBeat: (range!.from - 1) * bar, toBeat: range!.to * bar, metronome, countInBars: 1, loop: false },
         () => void finish(),
       );
     }
-  }, [levelScore, steps, mode, input, loop, tempo, metronome, range, settings.latencyMs, transport]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [levelScore, steps, mode, input, loop, tempo, metronome, range, settings.latencyMs, transport, accompany, otherSteps]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // First line (ACT-04) starts straight away; wait mode needs no count-in.
   const started = useRef(false);
@@ -410,7 +430,7 @@ export default function Practice() {
         <Text variant="heading" numberOfLines={1} style={{ flex: 1 }}>
           {song.title}
         </Text>
-        <Badge label={`L${level} ${LEVEL_NAMES[level]}`} tone="accent" />
+        <Badge label={`Level ${level}`} tone="accent" />
         <Chip label={input === 'midi' && midiName ? midiName : INPUT_LABEL[input]} icon={input === 'mic' ? 'mic' : input === 'midi' ? 'piano' : input === 'touch' ? 'keyboard' : 'tap'} onPress={chooseInput} />
       </Row>
 
@@ -430,7 +450,11 @@ export default function Practice() {
             <Chip label="+" onPress={() => setTempo((t) => Math.min(120, t + 10))} />
             <Chip label={loop ? `Loop bars ${loop.from}–${loop.to}` : picking ? (picking === 'from' ? 'Tap the first bar' : 'Tap the last bar') : 'Loop a part'} icon="repeat" selected={!!loop || !!picking} onPress={() => (loop ? setLoop(null) : setPicking('from'))} />
             {mode === 'play' ? <Chip label="Metronome" icon="metronome" selected={metronome} onPress={() => setMetronome(!metronome)} /> : null}
+            {hands !== 'both' && otherSteps.length ? (
+              <Chip label={`Play the ${hands === 'right' ? 'left' : 'right'} hand for me`} icon="headphones" selected={accompany} onPress={() => setAccompany(!accompany)} />
+            ) : null}
           </Row>
+          {accompany && input === 'mic' ? <Text variant="caption">Connect headphones so Keyleaf hears only you.</Text> : null}
           <Button testID="practice-start" title={mode === 'play' ? 'Start (one bar count-in)' : 'Start'} icon="play" size="md" onPress={begin} disabled={!steps.length || !!picking} />
         </View>
       ) : null}
@@ -480,7 +504,7 @@ export default function Practice() {
           {hint === 0 ? (
             <Text variant="caption" style={{ flex: 1 }} testID="practice-status">
               {loop ? `Loop ${loopCount + 1} · bars ${loop.from}–${loop.to}` : `Note ${Math.min(stepIdx + 1, steps.length)} of ${steps.length}`}
-              {input === 'mic' ? (mic.state === 'on' ? ' · listening' : mic.state === 'denied' ? ' · microphone is off' : '') : ''}
+              {input === 'mic' ? (mic.state === 'on' ? ' · listening' : mic.state === 'denied' ? ' · microphone is off' : mic.state === 'error' ? " · couldn't start the microphone" : '') : ''}
             </Text>
           ) : (
             <Text variant="caption" color={colors.info} style={{ flex: 1, fontWeight: '600' }} testID="practice-hint">
@@ -633,7 +657,7 @@ function SummarySheet({
               Notes {heardWord} {summary.hit} of {summary.expected}
               {summary.score !== undefined ? ` · score ${summary.score}` : ''} · {formatClock(summary.seconds * 1000)}
             </Text>
-            {summary.loops ? <Text variant="caption">{summary.loops} loops, {summary.cleanPasses ?? 0} clean</Text> : null}
+            {summary.loops ? <Text variant="caption">{summary.loops === 1 ? '1 loop' : `${summary.loops} loops`}, {summary.cleanPasses ?? 0} clean</Text> : null}
             <Row gap={4} style={{ flexWrap: 'wrap' }}>
               {summary.bars.map((b) => (
                 <View key={b.measure} style={[styles.barCell, { backgroundColor: slowest.includes(b.measure) && (b.waitsOver2s || b.hit < b.expected) ? colors.goldSoft : colors.surface2 }]}>
