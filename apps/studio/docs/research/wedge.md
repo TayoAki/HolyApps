@@ -32,7 +32,7 @@ Just before the window, the fix was asked for in plain words: "I would suggest d
 ### Numbers
 
 - Dreamina's $15 Basic plan buys about **42 seconds of 720p video** a month (Zemith's estimate from 1,575 credits at about 37 credits a second, checked November 2026). The free tier is about **one 5-second clip a day** (120 credits; Dreamina help page and AI Media Studio).
-- Our own tests through OpenRouter on 2026-11-28: a still preview costs **$0.008 to $0.018** and takes about **17 s** (Seedream 5.0 Flash, measured); a 3-second image-to-video clip from that still costs **$0.07** and took **27 s** (Grok Imagine Video 1.5 Lite, measured); a 4-second Seedance 2.0 Mini clip cost **$0.142** and took **94 s**. So four previews cost less than a fifth of one short clip.
+- Our own tests through OpenRouter on 2026-11-28: a still preview costs **$0.009** and took **6.9 s** (FLUX.3 Klein, measured; a poster with text on Seedream 5.0 Flash cost $0.018 and took 16.7 s); a 3-second image-to-video clip from that still costs **$0.07** and took **27 s** (Grok Imagine Video 1.5 Lite, measured); a 4-second Seedance 2.0 Mini clip cost **$0.142** and took **94 s**. So four previews cost less than a fifth of one short clip.
 
 ### What we infer (not stated by any source)
 

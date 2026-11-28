@@ -79,9 +79,9 @@ Background, just before the window: Runway App Store review 2026-10-25: "I would
 - `GET /api/v1/images/models` lists **68 image models**, among them `bytedance-seed/seedream-5-5`, `seedream-5-0-flash`, `seedream-5-0-lite`, `openai/gpt-image-2.6-flare`, `-2.6-sunburst`, `openai/gpt-image-2`, `-1-mini`, `google/gemini-nano-banana-2.1`, `black-forest-labs/flux-3-image`, `-klein`, `recraft/recraft-v4.1-flash-v2`, `qwen/qwen-image-2.1-turbo`, `microsoft/mai-image-2.7-flash`. `POST /api/v1/images` is synchronous and returns a URL or base64.
 - Prices from the endpoints listing (per image): Seedream 5.5 $0.02 ($0.035 high-res), Seedream 5.0 Flash $0.018, FLUX.3 Klein $0.008 to $0.014, Recraft V4.1 Flash v2 $0.007, Qwen Image 2.1 Turbo $0.0184. Video per second: Grok Imagine 1.5 Lite $0.02 (480p) / $0.03 (720p), Veo 3.1 Lite $0.03 to $0.08, Veo 3.1 Fast $0.08 to $0.12, Gemini Omni 1.2 Flash $0.023 (360p) / $0.0695 (720p), Seedance by video tokens (2.0 Mini $0.0000035 per token, about $0.035 a second at 480p).
 
-**OpenAI direct.** `GET https://api.openai.com/v1/models` returned 401 from this container: the proxy sent an OpenRouter key to OpenAI ("Incorrect API key provided: sk-or-v1..."). So OpenAI models were not verified directly. OpenAI's image models are available through OpenRouter (`openai/gpt-image-2.6-flare` and others). **OpenAI has no video model to call**: Sora's API was reported shut down on 2026-09-24, and no Sora model is in OpenRouter's list.
+**OpenAI direct.** `GET https://api.openai.com/v1/models` returned 401 from this container: the proxy sent an OpenRouter key to OpenAI ("Incorrect API key provided: sk-or-v1..."), which the coordinator confirmed. So everything is specced on OpenRouter. OpenAI's image models are available through OpenRouter (`openai/gpt-image-2.6-flare` and others). **OpenAI has no video model to call**: Sora's API was reported shut down on 2026-09-24, and no Sora model is in OpenRouter's list.
 
-**Our test calls** (total spend $0.23):
+**Our test calls** (total spend $0.27):
 
 | Test | Model | Output | Wall time | Cost |
 |---|---|---|---|---|
@@ -89,6 +89,8 @@ Background, just before the window: Runway App Store review 2026-10-25: "I would
 | Text-to-video, 4 s, 480p, 9:16, no audio | `bytedance/seedance-2.0-mini` | 496x864, 24 fps H.264; no visible watermark in the frame checked | 94 s | $0.142 |
 | Image-to-video from that poster (base64 data URL as `first_frame`), 3 s, 480p, 3:4 | `x-ai/grok-imagine-video-1.5-lite` | 480x640 with AAC audio; poster text kept intact | 27 s | $0.07 |
 | Idea to four keyframe prompts (strict JSON schema) | `openai/gpt-6-luna` | 4 frames with image and motion prompts | 5.1 s | $0.0002 |
+| Preview still, 9:16 at 1K (`/api/v1/images`) | `black-forest-labs/flux-3-image-klein` | 768x1360 JPEG via a signed URL | 6.9 s | $0.009 |
+| Preview still through chat completions (`modalities: ["image","text"]`) | `google/gemini-3.1-flash-lite-image` | 768x1376 JPEG as a base64 data URL in `message.images` | 4.5 s | $0.034 |
 
 ## 5. Signals ranked for the wedge
 

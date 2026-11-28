@@ -2,7 +2,7 @@
 
 _Every flow to build for an AI image and video maker that competes with Dreamina by showing cheap previews before any video credit is spent: what to build, in what order, how, and why._
 
-Researched 2026-11-28. Sources: Dreamina's App Store listing, screenshots, reviews and Trustpilot; 8 competitor App Store listings; OpenRouter's live model lists and four paid test calls; Mobbin pattern research across 37 iOS apps (34 searches).
+Researched 2026-11-28. Sources: Dreamina's App Store listing, screenshots, reviews and Trustpilot; 8 competitor App Store listings; OpenRouter's live model lists and six paid test calls ($0.27); Mobbin pattern research across 37 iOS apps (35 searches).
 
 **Mobbin collection:** [Proofreel flows (Dreamina rival)](https://mobbin.com/collections/5b176023-9c7b-4d8e-a207-0f29dfd179c0/mobile/screens?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp) (private to the workspace). 78 items (66 screens, 12 flows); each item's comment names the flow IDs it supports.
 
@@ -27,8 +27,39 @@ Companion files: [Teardown](teardown.md) · [Mobbin check](mobbin-check.md) · [
 | Slug / bundle id | `studio` / `com.holyapps.studio` |
 | Mobile | Expo (React Native, TypeScript), expo-router tabs, `expo-image`, `expo-video`, `expo-image-picker`, `expo-media-library`, `expo-sharing`, `expo-notifications`, `expo-haptics`, `expo-secure-store`, `expo-sqlite`, `expo-file-system`, `react-native-purchases` (RevenueCat), `@shopify/react-native-skia` for the brush mask |
 | Server | Node 22 + TypeScript, Hono + zod (the same stack as `/server` in this repo), Postgres for users, ledger and jobs, an S3-compatible bucket for media (a Railway bucket works), a worker process for render jobs |
-| Providers | **OpenRouter only** for generation (`/api/v1/images`, `/api/v1/videos`, `/api/v1/chat/completions`). OpenAI models are called through OpenRouter: from this container `api.openai.com` returned 401 because the proxy sends an OpenRouter key, and OpenAI has no video model to call (Sora's API was shut down on 2026-09-24) |
+| Providers | **OpenRouter only.** Direct OpenAI calls fail here (the proxy injects an OpenRouter key for `api.openai.com`, so it returns `invalid_api_key`), and OpenAI has no video model to call (Sora's API was shut down on 2026-09-24). OpenAI image models are used through OpenRouter. See "Two OpenRouter routes" below |
 | Contract | One shared file `src/api/contract.ts` copied to the server, as the HolyNote apps do |
+
+### Two OpenRouter routes for media (both verified with this key on 2026-11-28)
+
+| Route | Models | How results come back | Used for |
+|---|---|---|---|
+| **Dedicated media endpoints**: `POST /api/v1/images` (sync) and `POST /api/v1/videos` (async job) | 68 image models in `GET /api/v1/images/models` (Seedream, FLUX.3, GPT Image 2.6, Nano Banana, Recraft, Qwen) and 30 video models in `GET /api/v1/videos/models` (Seedance, Veo 3.1, Gemini Omni, Grok Imagine, Hailuo, Wan, Runway). These are not all in the general `/api/v1/models` list | Images: `data[].url` (signed, redirects, expires within 24 h) or `b64_json`, plus `usage.cost`. Videos: a job `id` and `polling_url`, then `GET /api/v1/videos/{id}/content` | **Default for everything** (previews, posters, clips) |
+| **Chat completions with `modalities: ["image","text"]`** | The image-output models in `/api/v1/models`: `google/gemini-3.1-flash-lite-image`, `google/gemini-3.1-flash-image`, `google/gemini-nano-banana-2.1`, `google/gemini-3-pro-image`, `openai/gpt-5-image-mini`, `openai/gpt-5-image`, `openai/gpt-5.4-image-2` | `choices[0].message.images[0].image_url.url` is a base64 data URL (measured: JPEG 768x1376 for 9:16 via `image_config.aspect_ratio`) | **Fallback** for previews and edits if `/api/v1/images` fails |
+
+The two video models in `/api/v1/models` (`google/gemini-omni-1.2-flash`, `-1.1-flash`) list `/api/v1/videos` among their endpoints, so video always goes through the async `/api/v1/videos` job route, never chat completions.
+
+### Cost per generation, and the development budget
+
+The OpenRouter key has about **$97 left for all four apps**. Build and test against a mock provider; spend real money only on a few end-to-end checks.
+
+| Generation | Model | Our cost | User pays |
+|---|---|---|---|
+| Frame plan for one idea | `openai/gpt-6-luna` | $0.0002 (measured) | Free |
+| Preflight check | `openai/gpt-6-luna` | about $0.0005 | Free |
+| Set of 4 previews | `black-forest-labs/flux-3-image-klein` 1K | $0.036 (measured $0.009 each, 6.9 s) | 4 previews |
+| Poster or poster preview | `bytedance-seed/seedream-5-0-flash` | $0.018 each (measured, 16.7 s) | 1 preview each |
+| HD still | `bytedance-seed/seedream-5-5` | $0.02 to $0.035 | 3 previews |
+| Brush edit | `openai/gpt-image-2.6-flare` | about $0.02 to $0.05 | 2 previews |
+| Draft clip, 4 s 480p | `x-ai/grok-imagine-video-1.5-lite` | $0.08 (measured $0.07 for 3 s, 27 s) | 2 seconds |
+| Standard clip, 6 s 720p | `x-ai/grok-imagine-video-1.5-lite` / `google/veo-3.1-lite` | $0.18 / $0.30 | 6 seconds |
+| Best clip, 6 s 720p | `google/veo-3.1-fast` / `bytedance/seedance-2.0` | $0.60 / about $0.90 | 18 seconds |
+
+Rules for the build agent:
+
+- `GEN_PROVIDER=mock` is the default in development and tests: it returns bundled sample stills and clips after a fake delay (start from the five real outputs of our test calls in [samples/](samples/): two previews, a poster and two clips), with realistic `progress` values, failures and refunds, so every flow can be built and tested at $0.
+- `GEN_PROVIDER=openrouter` only with a server-side spend cap (`OPENROUTER_DAILY_USD_CAP`, default $2) that refuses new jobs once reached, and logs `usage.cost` per call.
+- Real end-to-end budget for the whole build: about **$2**: one preview set ($0.04), one poster ($0.02), three Draft clips ($0.24), two Standard clips ($0.36 to $0.60), one Best clip (up to $0.90).
 
 ### Tabs and app map
 
@@ -153,11 +184,11 @@ All through OpenRouter. Prices are from OpenRouter's model and endpoint listings
 |---|---|---|---|
 | Idea to four frame prompts and a motion prompt (PRV-01), prompt help (CRE-05) | `openai/gpt-6-luna` (fallback `anthropic/claude-haiku-5.5`) | Cheap, fast, strict JSON schema, image input | Measured: 5.1 s, $0.0002 per plan |
 | Preflight: classify prompt and uploaded images, pick a route (PRV-04) | `openai/gpt-6-luna` with image input and a JSON schema | Same model, one call | About $0.0005 per check (estimate) |
-| Still previews (PRV-01) | `black-forest-labs/flux-3-image-klein` at 1K | Cheapest general model listed | $0.009 per image at 1K (listed); speed not measured |
+| Still previews (PRV-01) | `black-forest-labs/flux-3-image-klein` at 1K (fallback via chat completions: `google/gemini-3.1-flash-lite-image`) | Cheapest general image model listed; good enough for picking a shot | Measured: 6.9 s, $0.009, 768x1360. Fallback measured: 4.5 s, $0.034 |
 | Poster previews and finals with text (CRE-01 Poster, RES-01) | `bytedance-seed/seedream-5-0-flash` | Renders headline text correctly | Measured: 16.7 s, $0.018, 1536x2048 |
 | HD still (RES-05, image mode final) | `bytedance-seed/seedream-5-5` | Newest Seedream, up to 10 references | $0.02, or $0.035 high-res (listed) |
 | Brush edits (EDT-01) | `openai/gpt-image-2.6-flare` (fallback `google/gemini-nano-banana-2.1`) | Supports a markup overlay to guide where the edit applies | Token-priced, about $0.02 to $0.05 per edit (estimate) |
-| Draft motion (PRV-03, free clips) | `x-ai/grok-imagine-video-1.5-lite` at 480p | One of the cheapest video models with first-frame support; kept the poster text in our test | Measured: 3 s clip in 27 s, $0.07 (with audio) |
+| Draft motion (PRV-03, free clips) | `x-ai/grok-imagine-video-1.5-lite` at 480p (alternative `google/gemini-omni-1.2-flash` at 360p, $0.023/s, first and last frame) | One of the cheapest video models with first-frame support; kept the poster text in our test | Measured: 3 s clip in 27 s, $0.07 (with audio) |
 | **Standard video** (default) | `x-ai/grok-imagine-video-1.5-lite` at 720p; candidate `google/veo-3.1-lite` at 720p for 9:16 and 16:9 | Cheap, many aspect ratios, 1 to 15 s, first frame, audio | $0.03/s (Grok Lite), $0.03 to $0.05/s (Veo Lite) |
 | **Best video** | `google/veo-3.1-fast` 720p with audio for 9:16 and 16:9; `bytedance/seedance-2.0` 720p for other shapes and character work | Top quality tiers; Seedance keeps characters consistent | $0.10/s (Veo Fast 720p), about $0.15/s (Seedance 2.0 720p by token math) |
 | Text-to-video without a still (rare; e.g. user skips previews) | `bytedance/seedance-2.0-mini` 480p or 720p | Cheap Seedance | Measured: 4 s 480p in 94 s, $0.142 |
@@ -204,7 +235,7 @@ When offline, the priced button reads "You're offline" and is disabled; nothing 
 | Risk | What could go wrong | Fallback |
 |---|---|---|
 | Video latency | 27 s to 94 s measured for 3 to 4 s clips; longer clips and busy providers can take minutes | Background renders, push on completion via OpenRouter's `callback_url` webhook (poll as a backup every 15 s from the worker), a 10-minute timeout that refunds and offers a retry on another model |
-| Preview speed | Four stills must land in under about 20 s or the free step feels slow | Stream tiles as they land; generate the four in parallel; if Klein is slow, use Seedream 5.0 Flash (measured 16.7 s) |
+| Preview speed | Four stills must land in under about 20 s or the free step feels slow | Generate the four in parallel (Klein measured 6.9 s per image) and stream tiles as they land; if Klein is slow or down, use `google/gemini-3.1-flash-lite-image` through chat completions (measured 4.5 s, but $0.034 each) |
 | Provider moderation after charging | A provider rejects a prompt or a face mid-job | Preflight first; on a provider rejection refund automatically and show the provider's reason in plain words; route real faces away from Seedance |
 | Cost blow-up on Free | Farms of free accounts | Apple DeviceCheck on the anonymous account, per-device caps, remote-config caps, free seconds only after the first preview |
 | Single vendor | OpenRouter outage | Every tier has a second model from a different provider; on total outage, the priced button reads "Video is down right now. Previews still work." and nothing is charged |
@@ -1457,7 +1488,7 @@ Server-side Postgres is the source of truth (balances and media must sync). The 
 
 - **OpenRouter images.** `POST https://openrouter.ai/api/v1/images` with `{ model, prompt, aspect_ratio, resolution, input_references?, response_format: 'url' }` returns `{ data: [{ url, media_type }], usage: { cost } }`. The URL redirects (302) to signed storage and expires within 24 hours: fetch with redirects followed and copy to our bucket.
 - **OpenRouter videos.** `POST /api/v1/videos` with `{ model, prompt, duration, resolution, aspect_ratio, generate_audio, frame_images?, seed?, callback_url }` returns `{ id, polling_url, status: 'pending' }`. Poll `polling_url` (statuses `pending`, `in_progress`, `completed`, `failed`, `cancelled`, `expired`; `status_detail` and `progress` while running). Download `GET /api/v1/videos/{id}/content?index=0` with the API key. `usage.cost` arrives on completion; store it on the render. Validate duration, resolution and aspect against `GET /api/v1/videos/models` at boot (unsupported values return 400).
-- **Measured on 2026-11-28 from this container:** Seedream 5.0 Flash poster 16.7 s / $0.018; Seedance 2.0 Mini 4 s 480p text-to-video 94 s / $0.142; Grok Imagine Video 1.5 Lite 3 s 480p image-to-video from a base64 first frame 27 s / $0.07; `gpt-6-luna` frame plan 5.1 s / $0.0002.
+- **Measured on 2026-11-28 from this container:** FLUX.3 Klein preview 6.9 s / $0.009; Gemini 3.1 Flash Lite Image via chat completions 4.5 s / $0.034 (base64 in `message.images`); Seedream 5.0 Flash poster 16.7 s / $0.018; Seedance 2.0 Mini 4 s 480p text-to-video 94 s / $0.142; Grok Imagine Video 1.5 Lite 3 s 480p image-to-video from a base64 first frame 27 s / $0.07; `gpt-6-luna` frame plan 5.1 s / $0.0002.
 - **Node behind the proxy.** As in `/server/README.md`, start Node with `NODE_USE_ENV_PROXY=1` in this kind of container so `fetch` uses `HTTPS_PROXY`.
 - **Worker.** A Postgres-backed job queue (for example `pg-boss`) runs submit, poll, download, watermark, store and notify; each step is idempotent so a crash resumes.
 - **Watermark and metadata.** ffmpeg overlay for Free exports; write "AI-generated" metadata (XMP or C2PA) on all exports.
@@ -1480,9 +1511,9 @@ Server-side Postgres is the source of truth (balances and media must sync). The 
 
 ## How this was researched
 
-- **Mobbin MCP, iOS (plus web for the Mobbin check).** 34 searches: 6 for the Mobbin check (Dreamina and CapCut on iOS and web, Dreamina flows, Sora cameo), then 28 across onboarding, paywall, create, previews, progress, results, failure, credits, top-up, ledger, safety, editing, library, inspiration, templates, settings, invites and characters. Dreamina is not on Mobbin; CapCut and Sora are. 78 references from 37 apps are saved to the collection with flow IDs as comments. A burst of comment calls hit "Too Many Requests" once; they were retried later and all 78 comments were posted.
+- **Mobbin MCP, iOS (plus web for the Mobbin check).** 35 searches: 6 for the Mobbin check (Dreamina and CapCut on iOS and web, Dreamina flows, Sora cameo), then 29 across onboarding, paywall, create, previews, progress, results, failure, credits, top-up, ledger, safety, editing, library, inspiration, templates, settings, invites and characters. Dreamina is not on Mobbin; CapCut and Sora are. 78 references from 37 apps are saved to the collection with flow IDs as comments. A burst of comment calls hit "Too Many Requests" once; they were retried later and all 78 comments were posted.
 - **Dreamina.** App Store listing, version history, privacy label, screenshots and 10 reviews; Trustpilot; Dreamina's own X posts and help page; third-party pricing write-ups (marked as such).
 - **Competitors.** Eight App Store listings with prices and recent reviews (see [competitors.md](competitors.md)).
 - **Last 30 days.** App Store reviews, Trustpilot, Hacker News, web search; no Reddit (blocked here). See [last-30-days.md](last-30-days.md).
-- **Providers.** OpenRouter's `/api/v1/models`, `/api/v1/videos/models`, `/api/v1/images/models` and endpoint pricing, read on 2026-11-28; four paid test calls ($0.23 total). OpenAI's API returned 401 from this container.
+- **Providers.** OpenRouter's `/api/v1/models`, `/api/v1/videos/models`, `/api/v1/images/models` and endpoint pricing, read on 2026-11-28; six paid test calls ($0.27 total), covering both the dedicated media endpoints and chat-completions image output. OpenAI's API returned 401 from this container (the proxy injects an OpenRouter key).
 - **Limits.** Mobbin shows static screens, so motion, timing and App Review outcomes can't be seen. No source showed Dreamina's own onboarding or paywall screens. Third-party pricing for Dreamina's credits was not verified in the app.
