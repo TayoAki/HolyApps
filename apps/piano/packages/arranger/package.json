@@ -1,0 +1,23 @@
+{
+  "name": "@keyleaf/arranger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic arrangement engine for Keyleaf: note events in, a song model and four level scores (MusicXML 4.0 and MIDI) out. Shared by the server and the app.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sync": "node ../../scripts/sync-arranger.mjs"
+  },
+  "dependencies": {
+    "@tonejs/midi": "2.0.28",
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

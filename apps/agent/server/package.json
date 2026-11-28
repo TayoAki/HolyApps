@@ -1,0 +1,44 @@
+{
+  "name": "offload-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offload API: plans, runs and delivers work tasks (reports, spreadsheets, decks) in the cloud.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@napi-rs/canvas": "1.2.1",
+    "@resvg/resvg-js": "2.6.2",
+    "busboy": "^1.6.0",
+    "docx": "9.15.3",
+    "exceljs": "4.4.0",
+    "hono": "^4.13.23",
+    "jose": "6.2.17",
+    "mammoth": "1.13.0",
+    "openai": "^7.65.0",
+    "pdfjs-dist": "6.5.438",
+    "pdfmake": "0.3.14",
+    "pptxgenjs": "4.0.1",
+    "vega": "6.4.0",
+    "vega-lite": "6.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/busboy": "^1.5.5",
+    "@types/node": "^22.20.7",
+    "jszip": "3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,106 @@
+import type { FailureReason, Locale } from './contract.js';
+
+/** Server-written copy (push notifications, live step details, failure sentences) in English and Simplified Chinese. */
+const en = {
+  pushDoneTitle: (file: string) => `${file} is ready`,
+  pushDoneBody: (headline: string | null, title: string) => headline || `“${title}” is done. Tap to open it.`,
+  pushFailedTitle: (title: string) => `Couldn't finish “${title}”`,
+  pushFailedBody: (credits: number, free: boolean) => (free ? 'It was your free task, so nothing was charged. Your next task is still free.' : credits > 0 ? `Your ${credits} credits are back.` : 'Nothing was charged.'),
+  pushQuestionTitle: (title: string) => `Quick question about “${title}”`,
+  pushApprovalTitle: (title: string) => `Approve a step in “${title}”?`,
+  pushScheduleSkipped: (title: string) => `Skipped “${title}”: not enough credits`,
+  pushScheduleSkippedBody: 'Add credits or upgrade, and it will run next time.',
+  searching: (q: string) => `Searching: “${q}”`,
+  reading: (what: string) => `Reading ${what}`,
+  readingFile: (name: string) => `Reading ${name}`,
+  crunching: 'Crunching the numbers',
+  charting: (t: string) => `Drawing a chart: ${t}`,
+  building: (name: string) => `Building ${name}`,
+  asking: 'Waiting for your answer',
+  approving: 'Waiting for your approval',
+  retried: 'Retried with another source',
+  stillWorking: 'Still working',
+  spendTitle: 'Go over the estimate?',
+  spendDetail: (extra: number, total: number, balance: number) => `This task needs about ${extra} more credits (${total} total). You have ${balance}.`,
+  spendApprove: (extra: number) => `Approve +${extra} credits`,
+  spendDeny: 'Stop here and deliver what you have',
+  replaceTitle: (name: string) => `Replace ${name} with the new version?`,
+  replaceDetail: 'The old one stays in version history.',
+  replaceApprove: 'Replace',
+  replaceDeny: 'Keep both',
+  useFileTitle: (name: string) => `Use ${name} for this?`,
+  useFileApprove: 'Use it',
+  useFileDeny: "Don't use it",
+  failure: {
+    input_unreadable: "We couldn't read the files you attached.",
+    source_blocked: "The websites this needed wouldn't let us in.",
+    budget_exhausted: 'It ran out of the budget you approved before it could make the file.',
+    model_error: 'Our AI provider had a problem, so we stopped.',
+    render_error: "We couldn't build the file from what the agent wrote.",
+    timeout: 'It ran longer than the time limit.',
+    canceled: 'You stopped this task.',
+  } satisfies Record<FailureReason, string>,
+  busy: 'Our service is busy right now, so we stopped. Try again later.',
+  freeTask: (title: string) => `Free: ${title}`,
+  stopped: (title: string) => `Stopped: ${title}`,
+  refund: (title: string) => `Refund: ${title}`,
+  partialRefund: (title: string) => `Partial refund: ${title}`,
+  defaultHeadline: (n: number) => (n === 1 ? 'Your file is ready' : `${n} files are ready`),
+};
+
+type Strings = typeof en;
+
+const zh: Strings = {
+  pushDoneTitle: (file) => `${file} 已完成`,
+  pushDoneBody: (headline, title) => headline || `“${title}”已完成，点按打开。`,
+  pushFailedTitle: (title) => `“${title}”未能完成`,
+  pushFailedBody: (credits, free) => (free ? '这是你的免费任务，没有扣除积分。下一个任务仍然免费。' : credits > 0 ? `${credits} 积分已退回。` : '没有扣除积分。'),
+  pushQuestionTitle: (title) => `关于“${title}”的一个问题`,
+  pushApprovalTitle: (title) => `需要你批准“${title}”中的一步`,
+  pushScheduleSkipped: (title) => `已跳过“${title}”：积分不足`,
+  pushScheduleSkippedBody: '充值或升级后，下次会照常运行。',
+  searching: (q) => `正在搜索：“${q}”`,
+  reading: (what) => `正在阅读 ${what}`,
+  readingFile: (name) => `正在读取 ${name}`,
+  crunching: '正在计算',
+  charting: (t) => `正在绘制图表：${t}`,
+  building: (name) => `正在生成 ${name}`,
+  asking: '等待你的回答',
+  approving: '等待你的批准',
+  retried: '已换用其他来源重试',
+  stillWorking: '仍在进行',
+  spendTitle: '超出预估？',
+  spendDetail: (extra, total, balance) => `这个任务还需要约 ${extra} 积分（共 ${total}）。你有 ${balance} 积分。`,
+  spendApprove: (extra) => `批准 +${extra} 积分`,
+  spendDeny: '到此为止，交付已完成的部分',
+  replaceTitle: (name) => `用新版本替换 ${name}？`,
+  replaceDetail: '旧版本会保留在版本记录中。',
+  replaceApprove: '替换',
+  replaceDeny: '两个都保留',
+  useFileTitle: (name) => `在这里使用 ${name}？`,
+  useFileApprove: '使用',
+  useFileDeny: '不使用',
+  failure: {
+    input_unreadable: '无法读取你附加的文件。',
+    source_blocked: '所需的网站拒绝了访问。',
+    budget_exhausted: '在生成文件之前已用完你批准的预算。',
+    model_error: 'AI 服务出现问题，任务已停止。',
+    render_error: '无法根据生成的内容制作文件。',
+    timeout: '运行时间超过了上限。',
+    canceled: '你停止了这个任务。',
+  },
+  busy: '服务繁忙，任务已停止。请稍后再试。',
+  freeTask: (title) => `免费：${title}`,
+  stopped: (title) => `已停止：${title}`,
+  refund: (title) => `退款：${title}`,
+  partialRefund: (title) => `部分退款：${title}`,
+  defaultHeadline: (n) => (n === 1 ? '你的文件已就绪' : `${n} 个文件已就绪`),
+};
+
+export function strings(locale: string | null | undefined): Strings {
+  return locale === 'zh-Hans' ? zh : en;
+}
+
+export function asLocale(v: string | null | undefined): Locale {
+  return v === 'zh-Hans' ? 'zh-Hans' : 'en';
+}

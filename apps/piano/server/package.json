@@ -1,0 +1,49 @@
+{
+  "name": "keyleaf-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend for Keyleaf: turns a song (audio, MIDI or MusicXML) into sheet music at four levels, plus coach tips, title cleanup, purchases and support.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "make:test-song": "tsx scripts/make-test-song.ts",
+    "spike": "tsx scripts/spike-basic-pitch.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@tonejs/midi": "2.0.28",
+    "busboy": "^1.6.0",
+    "fast-xml-parser": "^5.12.1",
+    "ffmpeg-static": "5.3.0",
+    "hono": "^4.13.23",
+    "jszip": "3.10.1",
+    "openai": "^7.65.0",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@tensorflow/tfjs-node": "4.22.0"
+  },
+  "overrides": {
+    "@spotify/basic-pitch": {
+      "@tensorflow/tfjs": "$@tensorflow/tfjs"
+    }
+  },
+  "devDependencies": {
+    "@types/busboy": "^1.5.5",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

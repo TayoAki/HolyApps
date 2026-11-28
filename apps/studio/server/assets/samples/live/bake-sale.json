@@ -1,0 +1,16 @@
+{
+  "id": "live-bake-sale",
+  "title": "Bake sale flyer",
+  "media": "poster-bake-sale-seedream5flash.jpg",
+  "poster": "poster-bake-sale-seedream5flash.jpg",
+  "prompt": "A bold flyer for a neighborhood bake sale, headline text reads \"BAKE SALE\" and smaller text \"Sat 10am - Oak Park\", pastel colors, flat illustration",
+  "mode": "poster",
+  "aspect": "3:4",
+  "tags": [
+    "Posters",
+    "Food"
+  ],
+  "animateLikeThis": false,
+  "tier": "standard",
+  "durationS": 4
+}

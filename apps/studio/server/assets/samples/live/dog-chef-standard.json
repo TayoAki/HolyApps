@@ -1,0 +1,17 @@
+{
+  "id": "live-dog-chef-standard",
+  "title": "Pancake flip",
+  "media": "clip-dog-chef-grok15lite-standard-4s.mp4",
+  "poster": "preview-dog-chef-wide-flux3klein.jpg",
+  "prompt": "A golden retriever in a tiny chef hat flips a pancake in a sunny kitchen, playful, warm light",
+  "mode": "video",
+  "aspect": "9:16",
+  "tags": [
+    "Pets",
+    "Food",
+    "Cinematic"
+  ],
+  "animateLikeThis": true,
+  "tier": "standard",
+  "durationS": 4
+}
