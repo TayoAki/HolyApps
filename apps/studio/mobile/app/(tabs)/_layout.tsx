@@ -19,8 +19,8 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.ink,
         tabBarInactiveTintColor: colors.faint,
-        tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, ...(Platform.OS === 'web' ? { height: 64, paddingBottom: 10, paddingTop: 4 } : {}) },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', lineHeight: 15 },
+        tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, ...(Platform.OS === 'web' ? { height: 66, paddingBottom: 8, paddingTop: 4 } : {}) },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', lineHeight: 16, paddingBottom: 3 },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Create', tabBarIcon: ({ color, focused }) => <Icon name={focused ? 'createTabFill' : 'createTab'} color={color} size={22} /> }} />
       <Tabs.Screen name="ideas" options={{ title: 'Ideas', tabBarIcon: ({ color, focused }) => <Icon name={focused ? 'bulbFill' : 'bulb'} color={color} size={22} /> }} />

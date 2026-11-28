@@ -148,7 +148,7 @@ export default function BrushEdit() {
         {result ? <IconButton name="undo" label="Undo the edit" onPress={() => { setResult(null); setStrokes([]); }} /> : <IconButton name="undo" label="Undo last stroke" onPress={() => setStrokes((s) => s.slice(0, -1))} />}
       </Row>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: space.sm }}>
-        <View ref={box} onLayout={measure} style={{ width: dispW, height: dispH, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface2 }} {...(result ? {} : pan.panHandlers)} testID="edit-canvas">
+        <View ref={box} onLayout={measure} style={{ width: dispW, height: dispH, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface2 }} testID="edit-canvas">
           {shown ? <Image source={{ uri: shown }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
           {!result ? (
             <Svg width={dispW} height={dispH} viewBox={`0 0 ${nat.w} ${nat.h}`} style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -167,6 +167,8 @@ export default function BrushEdit() {
               </G>
             </Svg>
           ) : null}
+          {/* A transparent layer owns the gesture, so the browser never starts dragging the image. */}
+          {!result ? <View style={[StyleSheet.absoluteFill, Platform.OS === 'web' ? ({ cursor: 'crosshair', touchAction: 'none', userSelect: 'none' } as object) : null]} {...pan.panHandlers} accessibilityLabel="Paint over the part to change" /> : null}
         </View>
         {/* Full-size, fully opaque copy of the mask, rendered off screen for the PNG on iOS and Android. */}
         {Platform.OS !== 'web' && natural && !result ? (

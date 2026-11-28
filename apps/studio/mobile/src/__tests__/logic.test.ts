@@ -79,8 +79,9 @@ describe('free allowance pills (PAY-04) and preview lines (PRV-01)', () => {
     expect(secondsPill(bal())).toBe('142 s');
   });
   it('counts previews left today, or this month on a plan', () => {
-    expect(previewsLine(bal({ previewsToday: 4 }), 8)).toBe('Previews are free. 4 of 8 left today.');
-    expect(previewsLine(bal({ previewsToday: 12 }), 8)).toBe('Previews are free. 12 left today.');
+    expect(previewsLine(bal({ previewsToday: 4, planPreviews: 0 }), 8)).toBe('Previews are free. 4 of 8 left today.');
+    expect(previewsLine(bal({ previewsToday: 12, planPreviews: 0 }), 8)).toBe('Previews are free. 12 left today.');
+    expect(previewsLine(bal({ previewsToday: 1, planPreviews: 1000 }), 8)).toBe('Previews are free. 1 of 8 left today, then 1,000 from your plan.');
     expect(previewsLine(bal({ previewsToday: 0, planPreviews: 396 }), 8)).toBe('396 previews left this month.');
   });
 });

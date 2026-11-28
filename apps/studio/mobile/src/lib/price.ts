@@ -70,7 +70,8 @@ export function imageButton(o: { quote: QuoteResponse | null; offline: boolean; 
 export function previewsLine(b: Balance | null | undefined, perDay: number): string {
   if (!b) return 'Previews are free.';
   if (b.previewsToday > 0) {
-    return b.previewsToday > perDay ? `Previews are free. ${b.previewsToday} left today.` : `Previews are free. ${b.previewsToday} of ${perDay} left today.`;
+    const today = b.previewsToday > perDay ? `Previews are free. ${b.previewsToday} left today` : `Previews are free. ${b.previewsToday} of ${perDay} left today`;
+    return b.planPreviews > 0 ? `${today}, then ${b.planPreviews.toLocaleString('en-US')} from your plan.` : `${today}.`;
   }
   if (b.planPreviews > 0) return `${plural(b.planPreviews, 'preview')} left this month.`;
   return `No free previews left today. More in ${timeUntil(b.resetsAt)}.`;

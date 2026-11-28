@@ -37,7 +37,7 @@ export default function CreateScreen() {
   const [ideas, setIdeas] = useState<InspirationItem[] | null>(cache.get<InspirationItem[]>('inspiration'));
   const [previewQuote, setPreviewQuote] = useState<QuoteResponse | null>(null);
   const [help, setHelp] = useState<{ options: string[] | null; chosen: number } | null>(null);
-  const [inputH, setInputH] = useState(64);
+  const [inputH, setInputH] = useState(72);
 
   const animate = draft.mode === 'animate';
   const flow = useRenderFlow(
@@ -280,8 +280,9 @@ export default function CreateScreen() {
             placeholderTextColor={colors.faint}
             multiline
             maxLength={MAX_PROMPT_CHARS + 200}
-            onContentSizeChange={(e) => setInputH(Math.max(64, Math.min(132, Math.ceil(e.nativeEvent.contentSize.height) + 8)))}
-            style={[styles.input, { color: colors.ink, height: inputH }]}
+            onContentSizeChange={(e) => Platform.OS !== 'web' && setInputH(Math.max(72, Math.min(132, Math.ceil(e.nativeEvent.contentSize.height) + 8)))}
+            // On web the reported content height feeds back on itself, so it stays at four lines and scrolls.
+            style={[styles.input, { color: colors.ink, height: Platform.OS === 'web' ? 96 : inputH }, Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null]}
             accessibilityLabel="Prompt"
           />
           {draft.prompt.length > 1500 ? (

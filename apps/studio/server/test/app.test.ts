@@ -260,6 +260,22 @@ describe('the wedge: preview, price, preflight, render, keep or refund', () => {
     expect(r.json.error).toMatchObject({ code: 'not_enough', shortBy: { seconds: 4 }, message: 'You need 4 more seconds for this clip.' });
   });
 
+  it('makes another take, or a Draft in Standard, from the same still with the image-to-video model', async () => {
+    const t = await setup();
+    const { token } = await t.anon();
+    await sandbox(t, token, 'com.holyapps.studio.seconds.40');
+    const draft = (await t.clip(token, { tier: 'draft' })).final as RenderStatus;
+    expect(draft).toMatchObject({ status: 'ready', tier: 'draft', chargedSeconds: 2, model: 'x-ai/grok-imagine-video-1.5-lite' });
+    const q = await t.call('POST', '/v1/quote', token, { kind: 'render', tier: 'standard', durationS: 4, aspect: '9:16', audio: false });
+    const pf = await t.call('POST', '/v1/preflight', token, { quoteId: q.json.quoteId, prompt: draft.prompt, motionPrompt: draft.motionPrompt, referenceAssetIds: [], parentRenderId: draft.id, mode: 'video' });
+    expect(pf.json.model.id).toBe('x-ai/grok-imagine-video-1.5-lite');
+    expect(pf.json.promptSent).toBe(draft.motionPrompt);
+    const r = await t.call('POST', '/v1/renders', token, { quoteId: q.json.quoteId, parentRenderId: draft.id, ideaId: draft.ideaId, prompt: draft.prompt, motionPrompt: draft.motionPrompt, tier: 'standard', durationS: 4, aspect: '9:16', audio: false });
+    const std = await t.deps.worker.settle(r.json.renderId);
+    const parent = await t.deps.ctx.store.renders.get(draft.id);
+    expect(std).toMatchObject({ status: 'ready', model: 'x-ai/grok-imagine-video-1.5-lite', stillAssetId: parent!.stillAssetId, parentRenderId: draft.id });
+  });
+
   it('cancels a queued render with a full refund', async () => {
     const t = await setup({ MOCK_DELAY_SCALE: '1' });
     const { token } = await t.anon();
