@@ -307,7 +307,7 @@ function ResultCard({ task }: { task: Task }) {
       <View style={[styles.result, { backgroundColor: colors.surface, borderColor: colors.line }]}>
         <Pressable accessibilityRole="button" accessibilityLabel={main.name} onPress={() => router.push({ pathname: '/file/[id]', params: { id: main.id } })}>
           {main.previewUrl ? (
-            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }, sheetLike(main.kind) && ratio ? { height: undefined, aspectRatio: Math.max(ratio, 1.6) } : null]}>
+            <View style={[styles.preview, { backgroundColor: '#FFFFFF' }, sheetLike(main.kind) && ratio ? { aspectRatio: Math.max(ratio, 1.6) } : { height: 220 }]}>
               <Image
                 source={{ uri: main.previewUrl }}
                 style={{ width: '100%', height: '100%' }}
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
   calls: { marginLeft: 34, borderLeftWidth: 2, paddingLeft: space.md, gap: 6, paddingBottom: space.sm },
   collapsed: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.md, padding: space.md },
   result: { borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  preview: { height: 220, width: '100%', overflow: 'hidden' },
+  preview: { width: '100%', overflow: 'hidden' },
   fileRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth, padding: space.md },
   follow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderRadius: radius.md, borderWidth: StyleSheet.hairlineWidth, padding: space.md },
   rating: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space.md, gap: space.md },

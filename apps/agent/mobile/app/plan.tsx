@@ -267,7 +267,14 @@ export default function PlanSheet() {
               <Button title={t('plan.queue')} onPress={() => start(true)} loading={starting} />
             </View>
           ) : (
-            <Button title={t('plan.start')} icon="bolt" onPress={() => start()} loading={starting} disabled={state?.kind === 'answer_first'} />
+            <View style={{ gap: space.sm }}>
+              {state?.kind === 'answer_first' ? (
+                <Text variant="caption" center>
+                  {t('plan.answerFirst')}
+                </Text>
+              ) : null}
+              <Button title={t('plan.start')} icon="bolt" onPress={() => start()} loading={starting} disabled={state?.kind === 'answer_first'} />
+            </View>
           )}
           {!followUp ? <Button title={editing ? t('plan.doneEditing') : t('plan.editPlan')} variant="ghost" size="md" onPress={() => setEditing(!editing)} /> : null}
         </View>

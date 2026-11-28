@@ -360,6 +360,48 @@ describe('running tasks', () => {
     expect(t.deps.ledger.balance(auth.user.id)).toBe(before + 12 - done.cost.charged);
   });
 
+  it('keeps research to the plan’s budget, re-renders in place, and lists only cited sources', async () => {
+    const searches: string[] = [];
+    const model = new FakeModel({
+      plan: () => briefPlan(),
+      run: (req, n) => {
+        // A search-happy model: six searches in one turn (the plan has one, so the budget is 4).
+        if (n === 1) return { toolCalls: Array.from({ length: 6 }, (_, i) => tc('web_search', { query: `q${i}`, step: 1 })) };
+        if (n === 2) {
+          const tools = req.messages.filter((m) => m.role === 'tool').map((m) => String(m.content));
+          expect(tools.filter((x) => x.includes('research budget is used up'))).toHaveLength(2);
+          expect(String(req.messages[0]!.content)).toContain('up to 4 web searches');
+          return { toolCalls: [tc('make_pdf', { name: 'Brief.pdf', doc: { title: 'Coffee', sections: [{ heading: 'Market', blocks: [{ type: 'paragraph', text: 'The market is big.', sourceIds: [1] }] }] }, step: 3 })] };
+        }
+        // Re-rendered under a new name ("to fit 2 pages"): it must update Brief.pdf, not add a file.
+        if (n === 3) return { toolCalls: [tc('make_pdf', { name: 'Brief - 2 pages.pdf', doc: { title: 'Coffee', sections: [{ heading: 'Market', blocks: [{ type: 'paragraph', text: 'The market is big and growing.', sourceIds: [1] }] }] }, step: 3 })] };
+        return { toolCalls: [tc('finish', { headline: 'Brief ready', followUps: [] })] };
+      },
+      web_search: (req) => {
+        const q = String(req.messages.at(-1)!.content);
+        searches.push(q);
+        return { content: 'The market is big [1].', annotations: [1, 2, 3].map((k) => ({ type: 'url_citation' as const, url_citation: { url: `https://example.com/${searches.length}-${k}`, title: `S${k}`, content: '' } })) };
+      },
+    });
+    const t = setup({ model });
+    const { headers } = await paidUser(t, 2000);
+    const { task } = await planAndStart(t, headers);
+    await settle(t);
+    let view = (await json<{ task: Task }>(await t.app.request(`/v1/tasks/${task!.id}`, { headers }))).task;
+    const ap = view.approvals.find((a) => !a.decision);
+    if (ap) {
+      await post(t, `/v1/tasks/${task!.id}/approve`, headers, { approvalId: ap.id, decision: 'approve' });
+      await settle(t);
+      view = (await json<{ task: Task }>(await t.app.request(`/v1/tasks/${task!.id}`, { headers }))).task;
+    }
+    expect(view.status).toBe('done');
+    expect(searches).toHaveLength(4);
+    expect(view.outputs.map((o) => o.name)).toEqual(['Brief.pdf']);
+    // 12 search results were seen; the brief cites one.
+    expect(t.deps.store.sourcesForTask(task!.id)).toHaveLength(12);
+    expect(view.sources).toHaveLength(1);
+  });
+
   it('"Stop here and deliver" makes it render what it has (RUN-06 deny)', async () => {
     const model = new FakeModel({
       plan: () => briefPlan(),

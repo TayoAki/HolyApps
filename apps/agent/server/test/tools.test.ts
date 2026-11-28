@@ -182,6 +182,8 @@ describe('table_ops', () => {
   it('filters, groups, sums, sorts and dedupes exactly', () => {
     const won = applyOps(t, [{ op: 'filter', column: 'stage', cmp: 'eq', value: 'won' }, { op: 'group', by: ['Owner'], sum: ['Amount'], avg: [], count: true }, { op: 'sort', column: 'Sum of Amount', dir: 'desc' }]);
     expect(won.rows).toEqual([['Leo', 42000, 1], ['Maya', 18000, 1], ['maya', 18000, 1], ['Sam', 7200, 1]]);
+    // Grand totals come with a grouping, so prose never relies on mental arithmetic.
+    expect(won.totals).toEqual({ 'Sum of Amount': 85200, Count: 4 });
     expect(applyOps(t, [{ op: 'totals', columns: ['Amount'] }]).totals).toEqual({ Amount: 94700 });
     expect(applyOps(t, [{ op: 'dedupe', columns: ['Owner', 'Amount'] }]).rows).toHaveLength(4);
     expect(applyOps(t, [{ op: 'filter', column: 'Amount', cmp: 'gt', value: 10000 }, { op: 'select', columns: ['Owner'] }, { op: 'limit', n: 1 }])).toEqual({ columns: ['Owner'], rows: [['Maya']] });

@@ -192,7 +192,7 @@ export type FileRow = {
   created_at: number;
 };
 
-export type SourceRow = { id: string; task_id: string; run_id: string; n: number; url: string; title: string; publisher: string; quote: string; fetched_at: number };
+export type SourceRow = { id: string; task_id: string; run_id: string; n: number; url: string; title: string; publisher: string; quote: string; fetched_at: number; cited?: number };
 
 export type ScheduleRow = {
   id: string;
@@ -576,6 +576,13 @@ export class Store {
   }
   sourcesForTask(taskId: string) {
     return this.sql.all<SourceRow>('SELECT * FROM sources WHERE task_id = ? ORDER BY n', taskId);
+  }
+  /** Sources a delivered document cites (searches return many more than a document uses). */
+  citedSourcesForTask(taskId: string) {
+    return this.sql.all<SourceRow>('SELECT * FROM sources WHERE task_id = ? AND cited = 1 ORDER BY n', taskId);
+  }
+  markSourcesCited(taskId: string, urls: string[]) {
+    for (const u of new Set(urls)) this.sql.run('UPDATE sources SET cited = 1 WHERE task_id = ? AND url = ?', taskId, u);
   }
 
   /* ------------------------------------------------------------- notes */

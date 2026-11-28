@@ -101,6 +101,14 @@ export function applyOps(input: OpTable, ops: TableOp[]): OpTable & { totals?: R
           columns: [...op.by, ...op.sum.map((c) => `Sum of ${c}`), ...op.avg.map((c) => `Average of ${c}`), ...(op.count ? ['Count'] : [])],
           rows: [...groups.values()].map((g) => [...g.key, ...g.sums.map(round), ...g.avgs.map((s, j) => (g.avgN[j] ? round(s / g.avgN[j]!) : null)), ...(op.count ? [g.n] : [])]),
         };
+        // Grand totals come with every grouping, so the model never adds the groups up in its head
+        // (a live run once wrote $255,200 in a summary over groups that summed to $275,200).
+        if (op.sum.length || op.count) {
+          const all = [...groups.values()];
+          totals = { ...(totals ?? {}) };
+          op.sum.forEach((c, j) => (totals![`Sum of ${c}`] = round(all.reduce((s, g) => s + g.sums[j]!, 0))));
+          if (op.count) totals.Count = all.reduce((s, g) => s + g.n, 0);
+        }
         break;
       }
       case 'totals': {

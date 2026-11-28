@@ -31,6 +31,8 @@ export type RunState = {
   finish: { headline: string; followUps: string[]; summary?: string } | null;
   problem: { reason: 'input_unreadable' | 'source_blocked' | 'render_error'; message: string } | null;
   failedTools: number;
+  /** Searches and page reads so far, against the plan's research budget (optional: older checkpoints lack it). */
+  toolCounts?: Record<string, number>;
   /** Time spent waiting for the user doesn't count against the run's wall clock. */
   pausedAt: number | null;
   pausedMs: number;
@@ -529,12 +531,16 @@ async function renderOutput(ctx: ToolContext, kind: OutputKind, rawName: string,
     .sort((a, b) => (b.run_version ?? 0) - (a.run_version ?? 0))[0];
   const keepBoth = previous && ctx.task.replace_pref === 'keep';
   const finalName = keepBoth ? name.replace(/(\.[a-z]+)$/i, ` (v${ctx.run.version})$1`) : name;
-  const existing = ctx.state.outputs.find((o) => o.name === finalName);
+  // Re-rendering a deliverable (to shorten it, fix it, rename it) updates that file instead of
+  // adding another: a task delivers as many files of a kind as the plan has, not one per attempt.
+  const sameKind = ctx.state.outputs.filter((o) => o.kind === kind);
+  const plannedOfKind = ctx.plan.outputs.filter((o) => o.kind === kind).length;
+  const existing = ctx.state.outputs.find((o) => o.name === finalName) ?? (plannedOfKind > 0 && sameKind.length >= plannedOfKind ? sameKind.at(-1) : undefined);
   if (existing) {
     const f = ctx.store.getFile(existing.fileId);
     if (f) {
       await ctx.files.replaceRendering(f, rendered);
-      return { ok: true, label, output: f, content: `Updated ${finalName} (${rendered.pageCount} page${rendered.pageCount === 1 ? '' : 's'}). fileId ${f.id}.` };
+      return { ok: true, label, output: f, content: `Updated ${existing.name} (${rendered.pageCount} page${rendered.pageCount === 1 ? '' : 's'}); it replaces the earlier rendering. fileId ${f.id}.` };
     }
   }
   const file = await ctx.files.saveOutput({ userId: ctx.user.id, taskId: ctx.task.id, runId: ctx.run.id, version: ctx.run.version, kind, name: finalName, rendered, supersedesId: keepBoth ? null : (previous?.id ?? null) });
@@ -558,7 +564,9 @@ async function makeDocument(ctx: ToolContext, kind: 'pdf' | 'docx' | 'md', args:
   const charts = await loadCharts(ctx);
   const missing = doc.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'chart' && !charts.has(b.chartId));
   if (missing.length) return { ok: false, label: S(ctx).building(args.name), content: `Make these charts first with make_chart: ${missing.map((b) => (b as { chartId: string }).chartId).join(', ')}.` };
-  return renderOutput(ctx, kind, args.name, () => ctx.renderer.document(kind, doc, cited, charts, { locale: ctx.locale === 'zh-Hans' ? 'zh-CN' : 'en-US' }));
+  const result = await renderOutput(ctx, kind, args.name, () => ctx.renderer.document(kind, doc, cited, charts, { locale: ctx.locale === 'zh-Hans' ? 'zh-CN' : 'en-US' }));
+  if (result.ok) ctx.store.markSourcesCited(ctx.task.id, cited.map((c) => c.url));
+  return result;
 }
 
 const EXECUTORS: Record<ToolName, Exec> = {
@@ -585,7 +593,27 @@ const EXECUTORS: Record<ToolName, Exec> = {
   finish: (async () => ({ ok: false, label: '', content: '' })) as Exec,
 };
 
+/**
+ * Research budget from the approved plan: about twice the planned searches and page reads, with a
+ * floor and a ceiling. A live run once made 22 searches for a brief planned with 4; past the budget
+ * the tool says so and the model writes with what it has (the spend approval still guards credits).
+ */
+export function researchBudget(plan: StoredPlan, links = 0): { web_search: number; fetch_page: number } {
+  const planned = (kind: StepKind, source?: 'web') => plan.steps.filter((s) => s.kind === kind && (!source || s.source !== 'file')).reduce((n, s) => n + Math.max(0, s.count), 0);
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(v)));
+  return { web_search: clamp(planned('search') * 2 + 2, 4, 12), fetch_page: clamp(planned('read', 'web') * 2 + 4 + links, 6, 24) };
+}
+
 export async function executeTool(ctx: ToolContext, name: ToolName, args: unknown, callId: string): Promise<ToolResult> {
+  if (name === 'web_search' || name === 'fetch_page') {
+    const counts = (ctx.state.toolCounts ??= {});
+    const limit = researchBudget(ctx.plan)[name];
+    if ((counts[name] ?? 0) >= limit) {
+      const what = name === 'web_search' ? `searches (${limit})` : `page reads (${limit})`;
+      return { ok: false, label: S(ctx).stillWorking, content: `This task's research budget is used up: no more ${what}. Don't call ${name} again; write the deliverables with the sources you already have.` };
+    }
+    counts[name] = (counts[name] ?? 0) + 1;
+  }
   return EXECUTORS[name](ctx, args as never, callId);
 }
 

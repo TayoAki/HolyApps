@@ -188,7 +188,7 @@ export class Views {
       failure,
       partial: !!current?.partial,
       rating: t.rating,
-      sources: store.sourcesForTask(t.id).map((s) => ({ n: s.n, title: s.title, url: s.url, publisher: s.publisher, quote: s.quote })),
+      sources: store.citedSourcesForTask(t.id).map((s) => ({ n: s.n, title: s.title, url: s.url, publisher: s.publisher, quote: s.quote })),
       estimate: current ? runEstimate(current) : { creditsLow: 0, creditsHigh: 0, minutes: 0 },
       free: !!current?.free,
       elapsedMs: started ? Math.max(0, end - started) : 0,

@@ -27,6 +27,8 @@ export function Composer({ onFocusChange }: { onFocusChange?: (focused: boolean)
   const [attachOpen, setAttachOpen] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
   const [focused, setFocused] = useState(false);
+  // RN web doesn't grow a multiline input by itself: follow its content height (native grows already).
+  const [webH, setWebH] = useState(64);
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const onText = useCallback((text: string) => {
     const cur = useComposer.getState().prompt;
@@ -138,7 +140,8 @@ export function Composer({ onFocusChange }: { onFocusChange?: (focused: boolean)
           onFocusChange?.(false);
         }}
         accessibilityLabel={placeholder}
-        style={[styles.input, { color: colors.ink }, Platform.OS === 'web' ? ({ outlineStyle: 'none' } as never) : null]}
+        onContentSizeChange={Platform.OS === 'web' ? (e) => setWebH(Math.min(24 * 5 + 16, Math.max(64, Math.ceil(e.nativeEvent.contentSize.height)))) : undefined}
+        style={[styles.input, { color: colors.ink }, Platform.OS === 'web' ? ({ outlineStyle: 'none', height: webH } as never) : null]}
       />
       <Row style={{ justifyContent: 'space-between', paddingBottom: space.sm }}>
         <Row gap={space.xs}>

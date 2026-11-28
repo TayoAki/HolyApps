@@ -327,6 +327,9 @@ const MIGRATIONS: string[] = [
   );
   CREATE INDEX llm_calls_day ON llm_calls(day);
   `,
+  /* 2 */ `
+  ALTER TABLE sources ADD COLUMN cited INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 export type Row = Record<string, SQLInputValue>;

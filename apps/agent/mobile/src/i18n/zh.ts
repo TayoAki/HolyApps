@@ -179,6 +179,7 @@ export const zh: Strings = {
   },
   plan: {
     planning: '规划中…',
+    answerFirst: '先选择上面的答案再开始。',
     steps: '步骤',
     youllGet: '你将得到',
     using: '使用',
@@ -251,6 +252,7 @@ export const zh: Strings = {
     question: {
       other: '其他…',
       otherPlaceholder: '输入你的回答',
+      defaultTag: '默认',
       skip: '跳过',
       skipHint: '让智能体决定',
       answered: '你的回答：{{a}}',
@@ -530,7 +532,7 @@ export const zh: Strings = {
   },
   privacy: {
     title: '数据与隐私',
-    card: '你的文件只用于完成你的任务，我们不会用它们训练模型。公开网页可能由低成本模型读取；你自己的文件只通过我们的模型服务商 OpenRouter 交由 OpenAI 模型处理。',
+    card: '你的文件只用于完成你的任务，我们不会用它们训练模型。公开网页可能由低成本模型读取；你自己的文件只通过我们的模型服务商 OpenRouter 交由 OpenAI 模型处理。语音由 Google 或 Mistral 模型转写，不会保存。',
     download: '下载我的数据',
     downloadSub: '包含你的任务和文件的 ZIP',
     downloadReady: '下载已准备好。',

@@ -18,6 +18,7 @@ import {
   emptyState,
   executeTool,
   FINISH_TOOLS,
+  researchBudget,
   isToolName,
   parseArgs,
   TOOL_KIND,
@@ -89,7 +90,7 @@ export class AgentRuntime {
   private initState(run: RunRow, task: TaskRow, plan: StoredPlan, inputs: FileRow[], links: string[], followUpContext: string | null, answers: Record<string, string> | null): RunState {
     const st = emptyState();
     const today = new Date(this.now()).toISOString().slice(0, 10);
-    st.messages.push({ role: 'system', content: runnerSystem({ plan, today, language: plan.language, free: !!run.free, followUp: run.version > 1 }) });
+    st.messages.push({ role: 'system', content: runnerSystem({ plan, today, language: plan.language, free: !!run.free, followUp: run.version > 1, budget: researchBudget(plan) }) });
     const parts: string[] = [`Task: ${run.prompt ?? task.prompt}`];
     if (inputs.length) parts.push(`Attached files (read them with read_file):\n${inputs.map((f) => `- ${f.id}: ${f.name} (${f.kind}${f.pages ? `, ${f.pages} pages` : ''})`).join('\n')}`);
     if (links.length) parts.push(`Links the user gave (read with fetch_page):\n${links.map((l) => `- ${l}`).join('\n')}`);
@@ -120,6 +121,7 @@ export class AgentRuntime {
     }
     run = store.getRun(runId)!;
     const inputs = store.taskInputs(task.id);
+    const runModels = runModelsFor(this.d.config, task.mode, inputs.length > 0 || run.version > 1);
 
     // A brand-new run has a small bootstrap in state_json (links, answers, follow-up context).
     let state: RunState;
@@ -328,7 +330,7 @@ export class AgentRuntime {
         // 4. One model turn.
         const res = await this.d.model.chat({
           ctx: { purpose: 'run', userId: user.id, taskId: task.id, runId },
-          models: this.d.config.llm.modeModels[task.mode as keyof Config['llm']['modeModels']] ?? this.d.config.llm.modeModels.auto,
+          models: runModels,
           messages: state.messages,
           tools: toolDefs(state.forcedFinish ? FINISH_TOOLS : ALL_TOOLS),
           toolChoice: state.forcedFinish ? 'required' : 'auto',
@@ -591,3 +593,16 @@ function redact(name: ToolName, args: Record<string, unknown>): Record<string, u
 
 export { TOOL_SCHEMAS };
 export type { Locale };
+
+/**
+ * The run model chain for a task. The privacy promise (ACT-04, ACC-05) is that the user's own files
+ * only go to OpenAI models, so a task with attached files (or a follow-up on one) keeps only the
+ * OpenAI models of its mode's chain: Best then runs on its OpenAI fallback.
+ */
+export function runModelsFor(config: Config, mode: string, userFiles: boolean): string[] {
+  const chains = config.llm.modeModels;
+  const chain = chains[mode as keyof typeof chains] ?? chains.auto;
+  if (!userFiles || config.llm.provider !== 'openrouter') return chain;
+  const openai = chain.filter((m) => m.startsWith('openai/'));
+  return openai.length ? openai : chains.auto.filter((m) => m.startsWith('openai/')).length ? chains.auto.filter((m) => m.startsWith('openai/')) : chain;
+}

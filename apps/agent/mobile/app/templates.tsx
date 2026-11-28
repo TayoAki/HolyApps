@@ -60,12 +60,12 @@ export default function Templates() {
                   <FileBadge key={o} kind={o} size={20} />
                 ))}
                 <Text variant="caption">{t('templates.typical', { n: tpl.typicalCredits })}</Text>
-                {tpl.sample ? (
-                  <Text variant="captionStrong" color={colors.accent} onPress={() => pick(tpl, true)}>
-                    · {tpl.sample.label}
-                  </Text>
-                ) : null}
               </Row>
+              {tpl.sample ? (
+                <Text variant="captionStrong" color={colors.accent} onPress={() => pick(tpl, true)} accessibilityRole="button" style={{ marginTop: 2 }}>
+                  {tpl.sample.label}
+                </Text>
+              ) : null}
             </View>
           </Pressable>
         ))}

@@ -177,6 +177,7 @@ export const en = {
   },
   plan: {
     planning: 'Planning…',
+    answerFirst: 'Pick an answer above to start.',
     steps: 'Steps',
     youllGet: "You'll get",
     using: 'Using',
@@ -249,6 +250,7 @@ export const en = {
     question: {
       other: 'Other…',
       otherPlaceholder: 'Type your answer',
+      defaultTag: 'Default',
       skip: 'Skip',
       skipHint: 'Let the agent choose',
       answered: 'You answered: {{a}}',
@@ -528,7 +530,7 @@ export const en = {
   },
   privacy: {
     title: 'Data & privacy',
-    card: "Your files are used only to do your tasks. We don't train models on them. Public web pages may be read by low-cost models; your own files are only processed by OpenAI models, through our model provider OpenRouter.",
+    card: "Your files are used only to do your tasks. We don't train models on them. Public web pages may be read by low-cost models; your own files are only processed by OpenAI models, through our model provider OpenRouter. Voice notes are transcribed by Google or Mistral models and not kept.",
     download: 'Download my data',
     downloadSub: 'A ZIP of your tasks and files',
     downloadReady: 'Your download is ready.',

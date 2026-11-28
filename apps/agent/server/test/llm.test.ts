@@ -79,3 +79,15 @@ describe('OpenAI-compatible client', () => {
     expect(cfg.llm.models.search).toBe('perplexity/sonar');
   });
 });
+
+describe('privacy routing', () => {
+  it("keeps the user's own files on OpenAI models: Best with files runs on its OpenAI fallback", async () => {
+    const { runModelsFor } = await import('../src/agent/runtime.js');
+    const cfg = loadConfig({});
+    expect(runModelsFor(cfg, 'best', false)).toEqual(['anthropic/claude-sonnet-5.5', 'openai/gpt-6.2-sol']);
+    expect(runModelsFor(cfg, 'best', true)).toEqual(['openai/gpt-6.2-sol']);
+    expect(runModelsFor(cfg, 'auto', true)).toEqual(['openai/gpt-6.1-terra']);
+    // A non-OpenAI override with files falls back to the Auto chain's OpenAI model.
+    expect(runModelsFor(loadConfig({ MODEL_FAST: 'x/y' }), 'fast', true)).toEqual(['openai/gpt-6.1-terra']);
+  });
+});

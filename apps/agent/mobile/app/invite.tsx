@@ -54,7 +54,7 @@ export default function Invite() {
         <View style={{ gap: space.sm, marginTop: space.md }}>
           <Text variant="label">{t('invite.haveCode')}</Text>
           <Row>
-            <Field value={code} onChangeText={setCode} placeholder="ABC2345" autoCapitalize="characters" style={{ flex: 1 }} />
+            <Field value={code} onChangeText={setCode} placeholder="ABC2345" autoCapitalize="characters" style={{ flex: 1, minWidth: 0, width: 0 }} />
             <Button
               title={t('invite.redeem')}
               size="md"

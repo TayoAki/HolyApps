@@ -51,9 +51,9 @@ export function QuestionCard({ taskId, question, compact, title }: { taskId: str
   return (
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.warn }]} accessibilityRole="summary">
       <Row style={{ justifyContent: 'space-between' }}>
-        <Row gap={6}>
+        <Row gap={6} style={{ flex: 1 }}>
           <Icon name="question" size={15} color={colors.warn} />
-          <Text variant="label" color={colors.warn}>
+          <Text variant="label" color={colors.warn} numberOfLines={1} style={{ flex: 1 }}>
             {title ?? t('plan.question')}
           </Text>
         </Row>
@@ -78,7 +78,7 @@ export function QuestionCard({ taskId, question, compact, title }: { taskId: str
               </Text>
             </View>
             <Text style={{ flex: 1 }}>{o}</Text>
-            {o === question.default ? <Text variant="caption">·</Text> : null}
+            {o === question.default ? <Text variant="caption">{t('task.question.defaultTag')}</Text> : null}
           </Pressable>
         ))}
         {showOther ? (
